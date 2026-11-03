@@ -1,0 +1,36 @@
+{
+  "name": "electa",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One place for US politics: voting, polls, electoral maps, races and news, from public sources.",
+  "type": "module",
+  "scripts": {
+    "fmt": "oxfmt --check",
+    "fmt:fix": "oxfmt",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:versions": "node scripts/check-versions.ts",
+    "check": "pnpm run fmt && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run check:versions",
+    "security:deps": "osv-scanner scan source --lockfile pnpm-lock.yaml",
+    "security:secrets": "gitleaks git --redact --no-banner",
+    "security": "pnpm run security:deps && pnpm run security:secrets",
+    "handoff": "node scripts/handoff.ts",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "lefthook": "2.2.2",
+    "oxfmt": "0.75.0",
+    "oxlint": "1.90.0",
+    "oxlint-tsgolint": "7.0.2005",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "engines": {
+    "node": "24.22.2"
+  },
+  "packageManager": "pnpm@10.34.7"
+}

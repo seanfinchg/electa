@@ -1,0 +1,7 @@
+# Accepted vulnerabilities. Each entry needs a reason and an expiry date, after which
+# OSV-Scanner fails on it again:
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-01-01
+# reason = "Dev-only dependency; not reachable from the app. Remove once X ships a fix."

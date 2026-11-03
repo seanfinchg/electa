@@ -1,0 +1,32 @@
+# Git hooks. `pnpm install` installs them (the "prepare" script). CI sets LEFTHOOK=0 and runs
+# the same commands itself. Never skip them with --no-verify; the agent guard blocks it.
+# Commands are one line each: on Windows lefthook wraps them in `sh -c`.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,mjs,cjs,json,jsonc,css,md,yml,yaml}"
+      run: mise exec -- pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.{ts,tsx,js,mjs,cjs}"
+      run: mise exec -- pnpm exec oxlint --type-aware {staged_files}
+    - name: secrets
+      run: mise exec -- gitleaks git --pre-commit --staged --redact --no-banner
+    - name: content-policy
+      run: mise exec -- node scripts/check-content.ts staged
+
+commit-msg:
+  jobs:
+    - name: message
+      run: mise exec -- node scripts/check-commit-msg.ts {1}
+    - name: content-policy
+      run: mise exec -- node scripts/check-content.ts msg {1}
+
+pre-push:
+  jobs:
+    - name: content-policy
+      run: mise exec -- node scripts/check-content.ts push
+      use_stdin: true
+    - name: check
+      run: mise exec -- pnpm run check

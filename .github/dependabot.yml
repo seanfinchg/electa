@@ -1,0 +1,44 @@
+# Weekly dependency update PRs into `dev`. Nothing auto-merges: every update goes through the
+# required checks like any other PR.
+version: 2
+
+updates:
+  - package-ecosystem: npm # also covers pnpm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    # Skip versions published in the last 3 days (matches minimumReleaseAge).
+    cooldown:
+      default-days: 3
+    # Node stays on 24 (LTS); a new Node major is a deliberate decision.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      framework:
+        patterns: ["next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      dev-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+        exclude-patterns: ["next", "react*", "@types/react*"]
+      production-minor-patch:
+        dependency-type: production
+        update-types: [minor, patch]
+        exclude-patterns: ["next", "react*", "@types/react*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]

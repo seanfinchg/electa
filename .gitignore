@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds and caches
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.turbo/
+.vercel/
+.netlify/
+
+# test output
+playwright-report/
+test-results/
+.playwright-mcp/
+blob-report/
+
+# env and secrets (never commit; .env.example is the template)
+.env
+.env.*
+!.env.example
+.secrets/
+
+# local-only notes, gates and harness output
+.local/
+.harness/runs/
+.harness/reports/
+
+# editor and OS
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
+.claude/worktrees/

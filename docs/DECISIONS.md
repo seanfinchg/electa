@@ -1,0 +1,12 @@
+# Decisions
+
+Settled questions. **Don't re-ask these.** `by` is `Sean` or `agent`; `provisional` means an
+agent decided and Sean should review it (it also has an ATTENTION item). To change one, add a new
+row that supersedes it; don't edit history.
+
+| #   | Date       | Topic          | Decision                                                                                                                                                                                                 | Why                                                                                                                       | By                 |
+| --- | ---------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| D-1 | 2026-11-03 | Workflow model | Copy KashmirLivingArchive and seanfinch.com: dev → stage → prod, merge commits only, auto-merge into dev, promotions by hand, `YYYY.MM.N` CalVer on prod, short bulleted commits and PRs, no attribution | Sean's existing workflow; solo repo like seanfinch.com, so required checks are the gate and there is no required reviewer | agent              |
+| D-2 | 2026-11-03 | Tooling        | mise (node 24.22.2, pnpm 10.34.7), oxlint (type-aware) + oxfmt, Vitest, lefthook, gitleaks, OSV-Scanner, Semgrep in CI                                                                                   | Same toolchain as KashmirLivingArchive                                                                                    | agent              |
+| D-3 | 2026-11-03 | TypeScript     | TypeScript 7.0 (native compiler), maximum strictness incl. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess`. Fall back to 6.0.3 only if the chosen framework can't run on 7                   | New project, "strictly typed"; TS 7 has been GA since July 2026                                                           | agent, provisional |
+| D-4 | 2026-11-03 | Work tracking  | Roadmap items in `docs/ROADMAP.md` (`E-<n>`), branches `<type>/e<n>-<slug>`                                                                                                                              | Works offline and unattended; no external tracker needed                                                                  | agent, provisional |
