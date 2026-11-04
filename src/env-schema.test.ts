@@ -8,6 +8,7 @@ describe("parseEnv", () => {
     expect(env.NODE_ENV).toBe("development");
     expect(env.ELECTA_USER_AGENT).toContain("Electa");
     expect(env.FEC_API_KEY).toBeUndefined();
+    expect(env.ELECTA_DATA_DIR).toBe(".data");
   });
 
   it("treats a blank key as missing rather than as a key", () => {

@@ -6,6 +6,7 @@ import { env } from "@/env.ts";
 import { logger } from "@/lib/logger.ts";
 import type { ElectionId } from "@/lib/elections.ts";
 import type { Office, OfficeResults } from "@/lib/races/types.ts";
+import { recordResults } from "@/lib/results-history/history.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { mapAggregateRace, mapSeats } from "@/lib/sources/civicapi/map.ts";
 import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
@@ -48,14 +49,16 @@ export const civicRaces = async (
     return result;
   }
   if (result.data.test_data) return unavailable(CIVICAPI, "schema", "Source is serving test data");
+  const races = mapAggregateRace(result.data, { election, office });
+  // The source's own update time, not ours: it's what the "as of" should say.
+  const asOf = result.data.last_updated;
+  // Every fresh read is kept, so race pages can chart the count and the dashboard can say when
+  // each call first appeared (E-20).
+  await recordResults({ election, office, races, asOf });
   return {
     ok: true,
-    data: {
-      races: mapAggregateRace(result.data, { election, office }),
-      seats: mapSeats(result.data),
-    },
-    // The source's own update time, not ours: it's what the "as of" should say.
-    asOf: result.data.last_updated,
+    data: { races, seats: mapSeats(result.data) },
+    asOf,
     source: CIVICAPI,
   };
 };

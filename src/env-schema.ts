@@ -11,6 +11,9 @@ const EnvSchema = z.object({
     .string()
     .min(1)
     .default("Electa/0.1 (+https://electa.seanfinch.com; nonpartisan election aggregator)"),
+  // Where the results history store keeps its files (DECISIONS D-26). In the container this is a
+  // persistent volume; relative paths resolve from the server's working directory.
+  ELECTA_DATA_DIR: z.string().trim().min(1).default(".data"),
   FEC_API_KEY: optionalKey,
   CONGRESS_API_KEY: optionalKey,
   GOOGLE_CIVIC_API_KEY: optionalKey,

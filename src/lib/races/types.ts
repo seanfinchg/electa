@@ -7,7 +7,7 @@ import type { ElectionId } from "@/lib/elections.ts";
 
 // Party as reported by the source, normalised. Anything else (Libertarian, Green, ...) is
 // "other" with its name kept on the candidate.
-const PartySchema = z.enum(["democratic", "republican", "independent", "other"]);
+export const PartySchema = z.enum(["democratic", "republican", "independent", "other"]);
 export type Party = z.infer<typeof PartySchema>;
 
 const OfficeSchema = z.enum(["senate", "governor", "house"]);
