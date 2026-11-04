@@ -1,0 +1,49 @@
+import "server-only";
+
+import { cacheLife } from "next/cache";
+
+import { env } from "@/env.ts";
+import type { ElectionId } from "@/lib/elections.ts";
+import type { Office, Race } from "@/lib/races/types.ts";
+import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
+import { mapAggregateRace } from "@/lib/sources/civicapi/map.ts";
+import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
+import { fetchSource, unavailable, type SourceResult } from "@/lib/sources/fetch-source.ts";
+
+// civicAPI's national aggregate race ids for each office, found with its race search
+// (`/api/v2/race/search?query=United States Senate&country=US`). Governor: the search timed out on
+// election night, so it is unset until found (docs/handoff/ATTENTION.md A-4).
+const AGGREGATE_RACE_IDS: Readonly<Record<ElectionId, Partial<Record<Office, number>>>> = {
+  "2026-general": { senate: 87528, house: 87524 },
+};
+
+export const civicRaces = async (
+  election: ElectionId,
+  office: Office,
+): Promise<SourceResult<Race[]>> => {
+  "use cache";
+  // The source refreshes every 5–10 s but is easily overloaded; a minute is fresh enough for a
+  // map and keeps Electa a polite client.
+  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+
+  const id = AGGREGATE_RACE_IDS[election][office];
+  if (id === undefined)
+    return unavailable(CIVICAPI, "not-configured", `No civicAPI race id for ${office}`);
+
+  const result = await fetchSource({
+    source: CIVICAPI,
+    url: `https://civicapi.org/api/v2/race/${id}`,
+    schema: CivicRaceSchema,
+    userAgent: env.ELECTA_USER_AGENT,
+    timeoutMs: 20_000,
+  });
+  if (!result.ok) return result;
+  if (result.data.test_data) return unavailable(CIVICAPI, "schema", "Source is serving test data");
+  return {
+    ok: true,
+    data: mapAggregateRace(result.data, { election, office }),
+    // The source's own update time, not ours: it's what the "as of" should say.
+    asOf: result.data.last_updated,
+    source: CIVICAPI,
+  };
+};

@@ -1,20 +1,6 @@
-// How a map shape is painted. `pattern` adds hatching so status never depends on colour alone.
-export type Tone =
-  | "dem"
-  | "rep"
-  | "ind"
-  | "dem-soft"
-  | "rep-soft"
-  | "ind-soft"
-  | "uncalled"
-  | "no-race";
+import type { Tone } from "@/lib/map/style.ts";
 
-export type ShapeStyle = {
-  tone: Tone;
-  // Read by screen readers and shown in the popover: "Pennsylvania: Republican, called by AP".
-  label: string;
-  pattern?: "hatch";
-};
+export type { ShapeStyle, Tone } from "@/lib/map/style.ts";
 
 // Literal class names so Tailwind generates them.
 export const FILL_CLASS: Readonly<Record<Tone, string>> = {
