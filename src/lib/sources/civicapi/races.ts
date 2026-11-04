@@ -11,10 +11,10 @@ import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
 import { fetchSource, unavailable, type SourceResult } from "@/lib/sources/fetch-source.ts";
 
 // civicAPI's national aggregate race ids for each office, found with its race search
-// (`/api/v2/race/search?query=United States Senate&country=US`). Governor: the search timed out on
-// election night, so it is unset until found (docs/handoff/ATTENTION.md A-4).
+// (`/api/v2/race/search?query=United States Senate&country=US`, "United States Governors", and
+// the House aggregate). See docs/memory/topics/data-sources-research.md.
 const AGGREGATE_RACE_IDS: Readonly<Record<ElectionId, Partial<Record<Office, number>>>> = {
-  "2026-general": { senate: 87528, house: 87524 },
+  "2026-general": { senate: 87528, house: 87524, governor: 87535 },
 };
 
 export const civicRaces = async (
@@ -43,7 +43,7 @@ export const civicRaces = async (
     ok: true,
     data: {
       races: mapAggregateRace(result.data, { election, office }),
-      seats: office === "governor" ? [] : mapSeats(result.data),
+      seats: mapSeats(result.data),
     },
     // The source's own update time, not ours: it's what the "as of" should say.
     asOf: result.data.last_updated,

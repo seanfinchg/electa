@@ -15,13 +15,16 @@ without asking anyone.
 | E-3  | done   | P1       | US map component: states and districts, accessible SVG               | E-1      |
 | E-4  | done   | P1       | 2026 race model and race list (Senate, governor, House)              | E-2      |
 | E-5  | done   | P1       | Called-races map: Senate and governor, with who called each race     | E-3, E-4 |
-| E-6  | ready  | P1       | Called-races map: House by district, with balance-of-power bar       | E-5      |
+| E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar       | E-5      |
 | E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                | E-4      |
 | E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup | E-2      |
 | E-9  | ready  | P2       | Polls: latest polls by race with pollster details                    | E-4      |
 | E-10 | idea   | P3       | News aggregation from outlet feeds                                   | E-2      |
 | E-11 | idea   | P3       | Officials: who represents me                                         | E-2      |
 | E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                  | E-5      |
+| E-13 | ready  | P1       | Code quality: stricter lint gates, dead-code and style-rule checks   | E-0      |
+| E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race    | E-4      |
+| E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)               | E-4      |
 
 ## Acceptance criteria
 
@@ -101,3 +104,27 @@ without asking anyone.
 
 - Latest polls per race with pollster, dates, sample size, population and MoE; sources credited.
   No average unless the source publishes one (then name it).
+
+### E-6 House map (done with the interactive map rework)
+
+- All 435 districts (TIGER2026 cd120; Missouri cd119), zoom into a state, state borders on top.
+- Shared interactive map for all three offices: cursor tooltip, click for the full race, legend
+  highlight, keyboard access, filterable and searchable race list.
+
+### E-13 Code quality
+
+- Lint warnings fail the build; dead code, unused exports and unused dependencies fail (`knip`).
+- The styling rules are checked mechanically (no `sx`, `styled()`, inline styles, palette colours
+  or arbitrary values) by a script in `pnpm check`.
+
+### E-14 Outlet calls (needs research and probably Sean)
+
+- Show, per race, which outlets have called it and when (AP, ABC, CBS, CNN, Fox, NBC, DDHQ, ...).
+- First find a source whose terms allow showing other outlets' calls. AP and DDHQ data are paid;
+  scraping network sites is not allowed. Likely blocked on a paid feed (ATTENTION).
+
+### E-15 Race history
+
+- `/races/<seat>` history: past winners and margins for every House seat, Senate class and
+  governorship, from MIT Election Data + Science Lab (CC0), with the source on screen.
+- Note: district lines change; history is shown per district number with the plan year.

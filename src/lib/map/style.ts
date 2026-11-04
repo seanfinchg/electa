@@ -15,3 +15,5 @@ export type ShapeStyle = {
   label: string;
   pattern?: "hatch";
 };
+
+export type LegendItem = { tone: Tone; label: string; count?: number; hatched?: boolean };

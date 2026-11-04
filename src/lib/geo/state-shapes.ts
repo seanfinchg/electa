@@ -20,7 +20,8 @@ export const stateShapes = (): MapShape[] => {
   const topology: unknown = atlas;
   if (!isStatesTopology(topology))
     throw new Error("us-atlas states topology has an unexpected shape");
-  const path = geoPath();
+  // One decimal is sub-pixel at any zoom we allow, and keeps the page small.
+  const path = geoPath().digits(1);
   const states = feature(topology, topology.objects.states);
   return states.features.flatMap((shape) => {
     const id = String(shape.id ?? "");

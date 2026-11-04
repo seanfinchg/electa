@@ -1,6 +1,6 @@
 import type { Tone } from "@/lib/map/style.ts";
 
-export type { ShapeStyle, Tone } from "@/lib/map/style.ts";
+export type { LegendItem, ShapeStyle, Tone } from "@/lib/map/style.ts";
 
 // Literal class names so Tailwind generates them.
 export const FILL_CLASS: Readonly<Record<Tone, string>> = {
