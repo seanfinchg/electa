@@ -39,6 +39,7 @@ without asking anyone.
 | E-28 | idea   | P2       | State legislatures and ballot measures                                 | E-4      |
 | E-29 | idea   | P3       | Officials, campaign finance, news, calendar                            | E-2      |
 | E-30 | idea   | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8      |
+| E-31 | ready  | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18     |
 
 ## Acceptance criteria
 
@@ -168,3 +169,13 @@ without asking anyone.
 
 - Every election with data, at the finest level available (county, district), with swing and
   trend views. Sources: MEDSL (CC0) first; others only with compatible licences.
+
+### E-31 Distinct visual identity
+
+- An original wordmark (SVG) and favicon/app icons; a type pairing loaded with `next/font`;
+  a refined neutral brand palette that never reads as partisan; spacing, radius and elevation
+  scales; data-viz tokens (map strokes, bars, axes). All in `src/theme/tokens.css`.
+- Applied to the shell (header, nav, footer), home, the maps and `/live` without changing data
+  logic. Light and dark both first-class; WCAG AA contrast tested; visible focus; the live
+  pulse respects reduced motion.
+- `docs/brand.md` documents the identity; font and asset licences recorded.
