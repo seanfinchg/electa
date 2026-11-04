@@ -7,10 +7,21 @@ more definition), `ready` (autopilot may take it), `in-progress`, `blocked` (see
 Each `ready` item needs acceptance criteria below the table, so it can be built and checked
 without asking anyone.
 
-| ID  | Status      | Priority | Title                                                         | Deps |
-| --- | ----------- | -------- | ------------------------------------------------------------- | ---- |
-| E-0 | in-progress | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs      |      |
-| E-1 | idea        | P1       | App scaffold on the chosen stack, design system, layout shell | E-0  |
+| ID   | Status | Priority | Title                                                                | Deps     |
+| ---- | ------ | -------- | -------------------------------------------------------------------- | -------- |
+| E-0  | done   | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs             |          |
+| E-1  | ready  | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell     | E-0      |
+| E-2  | ready  | P1       | Source adapter framework: typed fetch, zod, cache, fixtures          | E-1      |
+| E-3  | ready  | P1       | US map component: states and districts, accessible SVG               | E-1      |
+| E-4  | ready  | P1       | 2026 race model and race list (Senate, governor, House)              | E-2      |
+| E-5  | ready  | P1       | Called-races map: Senate and governor, with who called each race     | E-3, E-4 |
+| E-6  | ready  | P1       | Called-races map: House by district, with balance-of-power bar       | E-5      |
+| E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                | E-4      |
+| E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup | E-2      |
+| E-9  | ready  | P2       | Polls: latest polls by race with pollster details                    | E-4      |
+| E-10 | idea   | P3       | News aggregation from outlet feeds                                   | E-2      |
+| E-11 | idea   | P3       | Officials: who represents me                                         | E-2      |
+| E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                  | E-5      |
 
 ## Acceptance criteria
 
@@ -22,4 +33,71 @@ without asking anyone.
 
 ### E-1 App scaffold
 
-- Defined after the kickoff answers.
+- Next.js 16 App Router, TypeScript strict as configured, `pnpm dev`/`build`/`start` work.
+- MUI with Tailwind v4 per D-9: one token file (CSS variables) feeds both; MUI in a lower CSS
+  layer; light and dark follow the system with a toggle; party colour tokens exist.
+- Layout shell: app bar with Electa wordmark, primary nav (Map, Races, Vote, Polls), footer with
+  sources link; phone-first, bottom nav under 720px.
+- Validated env config (zod), logger, error and not-found pages.
+- Vitest covers logic; Playwright smoke test opens `/` at phone and desktop width.
+- Dockerfile (multi-stage, node 24.22.2, standalone output); `check-versions` sees it.
+
+### E-2 Source adapter framework
+
+- `fetchSource` helper: User-Agent, timeout, retry with backoff on 429/503 honouring
+  `Retry-After`, zod parse, returns a typed `SourceResult<T>` (`ok` with data, `asOf` and
+  `source`, or `unavailable` with a reason). Never throws to the page.
+- Per-call cache policy (Next fetch `revalidate`), written next to each fetch.
+- A `SourceBadge` component showing source name, link and "as of" time.
+- Tests on fixtures; no network.
+
+### E-3 US map component
+
+- SVG map from public-domain Census-derived TopoJSON (us-atlas or equivalent), Albers USA
+  projection, states with AK/HI insets; district layer when district geometry is supplied.
+- Each shape: fill from a token, pattern overlay option for non-colour encoding, keyboard
+  focusable, accessible name ("Pennsylvania: called, Republican"), tooltip/popover on hover,
+  focus and tap.
+- A text table alternative of the same data next to or under the map.
+- Renders server-side; interactive parts are a small client component. No layout shift.
+
+### E-4 2026 race model and race list
+
+- Domain types: `Election`, `Race` (office, state, district, special flag), `Candidate`,
+  `RaceStatus` (`no-race` | `not-called` | `called` with winner, caller, calledAt | `runoff`).
+- Adapter(s) for the race list and calls from the sources in `docs/DATA-SOURCES.md`, with
+  fixtures, mapped into the domain types.
+
+### E-5 Called-races map (Senate and governor)
+
+- `/map` shows a toggle between Senate and Governor for 2026.
+- Each state is coloured by status: called (party of winner), not yet called, no race this
+  cycle; specials shown distinctly. Legend with counts.
+- Every called race says who called it and when; the map shows its sources and "as of" time.
+- Updates without reloading the page while results are coming in (polling the server route on
+  a short interval), with an honest "updated N min ago".
+- Seat tally: seats held + won so far per party, seats still uncalled, majority line.
+- Works at phone width; text table alternative; tests for status → colour/label logic.
+
+### E-6 Called-races map (House)
+
+- District map using the boundaries in effect for 2026 (mid-decade redistricting included),
+  with the same status colouring, caller and "as of".
+- Balance-of-power bar (218 for a majority) with called and uncalled seats.
+- Zoom to a state; a list view for small districts.
+
+### E-7 Race pages
+
+- `/races/[id]`: candidates (sorted by the stated rule), votes and share where reported, %
+  of expected vote, call status with caller, sources.
+
+### E-8 Vote info
+
+- `/vote`: pick a state (or ZIP) → official registration, polling place, ID and deadline links
+  from a per-state dataset sourced from official sites; polling-place lookup via an official API
+  when a key is configured, otherwise the official state link.
+
+### E-9 Polls
+
+- Latest polls per race with pollster, dates, sample size, population and MoE; sources credited.
+  No average unless the source publishes one (then name it).
