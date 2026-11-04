@@ -26,7 +26,7 @@ without asking anyone.
 | E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race      | E-4      |
 | E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
 | E-17 | ready  | P1       | Product scope in the harness: vision, epics, long-run autopilot        | E-0      |
-| E-18 | ready  | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6      |
+| E-18 | done   | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6      |
 | E-19 | ready  | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6      |
 | E-20 | ready  | P1       | Results history store: snapshot every refresh to chart the count       | E-4      |
 | E-21 | ready  | P1       | County-level results and maps (live where sources allow, history)      | E-6      |
@@ -150,7 +150,7 @@ without asking anyone.
 
 - `/` on election nights (and `/live` always): chamber control bars for House, Senate,
   governors; a feed of calls as they happen with outlet and time; closest uncalled races; races to
-  watch; live indicator. Each tile links to its race.
+  watch; live indicator. Each tile links to its race. Shipped: bars, feed, closest races, live light; races to watch moved to E-26.
 
 ### E-19 Race results depth
 
