@@ -1,5 +1,6 @@
 import { OFFICE_TITLE, type MapOffice } from "@/app/map/[office]/map-view.ts";
-import { raceHref, type OfficeData } from "@/app/live/dashboard.ts";
+import type { OfficeData } from "@/app/live/dashboard.ts";
+import { raceHref } from "@/lib/races/race-detail.ts";
 import type { Party } from "@/lib/races/types.ts";
 
 // The feed of race calls. civicAPI flags each winner but publishes no call time, so the feed
@@ -35,7 +36,7 @@ export const callItems = (offices: ReadonlyArray<OfficeData & { asOf: string }>)
           return [
             {
               id: race.id,
-              href: raceHref(race),
+              href: raceHref(race.id),
               office: OFFICE_TITLE[office],
               title: race.key.special ? `${race.name} (special)` : race.name,
               winner: winner.name,

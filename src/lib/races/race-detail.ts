@@ -29,6 +29,9 @@ export type RaceDetail = {
   candidates: readonly DetailCandidate[];
 };
 
+// Every race has its own page; maps, lists and the live dashboard link to it.
+export const raceHref = (id: string): string => `/races/${encodeURIComponent(id)}`;
+
 export const shapeIdFor = (race: Race): string => {
   if (race.key.office !== "house") return race.key.state;
   const seat =
