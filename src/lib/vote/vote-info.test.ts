@@ -2,26 +2,37 @@ import { describe, expect, it } from "vitest";
 
 import { STATES } from "@/lib/geo/states.ts";
 import {
+  linkCheckFor,
   StateLinksFileSchema,
   stateFromSlug,
   stateLinks,
+  stateUrls,
   voteStates,
   voteTopics,
 } from "@/lib/vote/vote-info.ts";
+import linkCheckRecord from "@/lib/vote/link-check.json" with { type: "json" };
 
 describe("stateLinks", () => {
   it("has an entry for each of the 50 states and DC", () => {
     expect(STATES.filter((state) => stateLinks(state.postal) === undefined)).toEqual([]);
   });
 
-  it("gives every entry an https office link and a verification date", () => {
-    const bad = STATES.filter((state) => {
-      const links = stateLinks(state.postal);
-      return !(
-        links?.officeUrl.startsWith("https://") && /^\d{4}-\d{2}-\d{2}$/.test(links.verifiedOn)
-      );
-    });
+  it("gives every entry an https office link", () => {
+    const bad = STATES.filter(
+      (state) => !stateLinks(state.postal)?.officeUrl.startsWith("https://"),
+    );
     expect(bad).toEqual([]);
+  });
+
+  it("has a recorded link check for every URL of all 51 entries", () => {
+    const recorded = new Set(linkCheckRecord.results.map((result) => result.url));
+    const missing = STATES.flatMap((state) => {
+      const links = stateLinks(state.postal);
+      return links === undefined
+        ? [state.postal]
+        : stateUrls(links).filter((url) => !recorded.has(url));
+    });
+    expect(missing).toEqual([]);
   });
 
   it("returns nothing for an unknown or inherited key", () => {
@@ -31,7 +42,7 @@ describe("stateLinks", () => {
 });
 
 describe("StateLinksFileSchema", () => {
-  const entry = { officeUrl: "https://example.gov/", verifiedOn: "2026-11-04", deadlines: [] };
+  const entry = { officeUrl: "https://example.gov/", deadlines: [] };
 
   it("rejects a deadline that doesn't name its source and date", () => {
     const deadline = { kind: "register", election: "General", text: "Oct 13" };
@@ -87,7 +98,6 @@ describe("voteTopics", () => {
     const topics = voteTopics(state, {
       officeUrl: "https://sos.example.gov/",
       registerUrl: "https://register.example.gov/",
-      verifiedOn: "2026-11-04",
       deadlines: [],
     });
     const register = topics.find((topic) => topic.id === "register");
@@ -97,14 +107,55 @@ describe("voteTopics", () => {
     );
   });
 
-  it("falls back to the state office, not a guessed page, when a link is missing", () => {
+  it("falls back to the state office, labelled as its main page, when a link is missing", () => {
     const topics = voteTopics(state, {
       officeUrl: "https://sos.example.gov/",
-      verifiedOn: "2026-11-04",
       deadlines: [],
     });
-    expect(topics.find((topic) => topic.id === "check")?.links[0]?.url).toBe(
-      "https://sos.example.gov/",
-    );
+    const check = topics.find((topic) => topic.id === "check")?.links[0];
+    expect(check?.url).toBe("https://sos.example.gov/");
+    expect(check?.label).toBe("Georgia election office (main page)");
+    expect(check?.note).toContain("main page");
+  });
+
+  it("adds no fallback note when the state has its own link", () => {
+    const topics = voteTopics(state, {
+      officeUrl: "https://sos.example.gov/",
+      registerUrl: "https://register.example.gov/",
+      deadlines: [],
+    });
+    expect(topics.find((topic) => topic.id === "register")?.links[0]?.note).toBeUndefined();
+  });
+});
+
+describe("linkCheckFor", () => {
+  const links = {
+    officeUrl: "https://sos.example.gov/",
+    registerUrl: "https://register.example.gov/",
+    checkRegistrationUrl: "https://lookup.example.gov/",
+    deadlines: [],
+  };
+
+  it("confirms only links the recorded check reached with a 2xx answer", () => {
+    const check = linkCheckFor(links, {
+      checkedOn: "2026-11-04",
+      results: [
+        { url: "https://sos.example.gov/", status: 200, error: null },
+        { url: "https://register.example.gov/", status: 403, error: null },
+      ],
+    });
+    expect(check.checkedOn).toBe("2026-11-04");
+    expect([...check.unconfirmed]).toEqual([
+      "https://register.example.gov/",
+      "https://lookup.example.gov/",
+    ]);
+  });
+
+  it("counts a network failure as unconfirmed", () => {
+    const check = linkCheckFor(links, {
+      checkedOn: "2026-11-04",
+      results: [{ url: "https://sos.example.gov/", status: null, error: "fetch failed" }],
+    });
+    expect(check.unconfirmed.has("https://sos.example.gov/")).toBe(true);
   });
 });

@@ -6,7 +6,13 @@ import { Suspense } from "react";
 import { AuthorityNote } from "@/app/vote/AuthorityNote.tsx";
 import { PollingLookup } from "@/app/vote/[state]/PollingLookup.tsx";
 import { civicDutyLink } from "@/lib/vote/civicduty.ts";
-import { stateFromSlug, stateLinks, voteStates, voteTopics } from "@/lib/vote/vote-info.ts";
+import {
+  linkCheckFor,
+  stateFromSlug,
+  stateLinks,
+  voteStates,
+  voteTopics,
+} from "@/lib/vote/vote-info.ts";
 
 type Params = { state: string };
 
@@ -31,19 +37,15 @@ const dayFormat = new Intl.DateTimeFormat("en-US", {
 });
 const formatDay = (ymd: string): string => dayFormat.format(new Date(`${ymd}T00:00:00Z`));
 
-const VoteStatePage = async ({
-  params,
-  searchParams,
-}: {
-  params: Promise<Params>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) => {
+const VoteStatePage = async ({ params }: { params: Promise<Params> }) => {
   const { state: slug } = await params;
   const state = stateFromSlug(slug);
   const links = state === undefined ? undefined : stateLinks(state.postal);
   if (state === undefined || links === undefined) notFound();
 
   const topics = voteTopics(state, links);
+  const linkCheck = linkCheckFor(links);
+  const unconfirmedCount = linkCheck.unconfirmed.size;
   const civicDuty = civicDutyLink();
 
   return (
@@ -54,7 +56,9 @@ const VoteStatePage = async ({
         </Link>
         <h1 className="text-3xl font-bold tracking-tight text-ink">How to vote in {state.name}</h1>
         <p className="text-sm text-muted">
-          Links checked against {state.name}&apos;s official sites on {formatDay(links.verifiedOn)}.
+          {unconfirmedCount === 0
+            ? `Links checked against ${state.name}'s official sites on ${formatDay(linkCheck.checkedOn)}.`
+            : `Links checked on ${formatDay(linkCheck.checkedOn)}. ${unconfirmedCount === 1 ? "One link" : `${unconfirmedCount} links`} couldn't be confirmed (some state sites block automated checks) and ${unconfirmedCount === 1 ? "is" : "are"} marked below.`}{" "}
           Sources: the state&apos;s own election pages, USA.gov and the National Association of
           Secretaries of State.
         </p>
@@ -77,8 +81,11 @@ const VoteStatePage = async ({
                     {link.label}
                     <span className="text-sm text-muted no-underline">
                       Official source: {link.official}
+                      {linkCheck.unconfirmed.has(link.url) &&
+                        ` · Not confirmed by the check on ${formatDay(linkCheck.checkedOn)}`}
                     </span>
                   </a>
+                  {link.note !== undefined && <p className="text-sm text-muted">{link.note}</p>}
                 </li>
               ))}
             </ul>
@@ -124,7 +131,7 @@ const VoteStatePage = async ({
       </section>
 
       <Suspense fallback={<p className="text-muted">Loading the polling place lookup…</p>}>
-        <PollingLookup searchParams={searchParams} />
+        <PollingLookup />
       </Suspense>
 
       {civicDuty !== undefined && (

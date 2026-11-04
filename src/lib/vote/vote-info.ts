@@ -1,12 +1,14 @@
 import { z } from "zod";
 
 import { stateByPostal, STATES, type StateInfo } from "@/lib/geo/states.ts";
+import rawLinkCheck from "@/lib/vote/link-check.json" with { type: "json" };
 import rawStateLinks from "@/lib/vote/state-links.json" with { type: "json" };
 
 // Per-state official voting links, kept by hand in state-links.json. Every URL there is an
-// address published by the state itself and was fetched on `verifiedOn`; anything we could not
-// confirm is left out, so the page falls back to a federal or state-office link instead of
-// guessing. Deadlines are only ever shown from an entry that names its source and date.
+// address published by the state itself; anything we could not find is left out, so the page
+// falls back to the state office or a federal link instead of guessing. `pnpm check:vote-links`
+// fetches each URL and records the outcome in link-check.json, which the page shows. Deadlines
+// are only ever shown from an entry that names its source and date.
 
 const Url = z.url({ protocol: /^https$/ });
 const IsoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -26,7 +28,6 @@ const StateLinksSchema = z.object({
   officeUrl: Url,
   registerUrl: Url.optional(),
   checkRegistrationUrl: Url.optional(),
-  verifiedOn: IsoDay,
   deadlines: z.array(DeadlineSchema),
 });
 
@@ -35,6 +36,47 @@ export const StateLinksFileSchema = z.object({ states: z.record(z.string(), Stat
 export type StateLinks = z.infer<typeof StateLinksSchema>;
 
 const FILE = StateLinksFileSchema.parse(rawStateLinks);
+
+const LinkCheckFileSchema = z.object({
+  checkedOn: IsoDay,
+  results: z.array(
+    z.object({
+      url: z.string(),
+      status: z.number().int().nullable(),
+      error: z.string().nullable(),
+    }),
+  ),
+});
+
+type LinkCheckFile = z.infer<typeof LinkCheckFileSchema>;
+
+const LINK_CHECK = LinkCheckFileSchema.parse(rawLinkCheck);
+
+// Every official URL in one state's entry (office, registration, deadline sources).
+export const stateUrls = (links: StateLinks): readonly string[] => [
+  ...new Set([
+    links.officeUrl,
+    ...(links.registerUrl === undefined ? [] : [links.registerUrl]),
+    ...(links.checkRegistrationUrl === undefined ? [] : [links.checkRegistrationUrl]),
+    ...links.deadlines.map((deadline) => deadline.sourceUrl),
+  ]),
+];
+
+type LinkCheck = { checkedOn: string; unconfirmed: ReadonlySet<string> };
+
+// A link is confirmed only when the recorded check got a 2xx answer for it. A refusal (many state
+// sites block automated requests with 403), an error or a missing record all count as unconfirmed.
+export const linkCheckFor = (links: StateLinks, record: LinkCheckFile = LINK_CHECK): LinkCheck => {
+  const reached = new Set(
+    record.results
+      .filter((result) => result.status !== null && result.status >= 200 && result.status < 300)
+      .map((result) => result.url),
+  );
+  return {
+    checkedOn: record.checkedOn,
+    unconfirmed: new Set(stateUrls(links).filter((url) => !reached.has(url))),
+  };
+};
 
 export const stateLinks = (postal: string): StateLinks | undefined =>
   Object.hasOwn(FILE.states, postal) ? FILE.states[postal] : undefined;
@@ -46,7 +88,8 @@ export const voteStates = (): readonly StateInfo[] =>
 export const stateFromSlug = (slug: string): StateInfo | undefined =>
   stateByPostal(slug.toUpperCase());
 
-export type OfficialLink = { label: string; url: string; official: string };
+// `note` says when a link stands in for a more specific page Electa doesn't have.
+export type OfficialLink = { label: string; url: string; official: string; note?: string };
 
 export type VoteTopic = {
   id: "office" | "register" | "check" | "mail" | "polling" | "id";
@@ -89,17 +132,22 @@ const stateLink = (label: string, url: string): OfficialLink => ({
   official: hostOf(url),
 });
 
+const officeFallback = (state: StateInfo, url: string, what: string): OfficialLink => ({
+  ...stateLink(`${state.name} election office (main page)`, url),
+  note: `Electa doesn't have a direct ${what} link for ${state.name}, so this is the office's main page.`,
+});
+
 // The topics a voter asks about, each with the state's own link when we have one and the federal
 // guidance next to it. The state election office is always the final authority.
 export const voteTopics = (state: StateInfo, links: StateLinks): readonly VoteTopic[] => {
   const office = stateLink(`${state.name} election office`, links.officeUrl);
   const register =
     links.registerUrl === undefined
-      ? office
+      ? officeFallback(state, links.officeUrl, "registration")
       : stateLink(`Register in ${state.name}`, links.registerUrl);
   const check =
     links.checkRegistrationUrl === undefined
-      ? office
+      ? officeFallback(state, links.officeUrl, "registration check")
       : stateLink(`Check your registration in ${state.name}`, links.checkRegistrationUrl);
   return [
     {

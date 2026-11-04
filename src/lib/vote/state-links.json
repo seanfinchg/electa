@@ -4,322 +4,271 @@
       "officeUrl": "https://www.sos.alabama.gov/alabama-votes",
       "registerUrl": "https://www.sos.alabama.gov/alabama-votes/voter/register-to-vote",
       "checkRegistrationUrl": "https://myinfo.alabamavotes.gov/VoterView/RegistrantSearch.do",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "AK": {
       "officeUrl": "https://www.elections.alaska.gov/",
       "registerUrl": "https://voterregistration.alaska.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "AZ": {
       "officeUrl": "https://azsos.gov/elections",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "AR": {
       "officeUrl": "https://www.sos.arkansas.gov/elections",
       "registerUrl": "https://www.sos.arkansas.gov/elections/voter-information/voter-registration-information",
       "checkRegistrationUrl": "https://www.voterview.ar-nova.org/voterview",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "CA": {
       "officeUrl": "https://www.sos.ca.gov/elections",
       "registerUrl": "https://registertovote.ca.gov/",
       "checkRegistrationUrl": "https://voterstatus.sos.ca.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "CO": {
       "officeUrl": "https://www.coloradosos.gov/pubs/elections/",
       "registerUrl": "https://www.sos.state.co.us/voter/pages/pub/olvr/verifyNewVoter.xhtml",
       "checkRegistrationUrl": "https://www.sos.state.co.us/voter/pages/pub/home.xhtml",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "CT": {
       "officeUrl": "https://portal.ct.gov/sots/election-services",
       "registerUrl": "https://voterregistration.ct.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "DE": {
       "officeUrl": "https://elections.delaware.gov/",
       "registerUrl": "https://ivote.de.gov/",
       "checkRegistrationUrl": "https://ivote.de.gov/VoterView",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "DC": {
       "officeUrl": "https://www.dcboe.org/",
       "registerUrl": "https://www.dcboe.org/Voters/Register-To-Vote",
       "checkRegistrationUrl": "https://www.dcboe.org/Voters/Register-To-Vote/Check-Voter-Registration-Status",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "FL": {
       "officeUrl": "https://dos.fl.gov/elections/",
       "checkRegistrationUrl": "https://registration.elections.myflorida.com/CheckVoterStatus",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "GA": {
       "officeUrl": "https://sos.ga.gov/",
       "registerUrl": "https://registertovote.sos.ga.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "HI": {
       "officeUrl": "https://elections.hawaii.gov/",
       "registerUrl": "https://olvr.hawaii.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "ID": {
       "officeUrl": "https://voteidaho.gov/",
       "registerUrl": "https://idahovotes.gov/voter-registration/",
       "checkRegistrationUrl": "https://elections.sos.idaho.gov/ElectionLink/ElectionLink/VoterSearch.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "IL": {
       "officeUrl": "https://elections.il.gov/",
       "registerUrl": "https://ova.elections.il.gov/",
       "checkRegistrationUrl": "https://ova.elections.il.gov/RegistrationLookup.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "IN": {
       "officeUrl": "https://www.in.gov/sos/elections/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "IA": {
       "officeUrl": "https://sos.iowa.gov/elections/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "KS": {
       "officeUrl": "https://sos.ks.gov/elections/elections.html",
       "registerUrl": "https://www.kdor.ks.gov/Apps/VoterReg/Default.aspx",
       "checkRegistrationUrl": "https://myvoteinfo.voteks.org/VoterView/RegistrantSearch.do",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "KY": {
       "officeUrl": "https://elect.ky.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "LA": {
       "officeUrl": "https://www.sos.la.gov/",
       "registerUrl": "https://voterportal.sos.la.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "ME": {
       "officeUrl": "https://www.maine.gov/sos/elections-voting",
       "checkRegistrationUrl": "https://www.maine.gov/portal/government/edemocracy/voter_lookup.php",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MD": {
       "officeUrl": "https://elections.maryland.gov/",
       "checkRegistrationUrl": "https://voterservices.elections.maryland.gov/votersearch",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MA": {
       "officeUrl": "https://www.sec.state.ma.us/divisions/elections/",
       "registerUrl": "https://www.sec.state.ma.us/ovr/",
       "checkRegistrationUrl": "https://www.sec.state.ma.us/wheredoivotema/bal/myelectioninfo.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MI": {
       "officeUrl": "https://www.michigan.gov/sos/elections",
       "registerUrl": "https://mvic.sos.state.mi.us/registervoter",
       "checkRegistrationUrl": "https://mvic.sos.state.mi.us/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MN": {
       "officeUrl": "https://www.sos.mn.gov/elections-voting/",
       "registerUrl": "https://mnvotes.sos.mn.gov/VoterRegistration/VoterRegistrationMain.aspx",
       "checkRegistrationUrl": "https://mnvotes.sos.mn.gov/VoterStatus.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MS": {
       "officeUrl": "https://www.sos.ms.gov/elections-voting",
       "checkRegistrationUrl": "https://www.msegov.com/sos/voter_registration/AmIRegistered",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MO": {
       "officeUrl": "https://www.sos.mo.gov/elections",
       "registerUrl": "https://s1.sos.mo.gov/elections/voterregistration/",
       "checkRegistrationUrl": "https://s1.sos.mo.gov/elections/voterlookup/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "MT": {
       "officeUrl": "https://sosmt.gov/elections/",
       "checkRegistrationUrl": "https://app.mt.gov/voterinfo/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NE": {
       "officeUrl": "https://sos.nebraska.gov/elections",
       "registerUrl": "https://www.nebraska.gov/apps-sos-voter-registration/",
       "checkRegistrationUrl": "https://www.votercheck.necvr.ne.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NV": {
       "officeUrl": "https://www.nvsos.gov/sos/elections",
       "registerUrl": "https://www.nvsos.gov/sosvoterservices/Registration/step1.aspx",
       "checkRegistrationUrl": "https://nvsos.gov/sosvoterservices/Registration/CheckVoterRegistration.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NH": {
       "officeUrl": "https://www.sos.nh.gov/elections",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NJ": {
       "officeUrl": "https://www.nj.gov/state/elections/",
       "registerUrl": "https://voter.svrs.nj.gov/register",
       "checkRegistrationUrl": "https://voter.svrs.nj.gov/registration-check",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NM": {
       "officeUrl": "https://www.sos.nm.gov/voting-and-elections/",
       "checkRegistrationUrl": "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NY": {
       "officeUrl": "https://elections.ny.gov/",
       "registerUrl": "https://dmv.ny.gov/more-info/electronic-voter-registration-application",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "NC": {
       "officeUrl": "https://www.ncsbe.gov/",
       "registerUrl": "https://www.ncsbe.gov/registering",
       "checkRegistrationUrl": "https://vt.ncsbe.gov/RegLkup/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "ND": {
       "officeUrl": "https://vip.sos.nd.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "OH": {
       "officeUrl": "https://www.ohiosos.gov/elections/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "OK": {
       "officeUrl": "https://oklahoma.gov/elections.html",
       "registerUrl": "https://oklahoma.gov/elections/voter-registration.html",
       "checkRegistrationUrl": "https://okvoterportal.okelections.us/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "OR": {
       "officeUrl": "https://sos.oregon.gov/elections",
       "checkRegistrationUrl": "https://secure.sos.state.or.us/orestar/vr/showVoterSearch.do",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "PA": {
       "officeUrl": "https://www.vote.pa.gov/",
       "registerUrl": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationApplication.aspx",
       "checkRegistrationUrl": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationStatus.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "RI": {
       "officeUrl": "https://vote.sos.ri.gov/",
       "registerUrl": "https://vote.sos.ri.gov/Voter/RegisterToVote",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "SC": {
       "officeUrl": "https://scvotes.gov/",
       "registerUrl": "https://scvotes.gov/voters/register-to-vote/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "SD": {
       "officeUrl": "https://sdsos.gov/elections-voting/",
       "registerUrl": "https://sdsos.gov/elections-voting/voting/register-to-vote/",
       "checkRegistrationUrl": "https://vip.sdsos.gov/viplogin.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "TN": {
       "officeUrl": "https://sos.tn.gov/elections",
       "registerUrl": "https://ovr.govote.tn.gov/",
       "checkRegistrationUrl": "https://tnmap.tn.gov/voterlookup/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "TX": {
       "officeUrl": "https://www.sos.texas.gov/elections/index.shtml",
       "registerUrl": "https://www.sos.texas.gov/elections/voter/reqvr.shtml",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "UT": {
       "officeUrl": "https://vote.utah.gov/",
       "registerUrl": "https://secure.utah.gov/voterreg/index.html",
       "checkRegistrationUrl": "https://votesearch.utah.gov/voter-search/search/search-by-voter/voter-info",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "VT": {
       "officeUrl": "https://sos.vermont.gov/elections/",
       "registerUrl": "https://olvr.vermont.gov/",
       "checkRegistrationUrl": "https://mvp.vermont.gov/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "VA": {
       "officeUrl": "https://www.elections.virginia.gov/",
       "registerUrl": "https://www.elections.virginia.gov/registration/how-to-register/",
       "checkRegistrationUrl": "https://vote.elections.virginia.gov/VoterInformation",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "WA": {
       "officeUrl": "https://www.sos.wa.gov/elections",
       "registerUrl": "https://voter.votewa.gov/WhereToVote.aspx",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "WV": {
       "officeUrl": "https://sos.wv.gov/elections/",
       "registerUrl": "https://ovr.sos.wv.gov/Register/Landing",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "WI": {
       "officeUrl": "https://elections.wi.gov/",
       "registerUrl": "https://myvote.wi.gov/en-us/Register-To-Vote",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     },
     "WY": {
       "officeUrl": "https://sos.wyo.gov/Elections/",
-      "verifiedOn": "2026-11-04",
       "deadlines": []
     }
   }
