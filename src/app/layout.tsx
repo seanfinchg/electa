@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import "@/app/globals.css";
 import { AppShell } from "@/components/shell/AppShell.tsx";
+import { FONT_VARIABLES } from "@/theme/fonts.ts";
 import { ThemeRegistry } from "@/theme/ThemeRegistry.tsx";
 import { THEME_COLOR } from "@/theme/theme-color.ts";
 
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
 };
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
-  <html lang="en" suppressHydrationWarning>
+  <html lang="en" className={FONT_VARIABLES} suppressHydrationWarning>
     <body>
       {/* Sets the light/dark class before paint, so there is no flash of the wrong theme. */}
       <InitColorSchemeScript attribute="class" defaultMode="system" />

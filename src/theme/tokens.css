@@ -1,19 +1,30 @@
-/* Electa design tokens: the single source of colour, type and shape for both Tailwind
-   (globals.css @theme) and MUI (theme.ts reads the same variables). "Calm civic": neutral
-   surfaces, one restrained accent that isn't a party colour, conventional party colours.
-   Every foreground/background pair here meets WCAG 2.2 AA contrast. */
+/* Electa design tokens: the single source of colour, type, shape, elevation and data-viz styles
+   for both Tailwind (globals.css @theme) and MUI (theme.ts reads the same variables).
+   The identity (docs/brand.md): newsprint paper and ink, one teal accent that belongs to no
+   party, a serif for headlines and a civic sans for everything else. Party colours follow the
+   US convention and appear only in data. Every foreground/background pair used for text meets
+   WCAG 2.2 AA (4.5:1) and every data mark meets 3:1; tokens.test.ts checks both schemes. */
 :root,
 .light {
-  --electa-bg: #f6f7f9;
+  /* Surfaces: warm newsprint page, white cards, a darker paper for wells and tracks. */
+  --electa-bg: #f7f5f0;
   --electa-surface: #ffffff;
-  --electa-surface-2: #eef0f3;
-  --electa-line: #d9dde3;
-  --electa-ink: #161a21;
-  --electa-muted: #5a6270;
-  --electa-accent: #0f6e66;
+  --electa-surface-2: #efebe3;
+  --electa-line: #ddd8cd;
+  --electa-line-strong: #8a8478;
+
+  /* Text. */
+  --electa-ink: #16181c;
+  --electa-muted: #5c5f66;
+
+  /* Brand accent ("ballot teal"): links, primary actions, focus. Never a party colour. */
+  --electa-accent: #0a6b63;
   --electa-accent-ink: #ffffff;
-  --electa-focus: #0f6e66;
-  --electa-ok: #1f7a3a;
+  --electa-accent-soft: #dcefeb;
+  --electa-focus: #0a6b63;
+
+  /* Status. */
+  --electa-ok: #1d7438;
   --electa-warn: #8a5a00;
   --electa-bad: #b3261e;
 
@@ -24,24 +35,44 @@
   --electa-rep-soft: #f0b2ae;
   --electa-ind: #7a5c00;
   --electa-ind-soft: #e6d39a;
-  --electa-uncalled: #b9bfc8;
-  --electa-no-race: #e8eaee;
+  --electa-uncalled: #bcb7ad;
+  --electa-no-race: #e9e5dc;
 
+  /* Data viz: the hairline between map shapes and bar segments. Axes use line-strong, gridlines
+     use line. */
+  --electa-map-edge: #ffffff;
+
+  /* Elevation: a hairline shadow for cards, a soft lift for popovers. */
+  --electa-shadow-card: 0 1px 2px rgb(22 24 28 / 0.06);
+  --electa-shadow-raised: 0 2px 6px rgb(22 24 28 / 0.08), 0 12px 32px rgb(22 24 28 / 0.12);
+
+  /* Type: next/font sets --font-public-sans and --font-newsreader on <html> (layout.tsx). */
   --electa-font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --electa-radius: 12px;
+    var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  --electa-font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  /* Shape: small radii read as print, not as an app. */
+  --electa-radius-sm: 4px;
+  --electa-radius: 8px;
+  --electa-radius-lg: 14px;
 }
 
 .dark {
-  --electa-bg: #0f1216;
-  --electa-surface: #171b21;
-  --electa-surface-2: #1f242c;
-  --electa-line: #2e353f;
-  --electa-ink: #e9ecf0;
-  --electa-muted: #a3abb7;
-  --electa-accent: #4fc3b6;
-  --electa-accent-ink: #062723;
-  --electa-focus: #4fc3b6;
+  --electa-bg: #0f1114;
+  --electa-surface: #171a1e;
+  --electa-surface-2: #1f2328;
+  --electa-line: #2e333a;
+  --electa-line-strong: #6f747d;
+
+  --electa-ink: #ece9e3;
+  --electa-muted: #a7a49c;
+
+  --electa-accent: #4fc1b1;
+  --electa-accent-ink: #04231f;
+  --electa-accent-soft: #12332f;
+  --electa-focus: #4fc1b1;
+
   --electa-ok: #6fcf8a;
   --electa-warn: #f0b84a;
   --electa-bad: #f2867f;
@@ -52,6 +83,11 @@
   --electa-rep-soft: #6b2a27;
   --electa-ind: #d9b54a;
   --electa-ind-soft: #5a4a17;
-  --electa-uncalled: #59616d;
-  --electa-no-race: #232931;
+  --electa-uncalled: #5c5f66;
+  --electa-no-race: #23262b;
+
+  --electa-map-edge: #0f1114;
+
+  --electa-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --electa-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
 }

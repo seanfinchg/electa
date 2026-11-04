@@ -18,9 +18,12 @@ const palette = {
 export const theme = createTheme({
   cssVariables: { colorSchemeSelector: "class", nativeColor: true },
   colorSchemes: { light: { palette }, dark: { palette } },
-  shape: { borderRadius: 12 },
+  // Matches --electa-radius (8px); MUI needs a number here to scale its own radii.
+  shape: { borderRadius: 8 },
   typography: {
     fontFamily: token("font-sans"),
+    h1: { fontFamily: token("font-serif") },
+    h2: { fontFamily: token("font-serif") },
     button: { textTransform: "none", fontWeight: 600 },
   },
   components: {
