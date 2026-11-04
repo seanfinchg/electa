@@ -7,24 +7,38 @@ more definition), `ready` (autopilot may take it), `in-progress`, `blocked` (see
 Each `ready` item needs acceptance criteria below the table, so it can be built and checked
 without asking anyone.
 
-| ID   | Status | Priority | Title                                                                | Deps     |
-| ---- | ------ | -------- | -------------------------------------------------------------------- | -------- |
-| E-0  | done   | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs             |          |
-| E-1  | done   | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell     | E-0      |
-| E-2  | done   | P1       | Source adapter framework: typed fetch, zod, cache, fixtures          | E-1      |
-| E-3  | done   | P1       | US map component: states and districts, accessible SVG               | E-1      |
-| E-4  | done   | P1       | 2026 race model and race list (Senate, governor, House)              | E-2      |
-| E-5  | done   | P1       | Called-races map: Senate and governor, with who called each race     | E-3, E-4 |
-| E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar       | E-5      |
-| E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                | E-4      |
-| E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup | E-2      |
-| E-9  | ready  | P2       | Polls: latest polls by race with pollster details                    | E-4      |
-| E-10 | idea   | P3       | News aggregation from outlet feeds                                   | E-2      |
-| E-11 | idea   | P3       | Officials: who represents me                                         | E-2      |
-| E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                  | E-5      |
-| E-13 | done   | P1       | Code quality: stricter lint gates, dead-code and style-rule checks   | E-0      |
-| E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race    | E-4      |
-| E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)               | E-4      |
+| ID   | Status | Priority | Title                                                                  | Deps     |
+| ---- | ------ | -------- | ---------------------------------------------------------------------- | -------- |
+| E-0  | done   | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs               |          |
+| E-1  | done   | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell       | E-0      |
+| E-2  | done   | P1       | Source adapter framework: typed fetch, zod, cache, fixtures            | E-1      |
+| E-3  | done   | P1       | US map component: states and districts, accessible SVG                 | E-1      |
+| E-4  | done   | P1       | 2026 race model and race list (Senate, governor, House)                | E-2      |
+| E-5  | done   | P1       | Called-races map: Senate and governor, with who called each race       | E-3, E-4 |
+| E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar         | E-5      |
+| E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
+| E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2      |
+| E-9  | ready  | P2       | Polls: latest polls by race with pollster details                      | E-4      |
+| E-10 | idea   | P3       | News aggregation from outlet feeds                                     | E-2      |
+| E-11 | idea   | P3       | Officials: who represents me                                           | E-2      |
+| E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                    | E-5      |
+| E-13 | done   | P1       | Code quality: stricter lint gates, dead-code and style-rule checks     | E-0      |
+| E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race      | E-4      |
+| E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
+| E-17 | ready  | P1       | Product scope in the harness: vision, epics, long-run autopilot        | E-0      |
+| E-18 | ready  | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6      |
+| E-19 | ready  | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6      |
+| E-20 | ready  | P1       | Results history store: snapshot every refresh to chart the count       | E-4      |
+| E-21 | ready  | P1       | County-level results and maps (live where sources allow, history)      | E-6      |
+| E-22 | ready  | P1       | Presidential results by state and county, every election with data     | E-15     |
+| E-23 | ready  | P1       | Shift views: swing maps, trends per state/county/district, turnout     | E-15     |
+| E-24 | ready  | P2       | Polls over time per race; averages (source or published method)        | E-9      |
+| E-25 | idea   | P2       | Forecasts and ratings over time (sources whose terms allow it)         | E-9      |
+| E-26 | ready  | P2       | Poll-closing schedule and races-to-watch on election night             | E-18     |
+| E-27 | ready  | P2       | Primaries, specials and runoffs                                        | E-4      |
+| E-28 | idea   | P2       | State legislatures and ballot measures                                 | E-4      |
+| E-29 | idea   | P3       | Officials, campaign finance, news, calendar                            | E-2      |
+| E-30 | idea   | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8      |
 
 ## Acceptance criteria
 
@@ -128,3 +142,26 @@ without asking anyone.
 - `/races/<seat>` history: past winners and margins for every House seat, Senate class and
   governorship, from MIT Election Data + Science Lab (CC0), with the source on screen.
 - Note: district lines change; history is shown per district number with the plan year.
+
+### E-18 Election-night dashboard
+
+- `/` on election nights (and `/live` always): chamber control bars for House, Senate,
+  governors; a feed of calls as they happen with outlet and time; closest uncalled races; races to
+  watch; live indicator. Each tile links to its race.
+
+### E-19 Race results depth
+
+- Per race: votes counted, estimated total and remaining votes and % of expected vote (when a
+  source provides the expected-vote estimate; method stated), vote share, lead in votes and
+  points, leader changes during the count, comparison with the previous election.
+
+### E-20 Results history store
+
+- Every refresh stores a compact snapshot per race (counted, shares, call status) so pages can
+  chart how the count and lead moved, and the dashboard can show "new since you looked".
+- Storage decision needed when it outgrows files (D-21 provisional: JSON snapshots on disk).
+
+### E-21 to E-23 History and shifts
+
+- Every election with data, at the finest level available (county, district), with swing and
+  trend views. Sources: MEDSL (CC0) first; others only with compatible licences.
