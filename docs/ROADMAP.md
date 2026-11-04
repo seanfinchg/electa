@@ -39,7 +39,7 @@ without asking anyone.
 | E-28 | idea   | P2       | State legislatures and ballot measures                                 | E-4      |
 | E-29 | idea   | P3       | Officials, campaign finance, news, calendar                            | E-2      |
 | E-30 | idea   | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8      |
-| E-31 | ready  | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18     |
+| E-31 | done   | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18     |
 
 ## Acceptance criteria
 
