@@ -1,4 +1,5 @@
 import Chip from "@mui/material/Chip";
+import Link from "next/link";
 
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
 import type { RaceDetail } from "@/lib/races/race-detail.ts";
@@ -12,7 +13,7 @@ const STATUS_CLASS: Readonly<Record<RaceDetail["statusKind"], string>> = {
 };
 
 // One race, in full: status with its caller, share of the expected vote counted, and every
-// candidate's share so far.
+// candidate's share so far, with a link to the seat's past results.
 export const RaceDetailCard = ({ race }: { race: RaceDetail }) => (
   <article aria-label={race.title} className="flex flex-col gap-3">
     <header className="flex flex-col gap-2">
@@ -36,5 +37,12 @@ export const RaceDetailCard = ({ race }: { race: RaceDetail }) => (
     ) : (
       <CandidateBars candidates={race.candidates} />
     )}
+    <Link
+      href={race.historyHref}
+      aria-label={`Past results: ${race.title}`}
+      className="inline-flex min-h-11 w-fit items-center text-sm text-accent underline underline-offset-2"
+    >
+      Past results for this seat
+    </Link>
   </article>
 );

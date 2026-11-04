@@ -47,6 +47,7 @@ describe("toDetail", () => {
     const detail = toDetail(house);
     expect(detail).toMatchObject({
       shapeId: "PA-07",
+      historyHref: "/races/history/house-PA-07",
       statusKind: "called",
       statusText: "Called by Desk",
       caller: "Desk",
