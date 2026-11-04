@@ -68,3 +68,13 @@ export const raceId = (election: ElectionId, key: RaceKey): string => {
       : "";
   return `${election}-${key.office}-${key.state}${district}${key.special ? "-special" : ""}`;
 };
+
+// Seats a party holds in the chamber after this election so far, including seats not up this
+// cycle, as the source reports it.
+export type SeatCount = { party: Party; label: string; seats: number };
+
+export type OfficeResults = {
+  races: readonly Race[];
+  // Empty for offices without a chamber total (governors).
+  seats: readonly SeatCount[];
+};

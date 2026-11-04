@@ -4,9 +4,9 @@ import { cacheLife } from "next/cache";
 
 import { env } from "@/env.ts";
 import type { ElectionId } from "@/lib/elections.ts";
-import type { Office, Race } from "@/lib/races/types.ts";
+import type { Office, OfficeResults } from "@/lib/races/types.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
-import { mapAggregateRace } from "@/lib/sources/civicapi/map.ts";
+import { mapAggregateRace, mapSeats } from "@/lib/sources/civicapi/map.ts";
 import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
 import { fetchSource, unavailable, type SourceResult } from "@/lib/sources/fetch-source.ts";
 
@@ -20,7 +20,7 @@ const AGGREGATE_RACE_IDS: Readonly<Record<ElectionId, Partial<Record<Office, num
 export const civicRaces = async (
   election: ElectionId,
   office: Office,
-): Promise<SourceResult<Race[]>> => {
+): Promise<SourceResult<OfficeResults>> => {
   "use cache";
   // The source refreshes every 5–10 s but is easily overloaded; a minute is fresh enough for a
   // map and keeps Electa a polite client.
@@ -41,7 +41,10 @@ export const civicRaces = async (
   if (result.data.test_data) return unavailable(CIVICAPI, "schema", "Source is serving test data");
   return {
     ok: true,
-    data: mapAggregateRace(result.data, { election, office }),
+    data: {
+      races: mapAggregateRace(result.data, { election, office }),
+      seats: office === "governor" ? [] : mapSeats(result.data),
+    },
     // The source's own update time, not ours: it's what the "as of" should say.
     asOf: result.data.last_updated,
     source: CIVICAPI,

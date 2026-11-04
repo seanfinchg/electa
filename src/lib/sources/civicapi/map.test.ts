@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { CIVIC_CALLER, mapAggregateRace, parseRegionKey } from "@/lib/sources/civicapi/map.ts";
+import {
+  CIVIC_CALLER,
+  mapAggregateRace,
+  mapSeats,
+  parseRegionKey,
+} from "@/lib/sources/civicapi/map.ts";
 import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
 
 // Trimmed real responses recorded on election night 2026 (see fixtures/civicapi/README.md).
@@ -85,5 +90,14 @@ describe("mapAggregateRace on the House fixture", () => {
     expect(mapAggregateRace(senateShaped, { office: "house", election: "2026-general" })).toEqual(
       [],
     );
+  });
+});
+
+describe("mapSeats", () => {
+  it("keeps the parties that hold seats, with their party", () => {
+    expect(mapSeats(fixture("race-87528-senate-trimmed.json"))).toEqual([
+      { party: "democratic", label: "Democrats", seats: 50 },
+      { party: "republican", label: "Republicans", seats: 40 },
+    ]);
   });
 });

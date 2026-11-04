@@ -5,6 +5,11 @@ import { ELECTIONS } from "@/lib/elections.ts";
 // Home cards appear as their sections ship; each links to a page that exists.
 const SECTIONS = [
   {
+    href: "/map/senate",
+    title: "Live results map",
+    body: "Senate results by state as they come in, with every called race and who called it.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",

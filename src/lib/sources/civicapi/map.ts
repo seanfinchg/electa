@@ -8,6 +8,7 @@ import {
   type Race,
   type RaceKey,
   type RaceStatus,
+  type SeatCount,
 } from "@/lib/races/types.ts";
 import type { CivicCandidate, CivicRace, CivicRegion } from "@/lib/sources/civicapi/schema.ts";
 
@@ -105,3 +106,11 @@ export const mapAggregateRace = (raw: CivicRace, options: MapOptions): Race[] =>
       return race === undefined ? [] : [race];
     })
     .toSorted((a, b) => a.id.localeCompare(b.id));
+
+// The national rows with seats ("Democrats": 50). Parties with no seats are left out.
+export const mapSeats = (raw: CivicRace): SeatCount[] =>
+  raw.candidates.flatMap((row) =>
+    row.seats === undefined || row.seats === 0
+      ? []
+      : [{ party: toParty(row.party), label: tidy(row.name), seats: row.seats }],
+  );

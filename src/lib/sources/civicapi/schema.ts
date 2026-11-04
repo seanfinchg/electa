@@ -20,8 +20,17 @@ const RegionSchema = z.looseObject({
   candidates: z.array(CandidateSchema),
 });
 
+// National aggregate rows ("Democrats", "Republicans") carry `seats`: seats held after this
+// election so far, including seats not up this cycle.
+const NationalCandidateSchema = z.looseObject({
+  name: z.string(),
+  party: z.string(),
+  seats: z.number().int().nonnegative().optional(),
+});
+
 export const CivicRaceSchema = z.looseObject({
   election_name: z.string(),
+  candidates: z.array(NationalCandidateSchema).default([]),
   election_date: z.string(),
   test_data: z.boolean().default(false),
   last_updated: z.string(),

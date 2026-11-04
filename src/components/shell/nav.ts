@@ -3,6 +3,7 @@ export type NavItem = { href: string; label: string; icon: "home" | "map" | "inf
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
+  { href: "/map", label: "Live map", icon: "map" },
   { href: "/sources", label: "Sources", icon: "info" },
 ];
 
