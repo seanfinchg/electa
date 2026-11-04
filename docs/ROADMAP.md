@@ -16,7 +16,7 @@ without asking anyone.
 | E-4  | done   | P1       | 2026 race model and race list (Senate, governor, House)                | E-2      |
 | E-5  | done   | P1       | Called-races map: Senate and governor, with who called each race       | E-3, E-4 |
 | E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar         | E-5      |
-| E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
+| E-7  | done   | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
 | E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2      |
 | E-9  | ready  | P2       | Polls: latest polls by race with pollster details                      | E-4      |
 | E-10 | idea   | P3       | News aggregation from outlet feeds                                     | E-2      |
