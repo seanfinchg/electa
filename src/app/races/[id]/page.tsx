@@ -20,7 +20,7 @@ import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
 import { formatClock } from "@/lib/format/as-of.ts";
 import { toDetail } from "@/lib/races/race-detail.ts";
-import type { Race } from "@/lib/races/types.ts";
+import { raceId, type Race } from "@/lib/races/types.ts";
 import { civicRaces } from "@/lib/sources/civicapi/races.ts";
 import type { SourceMeta } from "@/lib/sources/fetch-source.ts";
 import { SOURCES } from "@/lib/sources/registry.ts";
@@ -29,9 +29,24 @@ type Params = { id: string };
 
 const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
-// Race ids are only known at request time (there are hundreds and they come from the source), so
-// the page streams its content behind a Suspense boundary; civicRaces caches each office's
-// results for a minute, shared with the maps and /live.
+// Statewide races (Senate, governor) are prerendered from the source's list at build; House
+// seats and any race the build couldn't see render on their first visit. Cache Components needs
+// at least one id, so a known race stands in when the source is down at build time. civicRaces
+// caches each office's results for a minute, shared with the maps and /live.
+const PRERENDERED_OFFICES = ["senate", "governor"] as const;
+const FALLBACK_ID = raceId("2026-general", { office: "senate", state: "GA", special: false });
+
+export const generateStaticParams = async (): Promise<Params[]> => {
+  const election = ELECTIONS["2026-general"].id;
+  const results = await Promise.all(
+    PRERENDERED_OFFICES.map((office) => civicRaces(election, office)),
+  );
+  const ids = results.flatMap((result) =>
+    result.ok ? result.data.races.map((race) => race.id) : [],
+  );
+  return (ids.length > 0 ? ids : [FALLBACK_ID]).map((id) => ({ id }));
+};
+
 export const generateMetadata = async ({
   params,
 }: {
