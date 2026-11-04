@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatAsOf } from "@/lib/format/as-of.ts";
+import { formatAsOf, formatClock } from "@/lib/format/as-of.ts";
 
 const now = new Date("2026-11-04T03:30:00Z"); // 10:30 PM Eastern on Election Night
 
@@ -19,5 +19,16 @@ describe("formatAsOf", () => {
 
   it("handles an unparseable time", () => {
     expect(formatAsOf("not a date", now)).toBe("Update time unknown");
+  });
+});
+
+describe("formatClock", () => {
+  it("shows the time of day in Eastern time, whatever the visitor's zone", () => {
+    expect(formatClock("2026-11-04T07:39:08Z")).toBe("2:39 AM EST");
+    expect(formatClock("2026-11-03T23:00:00Z")).toBe("6:00 PM EST");
+  });
+
+  it("handles an unparseable time", () => {
+    expect(formatClock("soon")).toBe("an unknown time");
   });
 });
