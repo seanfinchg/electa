@@ -10,6 +10,7 @@ import {
   type RaceStatus,
   type SeatCount,
 } from "@/lib/races/types.ts";
+import { SENATE_SPECIALS } from "@/lib/races/senate-specials.ts";
 import type { CivicCandidate, CivicRace, CivicRegion } from "@/lib/sources/civicapi/schema.ts";
 
 // Maps a civicAPI national "aggregate" race (one region per state or district) into Electa races.
@@ -17,12 +18,6 @@ import type { CivicCandidate, CivicRace, CivicRegion } from "@/lib/sources/civic
 // no per-race call time, so `calledAt` is left out and the page shows the data's "as of" time.
 
 export const CIVIC_CALLER = "civicAPI decision desk";
-
-// civicAPI keys Senate specials by state like regular seats. 2026 specials: Florida and Ohio
-// (source: Wikipedia, "2026 United States Senate elections").
-const SENATE_SPECIALS: Readonly<Partial<Record<ElectionId, readonly string[]>>> = {
-  "2026-general": ["FL", "OH"],
-};
 
 const PARTIES: Readonly<Record<string, Party>> = {
   democratic: "democratic",
