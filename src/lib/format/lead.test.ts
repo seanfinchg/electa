@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatLead, formatLeadPoints } from "@/lib/format/lead.ts";
+import { formatLead, formatLeadPoints, formatLeadSize } from "@/lib/format/lead.ts";
 
 describe("formatLeadPoints", () => {
   it("shows one decimal place", () => {
@@ -37,6 +37,20 @@ describe("formatLead", () => {
   });
 
   it("says tied when the counts are level", () => {
-    expect(formatLead(0, 0)).toBe("Tied on votes counted");
+    expect(formatLead(0, 0)).toBe("Tied on votes");
+  });
+});
+
+describe("formatLeadSize", () => {
+  it("gives points and votes without the label", () => {
+    expect(formatLeadSize(2.43, 1203)).toBe("2.4 points (1,203 votes)");
+  });
+
+  it("falls back to votes when the source gives no shares", () => {
+    expect(formatLeadSize(undefined, 1203)).toBe("1,203 votes");
+  });
+
+  it("says when neither is reported", () => {
+    expect(formatLeadSize()).toBe("Not reported");
   });
 });
