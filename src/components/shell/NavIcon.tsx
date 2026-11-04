@@ -3,12 +3,14 @@ import type { NavItem } from "@/components/shell/nav.ts";
 // Inline icons (Material Symbols outlines), so the shell needs no icon package.
 const PATHS: Record<NavItem["icon"], string> = {
   home: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z",
+  // A dot inside a ring (drawn even-odd, so the ring is hollow).
+  live: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16",
   map: "m9 4-6 2v14l6-2 6 2 6-2V4l-6 2zm0 2.2 6 2v11.6l-6-2z",
   info: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m1 15h-2v-6h2zm0-8h-2V7h2z",
 };
 
 export const NavIcon = ({ name }: { name: NavItem["icon"] }) => (
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" className="fill-current">
-    <path d={PATHS[name]} />
+    <path d={PATHS[name]} fillRule="evenodd" />
   </svg>
 );

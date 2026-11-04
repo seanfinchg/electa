@@ -1,9 +1,16 @@
+import Link from "next/link";
+
 import { ElectionStatus } from "@/app/ElectionStatus.tsx";
 import { LinkCard } from "@/components/ui/LinkCard.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
 
 // Home cards appear as their sections ship; each links to a page that exists.
 const SECTIONS = [
+  {
+    href: "/live",
+    title: "Election night dashboard",
+    body: "Control of the Senate, House and governors, race calls as they come in, and the closest races.",
+  },
   {
     href: "/map/senate",
     title: "Live results map",
@@ -29,6 +36,12 @@ const HomePage = () => {
           Results, called races, maps, polls and how to vote, gathered from public sources and
           credited to each one.
         </p>
+        <Link
+          href="/live"
+          className="flex min-h-11 w-fit items-center gap-2 rounded-card bg-accent px-5 py-2 font-semibold text-accent-ink"
+        >
+          See live results
+        </Link>
       </section>
 
       <section aria-label="Sections" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
