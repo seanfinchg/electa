@@ -41,7 +41,7 @@
     "max-params": ["error", 4],
     "max-depth": ["error", 3],
     "no-nested-ternary": "error",
-    "func-style": ["warn", "expression"],
+    "func-style": ["error", "expression"],
     "unicorn/prefer-node-protocol": "error",
     "vitest/expect-expect": [
       "error",

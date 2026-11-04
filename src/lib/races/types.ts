@@ -7,10 +7,10 @@ import type { ElectionId } from "@/lib/elections.ts";
 
 // Party as reported by the source, normalised. Anything else (Libertarian, Green, ...) is
 // "other" with its name kept on the candidate.
-export const PartySchema = z.enum(["democratic", "republican", "independent", "other"]);
+const PartySchema = z.enum(["democratic", "republican", "independent", "other"]);
 export type Party = z.infer<typeof PartySchema>;
 
-export const OfficeSchema = z.enum(["senate", "governor", "house"]);
+const OfficeSchema = z.enum(["senate", "governor", "house"]);
 export type Office = z.infer<typeof OfficeSchema>;
 
 export type RaceKey = {
@@ -34,7 +34,7 @@ export type Candidate = {
 };
 
 // Who called a race and when. A call always names its caller (.claude/rules/neutrality.md).
-export type Call = {
+type Call = {
   winner: Candidate;
   caller: string;
   // When the source says the race was called. Some sources only flag the winner.

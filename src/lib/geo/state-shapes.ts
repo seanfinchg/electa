@@ -10,8 +10,6 @@ import { stateByFips } from "@/lib/geo/states.ts";
 // receives plain path strings and no geo library.
 export type MapShape = { id: string; name: string; d: string; labelAt: [number, number] };
 
-export const STATE_VIEWBOX = "0 0 975 610";
-
 // The JSON import is untyped; this is the shape us-atlas documents.
 type StatesTopology = Topology<{ states: GeometryCollection; nation: GeometryCollection }>;
 

@@ -22,7 +22,7 @@ without asking anyone.
 | E-10 | idea   | P3       | News aggregation from outlet feeds                                   | E-2      |
 | E-11 | idea   | P3       | Officials: who represents me                                         | E-2      |
 | E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                  | E-5      |
-| E-13 | ready  | P1       | Code quality: stricter lint gates, dead-code and style-rule checks   | E-0      |
+| E-13 | done   | P1       | Code quality: stricter lint gates, dead-code and style-rule checks   | E-0      |
 | E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race    | E-4      |
 | E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)               | E-4      |
 

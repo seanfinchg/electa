@@ -13,14 +13,3 @@ export const FILL_CLASS: Readonly<Record<Tone, string>> = {
   uncalled: "fill-uncalled",
   "no-race": "fill-no-race",
 };
-
-export const SWATCH_CLASS: Readonly<Record<Tone, string>> = {
-  dem: "bg-dem",
-  rep: "bg-rep",
-  ind: "bg-ind",
-  "dem-soft": "bg-dem-soft",
-  "rep-soft": "bg-rep-soft",
-  "ind-soft": "bg-ind-soft",
-  uncalled: "bg-uncalled",
-  "no-race": "bg-no-race",
-};

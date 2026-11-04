@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife } from "next/cache";
 
 import { env } from "@/env.ts";
+import { logger } from "@/lib/logger.ts";
 import type { ElectionId } from "@/lib/elections.ts";
 import type { Office, OfficeResults } from "@/lib/races/types.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
@@ -37,7 +38,15 @@ export const civicRaces = async (
     userAgent: env.ELECTA_USER_AGENT,
     timeoutMs: 20_000,
   });
-  if (!result.ok) return result;
+  if (!result.ok) {
+    logger.warn("source unavailable", {
+      source: CIVICAPI.id,
+      office,
+      reason: result.reason,
+      detail: result.detail,
+    });
+    return result;
+  }
   if (result.data.test_data) return unavailable(CIVICAPI, "schema", "Source is serving test data");
   return {
     ok: true,

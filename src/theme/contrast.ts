@@ -4,7 +4,7 @@ const channel = (value: number) => {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 };
 
-export const luminance = (hex: string): number => {
+const luminance = (hex: string): number => {
   const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
   if (match === null) throw new Error(`Not a #rrggbb colour: ${hex}`);
   const [r, g, b] = [match[1], match[2], match[3]].map((part) =>

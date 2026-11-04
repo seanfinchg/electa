@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import "@/app/globals.css";
 import { AppShell } from "@/components/shell/AppShell.tsx";
 import { ThemeRegistry } from "@/theme/ThemeRegistry.tsx";
+import { THEME_COLOR } from "@/theme/theme-color.ts";
 
 export const metadata: Metadata = {
   title: { default: "Electa", template: "%s · Electa" },
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1216" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
   ],
 };
 

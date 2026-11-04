@@ -10,9 +10,7 @@ import { stateByPostal } from "@/lib/geo/states.ts";
 // so it runs in the browser: the page ships the compact TopoJSON once (cached) instead of 435
 // path strings twice (HTML and hydration data).
 export const HOUSE_GEOMETRY_URL = "/geo/house-2026.topo.json";
-export const DISTRICT_VIEWBOX = "0 0 975 610";
-
-export type Bounds = readonly [number, number, number, number];
+type Bounds = readonly [number, number, number, number];
 
 export type DistrictMap = {
   districts: MapShape[];

@@ -13,7 +13,7 @@ export type DetailCandidate = {
   winner: boolean;
 };
 
-export type RaceStatusKind = Race["status"]["kind"];
+type RaceStatusKind = Race["status"]["kind"];
 
 export type RaceDetail = {
   id: string;
