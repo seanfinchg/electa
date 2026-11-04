@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Electa app icon: the brand mark (Wordmark.tsx) on an ink tile, so it reads on light and
+       dark browser chrome alike. Colours are the ink, bg and dark accent tokens. -->
+  <rect width="32" height="32" rx="7" fill="#16181c"/>
+  <rect x="6" y="6" width="2.5" height="20" rx="0.75" fill="#f7f5f0"/>
+  <rect x="10" y="6" width="16" height="5" rx="1.25" fill="#f7f5f0"/>
+  <rect x="10" y="13.5" width="11" height="5" rx="1.25" fill="#4fc1b1"/>
+  <rect x="10" y="21" width="13.5" height="5" rx="1.25" fill="#f7f5f0"/>
+</svg>
