@@ -183,6 +183,11 @@ describe("VoteHubPollsSchema", () => {
     expect(parsed[0]?.sample_size).toBe(1174);
   });
 
+  it("reads a sample size of 0 as not given", () => {
+    const parsed = VoteHubPollsSchema.parse([{ ...row({}), sample_size: 0 }]);
+    expect(parsed[0]?.sample_size).toBeNull();
+  });
+
   it("rejects a poll with a malformed date", () => {
     expect(VoteHubPollsSchema.safeParse([{ ...row({}), end_date: "Oct 3" }]).success).toBe(false);
   });

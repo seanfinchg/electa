@@ -7,10 +7,11 @@ import { z } from "zod";
 
 const YMD = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-const SampleSizeSchema = z.union([
-  z.number().int().positive(),
-  z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().positive()),
-]);
+// A sample size of 0 is how VoteHub marks one the release didn't state (seen live on a House
+// poll, 2026-11-04), so it is read as missing rather than failing the whole list.
+const SampleSizeSchema = z
+  .union([z.number().int().nonnegative(), z.string().regex(/^\d+$/).transform(Number)])
+  .transform((size) => (size === 0 ? null : size));
 
 const AnswerSchema = z.looseObject({
   choice: z.string().trim().min(1),
