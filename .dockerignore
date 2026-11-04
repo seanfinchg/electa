@@ -1,0 +1,12 @@
+# Allowlist: only what the build needs reaches the image.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!src/
+!public/
+src/**/*.test.ts
+src/**/*.test.tsx

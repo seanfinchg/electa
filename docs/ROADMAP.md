@@ -10,7 +10,7 @@ without asking anyone.
 | ID   | Status | Priority | Title                                                                | Deps     |
 | ---- | ------ | -------- | -------------------------------------------------------------------- | -------- |
 | E-0  | done   | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs             |          |
-| E-1  | ready  | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell     | E-0      |
+| E-1  | done   | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell     | E-0      |
 | E-2  | ready  | P1       | Source adapter framework: typed fetch, zod, cache, fixtures          | E-1      |
 | E-3  | ready  | P1       | US map component: states and districts, accessible SVG               | E-1      |
 | E-4  | ready  | P1       | 2026 race model and race list (Senate, governor, House)              | E-2      |

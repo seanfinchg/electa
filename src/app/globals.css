@@ -1,0 +1,56 @@
+/* Layer order: MUI's generated styles sit below Tailwind's utilities, so a className always wins
+   over a component default (DECISIONS D-9). */
+@layer theme, base, mui, components, utilities;
+
+@import "tailwindcss";
+@import "../theme/tokens.css";
+
+/* Dark mode follows the `.dark` class MUI's color-scheme script sets on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind colour names map onto the shared tokens. Use these, never palette colours or
+   arbitrary values. */
+@theme inline {
+  --color-bg: var(--electa-bg);
+  --color-surface: var(--electa-surface);
+  --color-surface-2: var(--electa-surface-2);
+  --color-line: var(--electa-line);
+  --color-ink: var(--electa-ink);
+  --color-muted: var(--electa-muted);
+  --color-accent: var(--electa-accent);
+  --color-accent-ink: var(--electa-accent-ink);
+  --color-focus: var(--electa-focus);
+  --color-ok: var(--electa-ok);
+  --color-warn: var(--electa-warn);
+  --color-bad: var(--electa-bad);
+
+  --color-dem: var(--electa-dem);
+  --color-dem-soft: var(--electa-dem-soft);
+  --color-rep: var(--electa-rep);
+  --color-rep-soft: var(--electa-rep-soft);
+  --color-ind: var(--electa-ind);
+  --color-ind-soft: var(--electa-ind-soft);
+  --color-uncalled: var(--electa-uncalled);
+  --color-no-race: var(--electa-no-race);
+
+  --font-sans: var(--electa-font-sans);
+  --radius-card: var(--electa-radius);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--electa-bg);
+    color: var(--electa-ink);
+    font-family: var(--electa-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--electa-focus);
+    outline-offset: 2px;
+  }
+}

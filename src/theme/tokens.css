@@ -1,0 +1,57 @@
+/* Electa design tokens: the single source of colour, type and shape for both Tailwind
+   (globals.css @theme) and MUI (theme.ts reads the same variables). "Calm civic": neutral
+   surfaces, one restrained accent that isn't a party colour, conventional party colours.
+   Every foreground/background pair here meets WCAG 2.2 AA contrast. */
+:root,
+.light {
+  --electa-bg: #f6f7f9;
+  --electa-surface: #ffffff;
+  --electa-surface-2: #eef0f3;
+  --electa-line: #d9dde3;
+  --electa-ink: #161a21;
+  --electa-muted: #5a6270;
+  --electa-accent: #0f6e66;
+  --electa-accent-ink: #ffffff;
+  --electa-focus: #0f6e66;
+  --electa-ok: #1f7a3a;
+  --electa-warn: #8a5a00;
+  --electa-bad: #b3261e;
+
+  /* Party colours: US convention. "-soft" is for leaning/uncalled-but-leading states. */
+  --electa-dem: #1f5fbf;
+  --electa-dem-soft: #a9c3ec;
+  --electa-rep: #c4302b;
+  --electa-rep-soft: #f0b2ae;
+  --electa-ind: #7a5c00;
+  --electa-ind-soft: #e6d39a;
+  --electa-uncalled: #b9bfc8;
+  --electa-no-race: #e8eaee;
+
+  --electa-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --electa-radius: 12px;
+}
+
+.dark {
+  --electa-bg: #0f1216;
+  --electa-surface: #171b21;
+  --electa-surface-2: #1f242c;
+  --electa-line: #2e353f;
+  --electa-ink: #e9ecf0;
+  --electa-muted: #a3abb7;
+  --electa-accent: #4fc3b6;
+  --electa-accent-ink: #062723;
+  --electa-focus: #4fc3b6;
+  --electa-ok: #6fcf8a;
+  --electa-warn: #f0b84a;
+  --electa-bad: #f2867f;
+
+  --electa-dem: #5b93e6;
+  --electa-dem-soft: #24406b;
+  --electa-rep: #ec6a63;
+  --electa-rep-soft: #6b2a27;
+  --electa-ind: #d9b54a;
+  --electa-ind-soft: #5a4a17;
+  --electa-uncalled: #59616d;
+  --electa-no-race: #232931;
+}
