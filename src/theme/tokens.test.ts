@@ -36,6 +36,8 @@ const GRAPHIC_PAIRS = [
   ["ind", "map-edge"],
   ["line-strong", "surface"],
   ["line-strong", "bg"],
+  ["uncalled", "no-race"],
+  ["uncalled", "surface"],
 ] as const;
 
 describe.each([":root", ".dark"] as const)("tokens in %s", (selector) => {
