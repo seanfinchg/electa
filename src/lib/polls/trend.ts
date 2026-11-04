@@ -7,7 +7,7 @@ import type { Poll } from "@/lib/polls/types.ts";
 // plotting every poll would mix different questions. The chart follows the matchup in the most
 // recent poll: its two leading candidates, in every poll that asked about both of them.
 
-export type TrendPoint = {
+type TrendPoint = {
   pollId: string;
   pollster: string;
   // YYYY-MM-DD, the last day of fieldwork.
@@ -43,7 +43,7 @@ export const trendSeries = (polls: readonly Poll[]): TrendSeries | undefined => 
 
 export type ChartFrame = { width: number; height: number; pad: number };
 
-export type PlacedPoint = TrendPoint & { x: number; ys: readonly number[] };
+type PlacedPoint = TrendPoint & { x: number; ys: readonly number[] };
 
 export type ChartLayout = {
   points: readonly PlacedPoint[];

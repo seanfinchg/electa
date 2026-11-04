@@ -6,6 +6,8 @@ const PATHS: Record<NavItem["icon"], string> = {
   // A dot inside a ring (drawn even-odd, so the ring is hollow).
   live: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16",
   map: "m9 4-6 2v14l6-2 6 2 6-2V4l-6 2zm0 2.2 6 2v11.6l-6-2z",
+  // Three bars of different heights.
+  poll: "M4 20h16v-2H4zM5 16h3V9H5zm5.5 0h3V4h-3zm5.5 0h3v-5h-3z",
   info: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m1 15h-2v-6h2zm0-8h-2V7h2z",
 };
 

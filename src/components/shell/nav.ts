@@ -1,10 +1,15 @@
 // Primary navigation. An entry is added when its page ships, never before.
-export type NavItem = { href: string; label: string; icon: "home" | "live" | "map" | "info" };
+export type NavItem = {
+  href: string;
+  label: string;
+  icon: "home" | "live" | "map" | "poll" | "info";
+};
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/live", label: "Live", icon: "live" },
   { href: "/map", label: "Live map", icon: "map" },
+  { href: "/polls", label: "Polls", icon: "poll" },
   { href: "/sources", label: "Sources", icon: "info" },
 ];
 

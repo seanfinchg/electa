@@ -17,6 +17,11 @@ const SECTIONS = [
     body: "Senate results by state as they come in, with every called race and who called it.",
   },
   {
+    href: "/polls/senate",
+    title: "Polls",
+    body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",
