@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { daysUntil, ELECTIONS } from "@/lib/elections.ts";
+import { daysUntil, ELECTIONS, isSenateSpecial } from "@/lib/elections.ts";
 
 const general = ELECTIONS["2026-general"];
 
@@ -18,5 +18,13 @@ describe("daysUntil", () => {
   it("is positive before and negative after", () => {
     expect(daysUntil(general, new Date("2026-10-27T15:00:00Z"))).toBe(7);
     expect(daysUntil(general, new Date("2026-11-10T15:00:00Z"))).toBe(-7);
+  });
+});
+
+describe("isSenateSpecial", () => {
+  it("marks the 2026 Florida and Ohio seats as specials", () => {
+    expect(isSenateSpecial("2026-general", "FL")).toBe(true);
+    expect(isSenateSpecial("2026-general", "OH")).toBe(true);
+    expect(isSenateSpecial("2026-general", "MI")).toBe(false);
   });
 });

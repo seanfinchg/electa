@@ -1,4 +1,4 @@
-import type { ElectionId } from "@/lib/elections.ts";
+import { isSenateSpecial, type ElectionId } from "@/lib/elections.ts";
 import { stateByPostal } from "@/lib/geo/states.ts";
 import {
   raceId,
@@ -18,11 +18,7 @@ import type { CivicCandidate, CivicRace, CivicRegion } from "@/lib/sources/civic
 
 export const CIVIC_CALLER = "civicAPI decision desk";
 
-// civicAPI keys Senate specials by state like regular seats. 2026 specials: Florida and Ohio
-// (source: Wikipedia, "2026 United States Senate elections").
-const SENATE_SPECIALS: Readonly<Partial<Record<ElectionId, readonly string[]>>> = {
-  "2026-general": ["FL", "OH"],
-};
+// civicAPI keys Senate specials by state like regular seats; isSenateSpecial marks them.
 
 const PARTIES: Readonly<Record<string, Party>> = {
   democratic: "democratic",
@@ -78,9 +74,7 @@ const toRace = (regionKey: string, region: CivicRegion, options: MapOptions): Ra
   const key: RaceKey = {
     office: options.office,
     state: place.state,
-    special:
-      options.office === "senate" &&
-      (SENATE_SPECIALS[options.election] ?? []).includes(place.state),
+    special: options.office === "senate" && isSenateSpecial(options.election, place.state),
     ...(place.district === undefined ? {} : { district: place.district }),
   };
   const candidates = region.candidates
