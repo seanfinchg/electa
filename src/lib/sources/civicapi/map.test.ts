@@ -93,11 +93,48 @@ describe("mapAggregateRace on the House fixture", () => {
   });
 });
 
+describe("mapAggregateRace on the governor fixture", () => {
+  const races = mapAggregateRace(fixture("race-87535-governor-trimmed.json"), {
+    office: "governor",
+    election: "2026-general",
+  });
+
+  it("makes one statewide race per state, never a special", () => {
+    expect(races.map((race) => race.id)).toEqual([
+      "2026-general-governor-AZ",
+      "2026-general-governor-GA",
+      "2026-general-governor-NH",
+      "2026-general-governor-NY",
+      "2026-general-governor-PA",
+      "2026-general-governor-VT",
+      "2026-general-governor-WI",
+    ]);
+    expect(races.every((race) => !race.key.special)).toBe(true);
+  });
+
+  it("calls a race only when the desk flagged a winner", () => {
+    const arizona = races.find((race) => race.key.state === "AZ");
+    const vermont = races.find((race) => race.key.state === "VT");
+    expect(arizona?.status).toMatchObject({
+      kind: "called",
+      call: { caller: CIVIC_CALLER, winner: { name: "Katie Hobbs" } },
+    });
+    expect(vermont?.status).toEqual({ kind: "not-called" });
+  });
+});
+
 describe("mapSeats", () => {
   it("keeps the parties that hold seats, with their party", () => {
     expect(mapSeats(fixture("race-87528-senate-trimmed.json"))).toEqual([
       { party: "democratic", label: "Democrats", seats: 50 },
       { party: "republican", label: "Republicans", seats: 40 },
+    ]);
+  });
+
+  it("reads governors' offices held from the governor aggregate", () => {
+    expect(mapSeats(fixture("race-87535-governor-trimmed.json"))).toEqual([
+      { party: "democratic", label: "Democrats", seats: 24 },
+      { party: "republican", label: "Republicans", seats: 13 },
     ]);
   });
 });
