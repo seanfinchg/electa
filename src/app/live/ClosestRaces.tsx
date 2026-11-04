@@ -1,13 +1,8 @@
 import type { ClosestRace } from "@/app/live/dashboard.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
+import { formatLead } from "@/lib/format/lead.ts";
 
 const points = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
-const count = new Intl.NumberFormat("en-US");
-
-const leadText = (race: ClosestRace): string => {
-  const lead = `Lead: ${points.format(race.leadPoints)} points`;
-  return race.leadVotes === undefined ? lead : `${lead} (${count.format(race.leadVotes)} votes)`;
-};
 
 // The uncalled races with the smallest lead so far, with the top two candidates and how much of
 // the expected vote is counted.
@@ -29,7 +24,7 @@ export const ClosestRaces = ({ races }: { races: readonly ClosestRace[] }) =>
             </header>
             <CandidateBars candidates={race.detail.candidates} limit={2} />
             <p className="text-sm text-ink">
-              {leadText(race)}
+              {formatLead(race.leadPoints, race.leadVotes)}
               <span className="text-muted">
                 {" · "}
                 {race.detail.percentReporting === undefined
