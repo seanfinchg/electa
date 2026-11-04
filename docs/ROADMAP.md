@@ -131,11 +131,14 @@ without asking anyone.
 - The styling rules are checked mechanically (no `sx`, `styled()`, inline styles, palette colours
   or arbitrary values) by a script in `pnpm check`.
 
-### E-14 Outlet calls (needs research and probably Sean)
+### E-14 Outlet calls
 
-- Show, per race, which outlets have called it and when (AP, ABC, CBS, CNN, Fox, NBC, DDHQ, ...).
-- First find a source whose terms allow showing other outlets' calls. AP and DDHQ data are paid;
-  scraping network sites is not allowed. Likely blocked on a paid feed (ATTENTION).
+- Per race and outlet: winner, called/posted time, link to the outlet's own post. Sources: the
+  outlets' verified Bluesky accounts (docs/memory/topics/outlet-calls-research.md) plus civicAPI.
+  DDHQ calls (structured template, real call time) publish automatically; free-form posts (NBC,
+  CNN, CBS, AP) are parsed with high-confidence patterns only and queued for review otherwise
+  (A-8). Label: "Calls as posted by each outlet on Bluesky; ABC and Fox not available".
+- Links only (no third-party embed script) until A-8 decides.
 
 ### E-15 Race history
 
