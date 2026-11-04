@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: { default: "Electa", template: "%s · Electa" },
   description:
     "US elections in one place: results, called races, maps, polls and how to vote, from public sources.",
+  // A static file, so it adds no route handler; its colours are the light --electa-bg.
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
