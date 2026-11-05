@@ -7,7 +7,8 @@ import { raceHref, type RaceDetail } from "@/lib/races/race-detail.ts";
 const percent = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
 // One race, in full: status with its caller, share of the expected vote counted, and every
-// candidate's share so far. The title links to the race's own page.
+// candidate's share so far. The title links to the race's own page; a link below goes to the
+// seat's past results.
 export const RaceDetailCard = ({ race }: { race: RaceDetail }) => (
   <article aria-label={race.title} className="flex flex-col gap-3">
     <header className="flex flex-col gap-2">
@@ -33,5 +34,12 @@ export const RaceDetailCard = ({ race }: { race: RaceDetail }) => (
     ) : (
       <CandidateBars candidates={race.candidates} />
     )}
+    <Link
+      href={race.historyHref}
+      aria-label={`Past results: ${race.title}`}
+      className="inline-flex min-h-11 w-fit items-center text-sm text-accent underline underline-offset-2"
+    >
+      Past results for this seat
+    </Link>
   </article>
 );

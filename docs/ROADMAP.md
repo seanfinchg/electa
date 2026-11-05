@@ -24,7 +24,7 @@ without asking anyone.
 | E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                    | E-5      |
 | E-13 | done   | P1       | Code quality: stricter lint gates, dead-code and style-rule checks     | E-0      |
 | E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race      | E-4      |
-| E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
+| E-15 | done   | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
 | E-17 | ready  | P1       | Product scope in the harness: vision, epics, long-run autopilot        | E-0      |
 | E-18 | done   | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6      |
 | E-19 | ready  | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6      |
@@ -146,6 +146,10 @@ without asking anyone.
 - `/races/<seat>` history: past winners and margins for every House seat, Senate class and
   governorship, from MIT Election Data + Science Lab (CC0), with the source on screen.
 - Note: district lines change; history is shown per district number with the plan year.
+- Shipped at `/races/history/<seat>` (`/races/[id]` is E-7's): Senate 1976–2024 (MEDSL to 2004,
+  then Cha–Kuriwaki–Snyder, CC0), House and governor 2006–2024 (Cha–Kuriwaki–Snyder; MEDSL's
+  House file is gated, D-29). House history is split by the census whose lines were used;
+  mid-decade redraws aren't in the data and are said so on the page.
 
 ### E-18 Election-night dashboard
 

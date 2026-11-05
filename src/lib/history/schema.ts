@@ -1,0 +1,70 @@
+import { z } from "zod";
+
+// The stored shape of the race-history dataset: one JSON file per office under public/history/,
+// written by scripts/build-history.ts and read back through these schemas. This file imports
+// only zod, because the build script loads it with Node's type stripping (no path aliases).
+
+export const HISTORY_OFFICES = ["senate", "house", "governor"] as const;
+const HistoryOfficeSchema = z.enum(HISTORY_OFFICES);
+export type HistoryOffice = z.infer<typeof HistoryOfficeSchema>;
+
+const DatasetIdSchema = z.enum(["medsl-senate", "cks-candidates"]);
+export type DatasetId = z.infer<typeof DatasetIdSchema>;
+
+const PastCandidateSchema = z.object({
+  // As the source spells it (upper case in both datasets), first name first.
+  name: z.string().min(1),
+  party: z.enum(["democratic", "republican", "independent", "other"]),
+  // The party as the source labels it ("Democratic-Farmer-Labor", "Libertarian").
+  label: z.string(),
+  // Absent where the source has no count (unopposed races some states don't tabulate).
+  votes: z.number().int().nonnegative().optional(),
+  won: z.literal(true).optional(),
+});
+export type PastCandidate = z.infer<typeof PastCandidateSchema>;
+
+// How the source records the result. "runoff-not-included": the general went to a runoff the
+// dataset doesn't carry, so no winner is shown. "no-winner": the source names none.
+const OutcomeSchema = z.enum(["won", "unopposed", "runoff-not-included", "no-winner"]);
+
+const PastElectionSchema = z.object({
+  year: z.number().int().min(1900).max(2100),
+  special: z.literal(true).optional(),
+  // Decided in a runoff; the candidates and votes are the runoff's.
+  runoff: z.literal(true).optional(),
+  // Senate class (1, 2 or 3), when the source gives it or the election cycle fixes it.
+  senateClass: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  totalVotes: z.number().int().nonnegative().optional(),
+  // Votes for candidates below the listing threshold and scattered write-ins, summed.
+  otherVotes: z.number().int().nonnegative().optional(),
+  // Most votes first.
+  candidates: z.array(PastCandidateSchema),
+  outcome: OutcomeSchema,
+  source: DatasetIdSchema,
+});
+export type PastElection = z.infer<typeof PastElectionSchema>;
+
+export const HistoryFileSchema = z.object({
+  office: HistoryOfficeSchema,
+  // Seat id → elections, newest first. "PA" for statewide offices, "PA-07" or "WY-AL" for House
+  // seats numbered as in the year of each election.
+  seats: z.record(z.string(), z.array(PastElectionSchema)),
+});
+
+// A published dataset Electa builds from. Shown next to every past result in place of an
+// "updated" time: the data is fixed at the version named here.
+export type DatasetSource = {
+  id: DatasetId;
+  // Who published it, as credited on screen.
+  publisher: string;
+  title: string;
+  version: string;
+  // Release date of that version (YYYY-MM-DD).
+  released: string;
+  licence: string;
+  url: string;
+  // Dataverse file id of the file the build reads, pinned to that version, and the form it is
+  // read in: the uploaded CSV, or Dataverse's tab-separated export (when the upload is Stata).
+  fileId: number;
+  format: "csv" | "tab";
+};
