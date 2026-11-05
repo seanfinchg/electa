@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  barCandidates,
-  outcomeText,
-  resultHeading,
-} from "@/app/races/history/[seat]/past-result.ts";
+import { barCandidates, outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { toPastResult } from "@/lib/history/seat.ts";
 
 const past = toPastResult({

@@ -1,10 +1,6 @@
 import Chip from "@mui/material/Chip";
 
-import {
-  barCandidates,
-  outcomeText,
-  resultHeading,
-} from "@/app/races/history/[seat]/past-result.ts";
+import { barCandidates, outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
 import type { PastResult, SeatSection } from "@/lib/history/seat.ts";
 
