@@ -30,7 +30,7 @@ const race = (office: Race["key"]["office"], state: string, called: string | und
 
 const call = (id: string, asOf: string): CallItem => ({
   id,
-  href: "/map/senate",
+  href: `/races/${id}`,
   office: "Senate",
   title: id,
   winner: "A. Doe",

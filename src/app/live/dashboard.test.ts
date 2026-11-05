@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import {
   chamberSummary,
   closestRaces,
-  raceHref,
   uncountedRaces,
   type OfficeData,
 } from "@/app/live/dashboard.ts";
@@ -48,12 +47,6 @@ const houseRace = (district: number, candidates: readonly Candidate[]): Race => 
   name: `District ${district}`,
   candidates,
   status: { kind: "not-called" },
-});
-
-describe("raceHref", () => {
-  it("links a race to its card on its office's map", () => {
-    expect(raceHref(houseRace(7, []))).toBe("/map/house#race-PA-07");
-  });
 });
 
 describe("chamberSummary", () => {

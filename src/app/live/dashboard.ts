@@ -1,16 +1,13 @@
 import { CHAMBER, OFFICE_TITLE, type MapOffice } from "@/app/map/[office]/map-view.ts";
 import { tallyCalls } from "@/lib/races/map-status.ts";
-import { marginPoints, shapeIdFor, toDetail, type RaceDetail } from "@/lib/races/race-detail.ts";
-import type { OfficeResults, Party, Race, SeatCount } from "@/lib/races/types.ts";
+import { marginPoints, raceHref, toDetail, type RaceDetail } from "@/lib/races/race-detail.ts";
+import type { OfficeResults, Party, SeatCount } from "@/lib/races/types.ts";
 
 // The election-night dashboard's numbers, worked out from the same civicAPI results the maps use.
 // Nothing here is estimated: seat counts are the source's, and "needs N more" is the majority
 // minus the seats the source reports.
 
 export type OfficeData = { office: MapOffice; results: OfficeResults };
-
-// Each race links to its office's map, at the race's card.
-export const raceHref = (race: Race): string => `/map/${race.key.office}#race-${shapeIdFor(race)}`;
 
 type PartyStanding = {
   party: Party;
@@ -100,7 +97,7 @@ export const closestRaces = (offices: readonly OfficeData[], limit: number): Clo
           return [
             {
               id: race.id,
-              href: raceHref(race),
+              href: raceHref(race.id),
               office: OFFICE_TITLE[office],
               detail,
               leadPoints: points,

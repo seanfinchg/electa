@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { marginPoints, shapeIdFor, toDetail } from "@/lib/races/race-detail.ts";
+import { marginPoints, raceHref, shapeIdFor, toDetail } from "@/lib/races/race-detail.ts";
 import type { Candidate, Race } from "@/lib/races/types.ts";
 
 const dem: Candidate = {
@@ -29,6 +29,12 @@ const house: Race = {
   percentReporting: 81,
   status: { kind: "called", call: { winner: dem, caller: "Desk" } },
 };
+
+describe("raceHref", () => {
+  it("links a race to its own page", () => {
+    expect(raceHref("2026-general-house-PA-07")).toBe("/races/2026-general-house-PA-07");
+  });
+});
 
 describe("shapeIdFor", () => {
   it("uses the state for statewide races and the district for House seats", () => {
