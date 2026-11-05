@@ -71,7 +71,7 @@ export const LiveRefresh = ({
   const light = LIGHT[status.kind];
 
   return (
-    <div className="flex flex-col gap-1 rounded-card border border-line bg-surface px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+    <div className="flex flex-col gap-1 rounded-card border border-line bg-surface px-4 py-3 shadow-card sm:flex-row sm:items-center sm:gap-4">
       <output className="flex items-center gap-3">
         <span className="relative flex size-3 shrink-0" aria-hidden="true">
           {refreshing && (

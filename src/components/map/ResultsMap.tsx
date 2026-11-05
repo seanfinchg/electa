@@ -131,7 +131,7 @@ export const ResultsMap = ({
                   {item.hatched === true && (
                     <path
                       d="M-2 6 6 -2 M-2 14 14 -2 M6 18 18 6"
-                      className="stroke-surface"
+                      className="stroke-map-edge"
                       strokeWidth="2"
                     />
                   )}
@@ -170,7 +170,7 @@ export const ResultsMap = ({
                   y1="0"
                   x2="0"
                   y2={6 * scale}
-                  className="stroke-surface"
+                  className="stroke-map-edge"
                   strokeWidth={2.5 * scale}
                 />
               </pattern>
@@ -199,7 +199,7 @@ export const ResultsMap = ({
                     d={shape.d}
                     // Hatched shapes take their grey from the pattern itself: one path per shape.
                     {...(style.pattern === "hatch" && !dimmed ? { fill: "url(#hatch)" } : {})}
-                    className={`${style.pattern === "hatch" && !dimmed ? "" : FILL_CLASS[style.tone]} stroke-surface transition-opacity duration-200 motion-reduce:transition-none ${dimmed ? "opacity-20" : ""}`}
+                    className={`${style.pattern === "hatch" && !dimmed ? "" : FILL_CLASS[style.tone]} stroke-map-edge transition-opacity duration-200 motion-reduce:transition-none ${dimmed ? "opacity-20" : ""}`}
                     strokeWidth={0.8 * scale}
                   />
                 </a>
@@ -208,7 +208,7 @@ export const ResultsMap = ({
             {borders !== undefined && (
               <path
                 d={borders}
-                className="pointer-events-none fill-none stroke-surface"
+                className="pointer-events-none fill-none stroke-map-edge"
                 strokeWidth={1.6 * scale}
               />
             )}
@@ -265,7 +265,10 @@ export const ResultsMap = ({
         modifiers={[{ name: "offset", options: { offset: [0, 14] } }]}
         className="pointer-events-none z-50"
       >
-        <Paper variant="outlined" className="max-w-xs border-line bg-surface p-3 text-sm shadow-lg">
+        <Paper
+          variant="outlined"
+          className="max-w-xs border-line bg-surface p-3 text-sm shadow-raised"
+        >
           <p className="font-semibold text-ink">{hoveredStyle?.label.split(". ")[0] ?? ""}</p>
           {hoveredRaces.length === 0 ? (
             <p className="text-muted">No race this year</p>
