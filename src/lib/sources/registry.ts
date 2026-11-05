@@ -1,3 +1,4 @@
+import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 
 // Every external source Electa reads, as shown on /sources. Keep in step with
@@ -24,5 +25,34 @@ export const SOURCES: readonly SourceInfo[] = [
     provides:
       "State boundaries for the maps, from the Census Bureau's cartographic boundary files.",
     attribution: "Map boundaries: US Census Bureau, via us-atlas (ISC licence).",
+  },
+  {
+    id: "state-election-offices",
+    name: "State election offices",
+    url: "https://www.usa.gov/state-election-office",
+    provides:
+      "Links to each state's own election office, voter registration and registration check pages on /vote. Electa links to them and doesn't copy their content.",
+    attribution:
+      "Links go to each state's official site; the date they were checked is shown on each state page.",
+  },
+  {
+    id: "usa-gov",
+    name: "USA.gov",
+    url: "https://www.usa.gov/voting",
+    provides: "Federal guidance on registering, voting by mail and voter ID, linked from /vote.",
+    attribution: "Links to USA.gov (US government).",
+  },
+  {
+    id: "nass-can-i-vote",
+    name: "Can I Vote (National Association of Secretaries of State)",
+    url: "https://www.nass.org/can-I-vote",
+    provides: "Official voter lookups for every state, linked from /vote.",
+    attribution: "Links to NASS Can I Vote.",
+  },
+  {
+    ...GOOGLE_CIVIC,
+    provides:
+      "Polling places, early voting sites and drop-off locations for an address, once the key is connected. Addresses aren't stored.",
+    attribution: "Polling place data from the Google Civic Information API.",
   },
 ];

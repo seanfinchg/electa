@@ -22,6 +22,7 @@
     "security:secrets": "gitleaks git --redact --no-banner",
     "security": "pnpm run security:deps && pnpm run security:secrets",
     "handoff": "node scripts/handoff.ts",
+    "check:vote-links": "node scripts/check-vote-links.ts",
     "prepare": "lefthook install",
     "check:styles": "node scripts/check-styles.ts",
     "check:unused": "knip"

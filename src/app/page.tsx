@@ -17,6 +17,11 @@ const SECTIONS = [
     body: "Senate results by state as they come in, with every called race and who called it.",
   },
   {
+    href: "/vote",
+    title: "How to vote",
+    body: "Pick your state for official links to register, check your registration, vote by mail and find your polling place.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",
