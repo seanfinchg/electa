@@ -22,6 +22,11 @@ const SECTIONS = [
     body: "Pick your state for official links to register, check your registration, vote by mail and find your polling place.",
   },
   {
+    href: "/polls/senate",
+    title: "Polls",
+    body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",

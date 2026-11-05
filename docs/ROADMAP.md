@@ -18,7 +18,7 @@ without asking anyone.
 | E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar         | E-5      |
 | E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
 | E-8  | done   | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2      |
-| E-9  | ready  | P2       | Polls: latest polls by race with pollster details                      | E-4      |
+| E-9  | done   | P2       | Polls: latest polls by race with pollster details                      | E-4      |
 | E-10 | idea   | P3       | News aggregation from outlet feeds                                     | E-2      |
 | E-11 | idea   | P3       | Officials: who represents me                                           | E-2      |
 | E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                    | E-5      |

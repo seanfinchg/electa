@@ -1,0 +1,158 @@
+[
+  {
+    "id": "gov202the4954a345",
+    "poll_type": "governor",
+    "sample_size": 1011,
+    "population": "lv",
+    "url": "https://www.nytimes.com/interactive/2026/11/01/polls/times-siena-mi-poll-toplines.html",
+    "created_at": "2026-11-02",
+    "start_date": "2026-10-23",
+    "end_date": "2026-11-01",
+    "pollster": "The New York Times/Siena University",
+    "answers": [
+      {
+        "choice": "Jocelyn Benson",
+        "pct": 52
+      },
+      {
+        "choice": "John James",
+        "pct": 39
+      }
+    ],
+    "seat_name": null,
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 Michigan"
+  },
+  {
+    "id": "gov202you672b417d",
+    "poll_type": "governor",
+    "sample_size": 2093,
+    "population": "lv",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/ttw_mi_20261026_lv.pdf",
+    "created_at": "2026-11-01",
+    "start_date": "2026-10-26",
+    "end_date": "2026-10-29",
+    "pollster": "YouGov",
+    "answers": [
+      {
+        "choice": "Jocelyn Benson",
+        "pct": 52
+      },
+      {
+        "choice": "John James",
+        "pct": 46
+      }
+    ],
+    "seat_name": null,
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 Michigan"
+  },
+  {
+    "id": "gov202cnnabfbf7a9",
+    "poll_type": "governor",
+    "sample_size": 768,
+    "population": "lv",
+    "url": "https://www.cnn.com/2026/10/29/politics/cnn-polls-michigan-maine-texas-kansas-senate-races-midterms-vis",
+    "created_at": "2026-10-29",
+    "start_date": "2026-10-20",
+    "end_date": "2026-10-27",
+    "pollster": "CNN/SSRS",
+    "answers": [
+      {
+        "choice": "Jocelyn Benson",
+        "pct": 53
+      },
+      {
+        "choice": "John James",
+        "pct": 41
+      }
+    ],
+    "seat_name": null,
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 Michigan"
+  },
+  {
+    "id": "gov202ins78d90996",
+    "poll_type": "governor",
+    "sample_size": 2500,
+    "population": "lv",
+    "url": "https://jamesmagazinega.com/2026/11/02/48131/",
+    "created_at": "2026-11-02",
+    "start_date": "2026-10-31",
+    "end_date": "2026-11-02",
+    "pollster": "InsiderAdvantage",
+    "answers": [
+      {
+        "choice": "Keisha Lance Bottoms",
+        "pct": 49.03
+      },
+      {
+        "choice": "Rick Jackson",
+        "pct": 49
+      }
+    ],
+    "seat_name": null,
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 Georgia"
+  },
+  {
+    "id": "gov202ech45428865",
+    "poll_type": "governor",
+    "sample_size": 508,
+    "population": "lv",
+    "url": "https://netchoice.org/netchoice-echelon-insights-poll-voters-rank-ai-regulation-far-behind-cost-of-living-want-one-national-ai-standard/",
+    "created_at": "2026-10-27",
+    "start_date": "2026-10-16",
+    "end_date": "2026-10-23",
+    "pollster": "Echelon Insights",
+    "answers": [
+      {
+        "choice": "Keisha Lance Bottoms",
+        "pct": 49
+      },
+      {
+        "choice": "Rick Jackson",
+        "pct": 48
+      }
+    ],
+    "seat_name": null,
+    "sponsors": ["NetChoice"],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 Georgia"
+  },
+  {
+    "id": "gov202insk9u50iv5",
+    "poll_type": "governor",
+    "sample_size": 800,
+    "population": "lv",
+    "url": "https://insideradvantage.com/final-insideradvantage-survey-virginia-governors-race-winsome-earle-sears-continues-to-slide-spanberger-up-by-ten-points",
+    "created_at": "2025-11-03",
+    "start_date": "2025-11-02",
+    "end_date": "2025-11-03",
+    "pollster": "InsiderAdvantage",
+    "answers": [
+      {
+        "choice": "Abigail Spanberger",
+        "pct": 50
+      },
+      {
+        "choice": "Winsome Earle-Sears",
+        "pct": 40
+      }
+    ],
+    "seat_name": null,
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2025 Virginia"
+  }
+]

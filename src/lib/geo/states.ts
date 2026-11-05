@@ -62,3 +62,14 @@ const BY_POSTAL = new Map(STATES.map((state) => [state.postal, state]));
 export const stateByFips = (fips: string): StateInfo | undefined => BY_FIPS.get(fips);
 export const stateByPostal = (postal: string): StateInfo | undefined =>
   BY_POSTAL.get(postal.toUpperCase());
+
+const BY_NAME = new Map(STATES.map((state) => [state.name.toLowerCase(), state]));
+
+// "North Carolina" → NC. Exact names only, so "Texas Democratic" is not Texas.
+export const stateByName = (name: string): StateInfo | undefined =>
+  BY_NAME.get(name.trim().toLowerCase());
+
+// States with a single, at-large House seat after the 2020 apportionment.
+const AT_LARGE = new Set(["AK", "DE", "ND", "SD", "VT", "WY"]);
+
+export const hasAtLargeSeat = (postal: string): boolean => AT_LARGE.has(postal.toUpperCase());

@@ -2,7 +2,7 @@
 export type NavItem = {
   href: string;
   label: string;
-  icon: "home" | "live" | "map" | "vote" | "info";
+  icon: "home" | "live" | "map" | "vote" | "poll" | "info";
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -10,6 +10,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: "/live", label: "Live", icon: "live" },
   { href: "/map", label: "Live map", icon: "map" },
   { href: "/vote", label: "How to vote", icon: "vote" },
+  { href: "/polls", label: "Polls", icon: "poll" },
   { href: "/sources", label: "Sources", icon: "info" },
 ];
 
