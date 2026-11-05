@@ -40,6 +40,7 @@ without asking anyone.
 | E-29 | idea   | P3       | Officials, campaign finance, news, calendar                            | E-2      |
 | E-30 | idea   | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8      |
 | E-31 | done   | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18     |
+| E-32 | ready  | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31     |
 
 ## Acceptance criteria
 
@@ -183,3 +184,18 @@ without asking anyone.
   logic. Light and dark both first-class; WCAG AA contrast tested; visible focus; the live
   pulse respects reduced motion.
 - `docs/brand.md` documents the identity; font and asset licences recorded.
+
+### E-32 UI polish after stacking
+
+From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-11-04).
+
+- MUI controls (desktop nav, theme toggle, toggle groups) show the `--electa-focus` outline on
+  `.Mui-focusVisible`, like plain links (`src/theme/theme.ts`).
+- Toggle groups use tokens in both themes: unselected `muted`, selected `ink` on `accent-soft`;
+  toggles that are links are plain links with `aria-current`, each reachable by Tab.
+- The race page links to the seat's past results and its polls; the past-results page has a
+  back link and a `kicker` label.
+- Past-results party names display like the race pages ("Democratic"), keeping the source value
+  only where it adds meaning; district poll cards show each candidate's party, or say it isn't
+  given.
+- Race page live bar says "Updated" once; unconfirmed vote links carry a visible tag.
