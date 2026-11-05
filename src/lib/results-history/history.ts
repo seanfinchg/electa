@@ -5,8 +5,7 @@ import { cacheLife } from "next/cache";
 import { env } from "@/env.ts";
 import type { ElectionId } from "@/lib/elections.ts";
 import { logger } from "@/lib/logger.ts";
-import type { Office } from "@/lib/races/types.ts";
-import type { CallIndex, RaceSnapshot } from "@/lib/results-history/snapshot.ts";
+import type { RaceSnapshot } from "@/lib/results-history/snapshot.ts";
 import { fileStore, type RecordInput } from "@/lib/results-history/store.ts";
 
 // The app's one results history store, in ELECTA_DATA_DIR. Recording never breaks a page: a
@@ -47,13 +46,4 @@ export const raceHistory = async (
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
   return readSafely(() => store.raceHistory(election, raceId), raceId);
-};
-
-export const callIndex = async (
-  election: ElectionId,
-  office: Office,
-): Promise<HistoryResult<CallIndex | undefined>> => {
-  "use cache";
-  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
-  return readSafely(() => store.callIndex(election, office), `calls-${office}`);
 };

@@ -69,7 +69,7 @@ export const CallIndexSchema = z.object({
   calls: z.record(z.string(), CallSightingSchema),
 });
 
-export type CallSighting = z.infer<typeof CallSightingSchema>;
+type CallSighting = z.infer<typeof CallSightingSchema>;
 export type CallIndex = z.infer<typeof CallIndexSchema>;
 
 // The index after one refresh: new calls get this data's time; a changed winner counts as a new

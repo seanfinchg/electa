@@ -1,3 +1,4 @@
+import type { PreviousElection } from "@/lib/history/previous.ts";
 import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import { ELECTIONS, type ElectionId } from "@/lib/elections.ts";
 import type { Candidate, Office, Race } from "@/lib/races/types.ts";
@@ -56,3 +57,16 @@ export const callDetail = (race: Race): string => {
   }
   return "No call has been made in this race yet.";
 };
+
+// Why a race has no previous election beside it, in plain words (DECISIONS D-30).
+export const noComparisonText = (
+  previous: Exclude<PreviousElection, { kind: "found" }>,
+): string => {
+  if (previous.kind === "none")
+    return "The datasets Electa uses have no earlier election for this seat.";
+  return previous.reason === "house-lines"
+    ? "Several states redrew their House districts for 2026, and the datasets don't say which districts changed, so this district's earlier results may cover a different area. They aren't compared here."
+    : "A special election fills a seat outside its usual cycle, so it isn't compared with an earlier one here.";
+};
+
+export const electionYear = (date: string): number => Number(date.slice(0, 4));

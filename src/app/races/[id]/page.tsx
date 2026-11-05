@@ -7,20 +7,33 @@ import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import {
   CANDIDATE_ORDER,
   callDetail,
+  electionYear,
   findRace,
+  noComparisonText,
   orderedCandidates,
   parseRaceId,
   raceTitle,
 } from "@/app/races/[id]/race-page.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
+import { CountHistory } from "@/components/races/CountHistory.tsx";
+import { ResultsDepthPanel } from "@/components/races/ResultsDepthPanel.tsx";
 import { RaceStatusChip } from "@/components/races/RaceStatusChip.tsx";
+import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { LiveRefresh } from "@/components/ui/LiveRefresh.tsx";
 import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
 import { formatClock } from "@/lib/format/as-of.ts";
+import { officeHistory } from "@/lib/history/load.ts";
+import { outcomeText, resultHeading } from "@/lib/history/past-result.ts";
+import { previousElection, type PreviousElection } from "@/lib/history/previous.ts";
+import { historyHref, seatKeyOf } from "@/lib/history/seat.ts";
+import { HISTORY_SOURCES } from "@/lib/history/sources.ts";
+import { resultsDepth } from "@/lib/races/results-depth.ts";
 import { toDetail } from "@/lib/races/race-detail.ts";
 import { raceId, type Race } from "@/lib/races/types.ts";
+import { raceHistory } from "@/lib/results-history/history.ts";
+import { countSeries, leaderChanges } from "@/lib/results-history/series.ts";
 import { civicRaces } from "@/lib/sources/civicapi/races.ts";
 import type { SourceMeta } from "@/lib/sources/fetch-source.ts";
 import { SOURCES } from "@/lib/sources/registry.ts";
@@ -120,9 +133,10 @@ const RaceContent = async ({ params }: { params: Promise<Params> }) => {
         />
       </header>
       <CallStatus race={race} asOf={result.asOf} />
-      {/* Results depth (E-19: counted, remaining, lead) slots in here, between the call and the
-          candidates, fed by the same `race` and `result.asOf`. */}
+      <ResultsDepthPanel depth={resultsDepth(race)} source={result.source.name} />
       <Candidates race={race} />
+      <CountMoves race={race} source={result.source.name} />
+      <PreviousElectionView race={race} />
       <Sources source={result.source} asOf={result.asOf} />
     </div>
   );
@@ -173,6 +187,68 @@ const Candidates = ({ race }: { race: Race }) => {
         </div>
       )}
     </section>
+  );
+};
+
+// Read from Electa's own store of the source's updates (E-20); a store that can't be read only
+// hides this section's chart, never the live results above it.
+const CountMoves = async ({ race, source }: { race: Race; source: string }) => {
+  const history = await raceHistory(race.election, race.id);
+  return (
+    <section aria-labelledby="moves-heading" className="flex flex-col gap-3">
+      <h2 id="moves-heading" className="text-xl font-semibold text-ink">
+        How the count moved
+      </h2>
+      {history.ok ? (
+        <CountHistory
+          points={countSeries(history.data)}
+          changes={leaderChanges(countSeries(history.data))}
+          source={source}
+        />
+      ) : (
+        <p className="text-muted">
+          Electa&apos;s record of earlier updates can&apos;t be read right now. The results above
+          are current.
+        </p>
+      )}
+    </section>
+  );
+};
+
+const PreviousElectionView = async ({ race }: { race: Race }) => {
+  const history = await officeHistory(race.key.office);
+  const seatResults = history.ok ? (history.seats[seatKeyOf(race.key)] ?? []) : [];
+  const previous = previousElection(
+    seatResults,
+    race.key,
+    electionYear(ELECTIONS[race.election].date),
+  );
+  const pastLink = (
+    <Link href={historyHref(race.key)} className="text-sm text-accent underline underline-offset-2">
+      Past results for this seat
+    </Link>
+  );
+  return (
+    <section aria-labelledby="previous-heading" className="flex flex-col gap-3">
+      <h2 id="previous-heading" className="text-xl font-semibold text-ink">
+        Last time
+      </h2>
+      <LastTime readable={history.ok} previous={previous} />
+      {pastLink}
+    </section>
+  );
+};
+
+const LastTime = ({ readable, previous }: { readable: boolean; previous: PreviousElection }) => {
+  if (!readable)
+    return <p className="text-muted">Past results for this seat can&apos;t be read right now.</p>;
+  if (previous.kind !== "found") return <p className="text-muted">{noComparisonText(previous)}</p>;
+  return (
+    <div className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5">
+      <p className="font-semibold text-ink">{resultHeading(previous.result)}</p>
+      <p className="text-ink">{outcomeText(previous.result)}.</p>
+      <DatasetCredit sources={[HISTORY_SOURCES[previous.result.source]]} />
+    </div>
   );
 };
 

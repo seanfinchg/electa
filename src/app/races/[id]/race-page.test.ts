@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   callDetail,
+  electionYear,
   findRace,
+  noComparisonText,
   orderedCandidates,
   parseRaceId,
   raceTitle,
@@ -130,5 +132,26 @@ describe("callDetail", () => {
     expect(callDetail(race)).toBe(
       "No candidate won outright. Advancing to a runoff: A. Doe and B. Roe.",
     );
+  });
+});
+
+describe("electionYear", () => {
+  it("reads the year from an Election Day date", () => {
+    expect(electionYear("2026-11-03")).toBe(2026);
+  });
+});
+
+describe("noComparisonText", () => {
+  it("explains why House races aren't compared", () => {
+    expect(noComparisonText({ kind: "not-compared", reason: "house-lines" })).toContain(
+      "redrew their House districts",
+    );
+  });
+
+  it("explains specials and seats with no earlier election", () => {
+    expect(noComparisonText({ kind: "not-compared", reason: "special" })).toContain(
+      "outside its usual cycle",
+    );
+    expect(noComparisonText({ kind: "none" })).toContain("no earlier election");
   });
 });

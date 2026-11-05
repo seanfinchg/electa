@@ -71,13 +71,17 @@ export const parseSeatSlug = (slug: string): SeatRef | undefined => {
 
 export const seatSlug = (office: HistoryOffice, seat: string): string => `${office}-${seat}`;
 
-// The history page for a race's seat, from the live race key.
-export const historyHref = (key: RaceKey): string => {
-  if (key.office !== "house") return `/races/history/${seatSlug(key.office, key.state)}`;
+// A live race's seat as the history files key it: "PA" statewide, "PA-07" or "WY-AL" for House.
+export const seatKeyOf = (key: RaceKey): string => {
+  if (key.office !== "house") return key.state;
   const district =
     key.district === undefined || key.district === 0 ? "AL" : String(key.district).padStart(2, "0");
-  return `/races/history/${seatSlug("house", `${key.state}-${district}`)}`;
+  return `${key.state}-${district}`;
 };
+
+// The history page for a race's seat, from the live race key.
+export const historyHref = (key: RaceKey): string =>
+  `/races/history/${seatSlug(key.office, seatKeyOf(key))}`;
 
 const ORDINAL_SUFFIX: Readonly<Record<string, string>> = { one: "st", two: "nd", few: "rd" };
 const ordinalRules = new Intl.PluralRules("en-US", { type: "ordinal" });

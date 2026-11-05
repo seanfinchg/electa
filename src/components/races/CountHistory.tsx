@@ -42,6 +42,7 @@ const share = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 type Line = { key: string; samples: readonly Sample[]; stroke: string; dash: string };
 
 const Plot = ({
+  id,
   label,
   lines,
   ceiling,
@@ -49,6 +50,8 @@ const Plot = ({
   first,
   last,
 }: {
+  // Unique on the page; names the svg's <title>.
+  id: string;
   label: string;
   lines: readonly Line[];
   ceiling?: number;
@@ -76,11 +79,12 @@ const Plot = ({
           ))}
         </div>
         <svg
-          aria-label={label}
+          aria-labelledby={id}
           viewBox={`0 0 ${BOX.width} ${BOX.height}`}
           preserveAspectRatio="none"
           className="h-40 min-w-0 flex-1 overflow-visible"
         >
+          <title id={id}>{label}</title>
           {ticks.map((tick) => (
             <line
               key={tick}
@@ -88,6 +92,7 @@ const Plot = ({
               x2={BOX.width}
               y1={yOf(tick, domain, BOX)}
               y2={yOf(tick, domain, BOX)}
+              aria-hidden="true"
               className="stroke-line"
               vectorEffect="non-scaling-stroke"
             />
@@ -99,6 +104,7 @@ const Plot = ({
               fill="none"
               strokeWidth="2"
               strokeDasharray={line.dash}
+              aria-hidden="true"
               className={line.stroke}
               vectorEffect="non-scaling-stroke"
             />
@@ -124,8 +130,11 @@ const contendersOf = (points: readonly CountPoint[]): Contender[] =>
 
 const at = (point: CountPoint) => Date.parse(point.asOf);
 
+const shareAt = (point: CountPoint, name: string): number | undefined =>
+  point.shares.find((entry) => entry.name === name)?.percent;
+
 const shareNow = (point: CountPoint, name: string): string => {
-  const percent = point.shares.find((entry) => entry.name === name)?.percent;
+  const percent = shareAt(point, name);
   return percent === undefined ? "share not reported" : `${share.format(percent)}% now`;
 };
 
@@ -163,6 +172,7 @@ export const CountHistory = ({
             Votes counted
           </h3>
           <Plot
+            id="counted-plot"
             label="Votes counted over time; values in the table below"
             lines={[
               {
@@ -195,12 +205,13 @@ export const CountHistory = ({
             ))}
           </ul>
           <Plot
-            label={`Share of the vote over time for ${contenders.map((entry) => entry.name).join(" and ")}`}
+            id="share-plot"
+            label={`Share of the vote over time for ${contenders.map((entry) => entry.name).join(" and ")}; values in the table below`}
             lines={contenders.map((contender, index) => ({
               key: contender.name,
               samples: points.map((point) => ({
                 at: at(point),
-                value: point.shares.find((entry) => entry.name === contender.name)?.percent,
+                value: shareAt(point, contender.name),
               })),
               stroke: STROKE[contender.party],
               dash: DASH[index] ?? "",
@@ -250,6 +261,11 @@ export const CountHistory = ({
                 <th scope="col" className="py-2 pe-4 text-end font-medium">
                   Expected vote counted
                 </th>
+                {contenders.map((contender) => (
+                  <th key={contender.name} scope="col" className="py-2 pe-4 text-end font-medium">
+                    {contender.name}
+                  </th>
+                ))}
                 <th scope="col" className="py-2 text-start font-medium">
                   Ahead
                 </th>
@@ -267,6 +283,14 @@ export const CountHistory = ({
                       ? "Not reported"
                       : `${share.format(point.percentExpected)}%`}
                   </td>
+                  {contenders.map((contender) => {
+                    const percent = shareAt(point, contender.name);
+                    return (
+                      <td key={contender.name} className="py-2 pe-4 text-end">
+                        {percent === undefined ? "Not reported" : `${share.format(percent)}%`}
+                      </td>
+                    );
+                  })}
                   <td className="py-2">
                     {point.leader === undefined
                       ? "No votes yet"

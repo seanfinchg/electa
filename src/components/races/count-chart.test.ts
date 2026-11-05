@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { domainOf, niceTicks, pointOf, stepPath, yOf } from "@/components/races/count-chart.ts";
+import { domainOf, niceTicks, stepPath, yOf } from "@/components/races/count-chart.ts";
 
 const box = { width: 100, height: 50 };
 
@@ -50,10 +50,10 @@ describe("stepPath", () => {
   });
 });
 
-describe("pointOf", () => {
-  it("places a single recorded point at the right edge", () => {
+describe("yOf", () => {
+  it("puts zero on the baseline and a single recorded update at the right edge", () => {
     const domain = { from: 5, to: 5, max: 100 };
-    expect(pointOf({ at: 5, value: 50 }, domain, box)).toEqual({ cx: 100, cy: 25 });
+    expect(stepPath([{ at: 5, value: 50 }], domain, box)).toBe("M100 25");
     expect(yOf(0, domain, box)).toBe(50);
   });
 });

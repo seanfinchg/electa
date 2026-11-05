@@ -55,8 +55,3 @@ export const stepPath = (samples: readonly Sample[], domain: Domain, box: ChartB
   }
   return parts.join("");
 };
-
-export const pointOf = (sample: Required<Sample>, domain: Domain, box: ChartBox) => ({
-  cx: round(x(sample.at, domain, box)),
-  cy: round(yOf(sample.value, domain, box)),
-});
