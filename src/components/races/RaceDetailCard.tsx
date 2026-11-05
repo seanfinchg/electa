@@ -36,10 +36,9 @@ export const RaceDetailCard = ({ race }: { race: RaceDetail }) => (
     )}
     <Link
       href={race.historyHref}
-      aria-label={`Past results: ${race.title}`}
       className="inline-flex min-h-11 w-fit items-center text-sm text-accent underline underline-offset-2"
     >
-      Past results for this seat
+      Past results for this seat<span className="sr-only">: {race.title}</span>
     </Link>
   </article>
 );

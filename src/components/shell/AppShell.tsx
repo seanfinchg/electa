@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { NavIcon } from "@/components/shell/NavIcon.tsx";
-import { isActive, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { currentNavHref, NAV_ITEMS } from "@/components/shell/nav.ts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle.tsx";
 import { Wordmark } from "@/components/ui/Wordmark.tsx";
 
@@ -17,7 +17,7 @@ import { Wordmark } from "@/components/ui/Wordmark.tsx";
 // underlined), a bottom bar on phones, and a footer that says how Electa works.
 export const AppShell = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
-  const current = NAV_ITEMS.find((item) => isActive(pathname, item.href))?.href ?? false;
+  const current = currentNavHref(pathname) ?? false;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -103,8 +103,10 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
             component={Link}
             href={item.href}
             value={item.href}
-            label={item.label}
+            label={item.shortLabel}
+            aria-label={item.label === item.shortLabel ? undefined : item.label}
             icon={<NavIcon name={item.icon} />}
+            className="min-w-0 flex-1 px-1"
           />
         ))}
       </BottomNavigation>
