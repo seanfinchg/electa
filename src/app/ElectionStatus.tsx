@@ -21,7 +21,7 @@ export const ElectionStatus = ({ election }: { election: Election }) => {
     <Chip
       label={statusLabel(election, days)}
       variant="outlined"
-      className="w-fit border-line font-medium text-ink"
+      className="w-fit border-line bg-surface font-semibold text-ink"
     />
   );
 };

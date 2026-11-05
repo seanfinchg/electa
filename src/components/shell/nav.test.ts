@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isActive, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { currentNavHref, isActive, NAV_ITEMS } from "@/components/shell/nav.ts";
 
 describe("isActive", () => {
   it("marks home active only on the home page", () => {
@@ -19,5 +19,18 @@ describe("NAV_ITEMS", () => {
   it("has unique destinations", () => {
     const hrefs = NAV_ITEMS.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
+  });
+});
+
+describe("currentNavHref", () => {
+  it("marks race pages as part of the live map", () => {
+    expect(currentNavHref("/races/2026-general-senate-GA")).toBe("/map");
+    expect(currentNavHref("/races/history/senate-GA")).toBe("/map");
+  });
+
+  it("finds nested pages and nothing for unknown paths", () => {
+    expect(currentNavHref("/polls/house/CA-07")).toBe("/polls");
+    expect(currentNavHref("/")).toBe("/");
+    expect(currentNavHref("/elsewhere")).toBeUndefined();
   });
 });

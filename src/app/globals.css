@@ -15,10 +15,12 @@
   --color-surface: var(--electa-surface);
   --color-surface-2: var(--electa-surface-2);
   --color-line: var(--electa-line);
+  --color-line-strong: var(--electa-line-strong);
   --color-ink: var(--electa-ink);
   --color-muted: var(--electa-muted);
   --color-accent: var(--electa-accent);
   --color-accent-ink: var(--electa-accent-ink);
+  --color-accent-soft: var(--electa-accent-soft);
   --color-focus: var(--electa-focus);
   --color-ok: var(--electa-ok);
   --color-warn: var(--electa-warn);
@@ -33,8 +35,20 @@
   --color-uncalled: var(--electa-uncalled);
   --color-no-race: var(--electa-no-race);
 
+  /* Data viz: map and bar edges, chart axes and gridlines. */
+  --color-map-edge: var(--electa-map-edge);
+  --color-axis: var(--electa-line-strong);
+  --color-grid: var(--electa-line);
+
   --font-sans: var(--electa-font-sans);
+  --font-serif: var(--electa-font-serif);
+
+  --radius-control: var(--electa-radius-sm);
   --radius-card: var(--electa-radius);
+  --radius-panel: var(--electa-radius-lg);
+
+  --shadow-card: var(--electa-shadow-card);
+  --shadow-raised: var(--electa-shadow-raised);
 }
 
 @layer base {
@@ -47,10 +61,40 @@
     color: var(--electa-ink);
     font-family: var(--electa-font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Page and section headlines are set in the serif; card-level headings (h3 and below) stay in
+     the sans so data blocks read as one voice. */
+  h1,
+  h2 {
+    font-family: var(--electa-font-serif);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--electa-accent-soft);
+    color: var(--electa-ink);
   }
 
   :focus-visible {
     outline: 3px solid var(--electa-focus);
     outline-offset: 2px;
   }
+}
+
+/* The small-caps label above a headline or a data block ("2026 GENERAL ELECTION", "SENATE"). */
+@utility kicker {
+  font-family: var(--electa-font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

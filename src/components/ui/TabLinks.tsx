@@ -22,7 +22,7 @@ export const TabLinks = ({
     value={current}
     aria-label={label}
     size="small"
-    className="bg-surface"
+    className="w-fit bg-surface"
   >
     {links.map((link) => (
       <ToggleButton

@@ -14,9 +14,12 @@ const TEXT_PAIRS = [
   ["ink", "surface-2"],
   ["muted", "bg"],
   ["muted", "surface"],
+  ["muted", "surface-2"],
   ["accent", "surface"],
   ["accent", "bg"],
   ["accent-ink", "accent"],
+  ["accent", "accent-soft"],
+  ["ink", "accent-soft"],
   ["bad", "surface"],
   ["ok", "surface"],
   ["warn", "surface"],
@@ -28,6 +31,13 @@ const GRAPHIC_PAIRS = [
   ["ind", "no-race"],
   ["dem", "surface"],
   ["rep", "surface"],
+  ["dem", "map-edge"],
+  ["rep", "map-edge"],
+  ["ind", "map-edge"],
+  ["line-strong", "surface"],
+  ["line-strong", "bg"],
+  ["uncalled", "no-race"],
+  ["uncalled", "surface"],
 ] as const;
 
 describe.each([":root", ".dark"] as const)("tokens in %s", (selector) => {
@@ -40,6 +50,14 @@ describe.each([":root", ".dark"] as const)("tokens in %s", (selector) => {
 
   it.each(GRAPHIC_PAIRS)("%s next to %s meets 3:1 for graphics", (a, b) => {
     expect(ratio(a, b)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("colour tokens", () => {
+  it("are defined for both light and dark", () => {
+    const light = Object.keys(readTokens(css, ":root")).toSorted();
+    const dark = Object.keys(readTokens(css, ".dark")).toSorted();
+    expect(dark).toEqual(light);
   });
 });
 

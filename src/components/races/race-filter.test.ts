@@ -22,6 +22,7 @@ const race = (
   shapeId,
   state: shapeId.slice(0, 2),
   title: `Race ${shapeId}`,
+  historyHref: `/races/history/senate-${shapeId}`,
   statusKind,
   statusText: statusKind,
   candidates: [candidate(`${shapeId} lead`, shares[0]), candidate(`${shapeId} second`, shares[1])],

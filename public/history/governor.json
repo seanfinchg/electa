@@ -1,0 +1,5803 @@
+{
+  "office": "governor",
+  "seats": {
+    "AK": [
+      {
+        "year": 2022,
+        "totalVotes": 262968,
+        "candidates": [
+          {
+            "name": "MICHAEL J. (MIKE) DUNLEAVY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 132632,
+            "won": true
+          },
+          { "name": "LES S. GARA", "party": "democratic", "label": "Democratic", "votes": 63851 },
+          { "name": "WILLIAM M. (BILL) WALKER", "party": "other", "label": "NON", "votes": 54668 },
+          {
+            "name": "CHARLIE PIERCE",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 11817
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 282529,
+        "candidates": [
+          {
+            "name": "MICHAEL J. (MIKE) DUNLEAVY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 145631,
+            "won": true
+          },
+          { "name": "MARK BEGICH", "party": "democratic", "label": "Democratic", "votes": 125739 },
+          {
+            "name": "WILLIAM M. (BILL) WALKER",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 5757
+          },
+          {
+            "name": "WILLIAM S. (BILLY) TOIEN",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 5402
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 255294,
+        "candidates": [
+          {
+            "name": "SEAN R. PARNELL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 151318,
+            "won": true
+          },
+          {
+            "name": "ETHAN A. BERKOWITZ",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 96519
+          },
+          {
+            "name": "DONALD R. (DON) WRIGHT",
+            "party": "other",
+            "label": "AK Indep",
+            "votes": 4775
+          },
+          {
+            "name": "WILLIAM S. (BILLY) TOIEN",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 2682
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 236938,
+        "otherVotes": 2560,
+        "candidates": [
+          {
+            "name": "SARAH H. PALIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 114697,
+            "won": true
+          },
+          { "name": "TONY KNOWLES", "party": "democratic", "label": "Democratic", "votes": 97238 },
+          {
+            "name": "ANDREW J. HALCRO",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 22443
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "AL": [
+      {
+        "year": 2022,
+        "totalVotes": 1405851,
+        "candidates": [
+          {
+            "name": "KAY E. IVEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 946932,
+            "won": true
+          },
+          {
+            "name": "YOLANDA ROCHELLE FLOWERS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 412961
+          },
+          { "name": "JAMES BLAKE", "party": "other", "label": "Libertarian", "votes": 45958 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1716952,
+        "candidates": [
+          {
+            "name": "KAY E. IVEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1022457,
+            "won": true
+          },
+          {
+            "name": "WALTER (WALT) MADDOX",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 694495
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1178018,
+        "candidates": [
+          {
+            "name": "ROBERT J. BENTLEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 750231,
+            "won": true
+          },
+          {
+            "name": "R. PARKER GRIFFITH, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 427787
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1486182,
+        "candidates": [
+          {
+            "name": "ROBERT J. BENTLEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 860472,
+            "won": true
+          },
+          { "name": "RON SPARKS", "party": "democratic", "label": "Democratic", "votes": 625710 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1238154,
+        "candidates": [
+          {
+            "name": "ROBERT R. (BOB) RILEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 718327,
+            "won": true
+          },
+          { "name": "LUCY BAXLEY", "party": "democratic", "label": "Democratic", "votes": 519827 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "AR": [
+      {
+        "year": 2022,
+        "totalVotes": 907037,
+        "candidates": [
+          {
+            "name": "SARAH HUCKABEE SANDERS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 571105,
+            "won": true
+          },
+          { "name": "CHRIS JONES", "party": "democratic", "label": "Democratic", "votes": 319242 },
+          {
+            "name": "RICKY DALE HARRINGTON, JR.",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 16690
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 891509,
+        "candidates": [
+          {
+            "name": "WILLIAM (ASA) HUTCHINSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 582406,
+            "won": true
+          },
+          {
+            "name": "JARED K. HENDERSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 283218
+          },
+          { "name": "MARK A. WEST", "party": "other", "label": "Libertarian", "votes": 25885 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 848592,
+        "candidates": [
+          {
+            "name": "WILLIAM (ASA) HUTCHINSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 470429,
+            "won": true
+          },
+          {
+            "name": "MICHAEL AVERY (MIKE) ROSS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 352115
+          },
+          { "name": "FRANK GILBERT", "party": "other", "label": "Libertarian", "votes": 16319 },
+          { "name": "JOSHUA J. DRAKE", "party": "other", "label": "Green", "votes": 9729 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 780633,
+        "candidates": [
+          {
+            "name": "MIKE D. BEEBE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 503336,
+            "won": true
+          },
+          {
+            "name": "JAMES HOLLAND (JIM) KEET",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 262784
+          },
+          { "name": "JIM LENDALL", "party": "other", "label": "Green", "votes": 14513 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 774346,
+        "candidates": [
+          {
+            "name": "MIKE D. BEEBE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 430765,
+            "won": true
+          },
+          {
+            "name": "WILLIAM (ASA) HUTCHINSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 315040
+          },
+          { "name": "ROD BRYAN", "party": "independent", "label": "Independent", "votes": 15767 },
+          { "name": "JIM LENDALL", "party": "other", "label": "Green", "votes": 12774 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "AZ": [
+      {
+        "year": 2022,
+        "totalVotes": 2558665,
+        "candidates": [
+          {
+            "name": "KATIE HOBBS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1287891,
+            "won": true
+          },
+          { "name": "KARI LAKE", "party": "republican", "label": "Republican", "votes": 1270774 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2376166,
+        "candidates": [
+          {
+            "name": "DOUG DUCEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1330863,
+            "won": true
+          },
+          { "name": "DAVID GARCIA", "party": "democratic", "label": "Democratic", "votes": 994341 },
+          { "name": "ANGEL TORRES", "party": "other", "label": "Green", "votes": 50962 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1504752,
+        "candidates": [
+          {
+            "name": "DOUG DUCEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 805062,
+            "won": true
+          },
+          { "name": "FRED DUVAL", "party": "democratic", "label": "Democratic", "votes": 626921 },
+          {
+            "name": "BARRY JOEL HESS, II",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 57337
+          },
+          { "name": "JOHN LEWIS MEALER", "party": "other", "label": "Amer Elect", "votes": 15432 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1728041,
+        "otherVotes": 16450,
+        "candidates": [
+          {
+            "name": "JANICE (JAN) BREWER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 938934,
+            "won": true
+          },
+          {
+            "name": "TERRY GODDARD",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 733935
+          },
+          {
+            "name": "BARRY JOEL HESS, II",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 38722
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1533626,
+        "candidates": [
+          {
+            "name": "JANET NAPOLITANO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 959830,
+            "won": true
+          },
+          { "name": "LEN MUNSIL", "party": "republican", "label": "Republican", "votes": 543528 },
+          {
+            "name": "BARRY JOEL HESS, II",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 30268
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "CA": [
+      {
+        "year": 2022,
+        "totalVotes": 10933009,
+        "candidates": [
+          {
+            "name": "GAVIN NEWSOM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 6470099,
+            "won": true
+          },
+          { "name": "BRIAN DAHLE", "party": "republican", "label": "Republican", "votes": 4462910 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 12464235,
+        "candidates": [
+          {
+            "name": "GAVIN NEWSOM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 7721410,
+            "won": true
+          },
+          { "name": "JOHN H. COX", "party": "republican", "label": "Republican", "votes": 4742825 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 7317581,
+        "candidates": [
+          {
+            "name": "EDMUND G. (JERRY) BROWN, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 4388368,
+            "won": true
+          },
+          {
+            "name": "NEEL KASHKARI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2929213
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 10094822,
+        "otherVotes": 92851,
+        "candidates": [
+          {
+            "name": "EDMUND G. (JERRY) BROWN, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 5428149,
+            "won": true
+          },
+          {
+            "name": "MARGARET (MEG) WHITMAN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4127391
+          },
+          {
+            "name": "CHELENE NIGHTINGALE",
+            "party": "other",
+            "label": "Amer Indep",
+            "votes": 166312
+          },
+          { "name": "DALE F. OGDEN", "party": "other", "label": "Libertarian", "votes": 150895 },
+          { "name": "LAURA WELLS", "party": "other", "label": "Green", "votes": 129224 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 8679048,
+        "otherVotes": 131835,
+        "candidates": [
+          {
+            "name": "ARNOLD SCHWARZENEGGER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4850157,
+            "won": true
+          },
+          {
+            "name": "PHIL ANGELIDES",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3376732
+          },
+          { "name": "PETER MIGUEL CAMEJO", "party": "other", "label": "Green", "votes": 205995 },
+          { "name": "ART OLIVIER", "party": "other", "label": "Libertarian", "votes": 114329 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "CO": [
+      {
+        "year": 2022,
+        "totalVotes": 2508770,
+        "otherVotes": 28310,
+        "candidates": [
+          {
+            "name": "JARED S. POLIS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1468481,
+            "won": true
+          },
+          { "name": "HEIDI GANAHL", "party": "republican", "label": "Republican", "votes": 983040 },
+          { "name": "KEVIN RUSKUSKY", "party": "other", "label": "Libertarian", "votes": 28939 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2525062,
+        "candidates": [
+          {
+            "name": "JARED S. POLIS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1348888,
+            "won": true
+          },
+          {
+            "name": "WALKER STAPLETON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1080801
+          },
+          { "name": "SCOTT HELKER", "party": "other", "label": "Libertarian", "votes": 69519 },
+          {
+            "name": "WILLIAM ROBERT (BILL) HAMMONS",
+            "party": "other",
+            "label": "UPA",
+            "votes": 25854
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 2041574,
+        "otherVotes": 5923,
+        "candidates": [
+          {
+            "name": "JOHN W. HICKENLOOPER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1006433,
+            "won": true
+          },
+          {
+            "name": "ROBERT (BOB) BEAUPREZ",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 938195
+          },
+          { "name": "MATTHEW HESS", "party": "other", "label": "Libertarian", "votes": 39590 },
+          { "name": "HARRY HEMPY", "party": "other", "label": "Green", "votes": 27391 },
+          { "name": "MIKE DUNAFON", "party": "other", "label": "Unaffiliated", "votes": 24042 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1793062,
+        "otherVotes": 25458,
+        "candidates": [
+          {
+            "name": "JOHN W. HICKENLOOPER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 915436,
+            "won": true
+          },
+          {
+            "name": "THOMAS GERARD (TOM) TANCREDO",
+            "party": "other",
+            "label": "C",
+            "votes": 652376
+          },
+          {
+            "name": "DANIEL (DAN) MAES",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 199792
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1558387,
+        "otherVotes": 21082,
+        "candidates": [
+          {
+            "name": "BILL RITTER, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 888096,
+            "won": true
+          },
+          {
+            "name": "ROBERT (BOB) BEAUPREZ",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 625886
+          },
+          {
+            "name": "DAWN WINKLER-KINATEDER",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 23323
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "CT": [
+      {
+        "year": 2022,
+        "totalVotes": 1267756,
+        "otherVotes": 12400,
+        "candidates": [
+          {
+            "name": "EDWARD M. (NED) LAMONT",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 709147,
+            "won": true
+          },
+          {
+            "name": "BOB STEFANOWSKI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 546209
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1363480,
+        "otherVotes": 7340,
+        "candidates": [
+          {
+            "name": "EDWARD M. (NED) LAMONT",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 676649,
+            "won": true
+          },
+          {
+            "name": "BOB STEFANOWSKI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 624750
+          },
+          {
+            "name": "R. NELSON (OZ) GRIEBEL",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 54741
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1092065,
+        "candidates": [
+          {
+            "name": "DANNEL P. (DAN) MALLOY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 554314,
+            "won": true
+          },
+          {
+            "name": "THOMAS C. (TOM) FOLEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 526295
+          },
+          {
+            "name": "JOSEPH B. (JOE) VISCONTI",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 11456
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1145781,
+        "candidates": [
+          {
+            "name": "DANNEL P. (DAN) MALLOY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 567278,
+            "won": true
+          },
+          {
+            "name": "THOMAS C. (TOM) FOLEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 560874
+          },
+          {
+            "name": "THOMAS E. MARSH",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 17629
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1123412,
+        "otherVotes": 15144,
+        "candidates": [
+          {
+            "name": "M. JODI RELL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 710048,
+            "won": true
+          },
+          {
+            "name": "JOHN DESTEFANO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 398220
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "DE": [
+      {
+        "year": 2024,
+        "totalVotes": 498635,
+        "candidates": [
+          {
+            "name": "MATTHEW (MATT) STEPHEN MEYER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 279585,
+            "won": true
+          },
+          {
+            "name": "MICHAEL (MIKE) J. RAMONE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 219050
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 492635,
+        "otherVotes": 3270,
+        "candidates": [
+          {
+            "name": "JOHN CHARLES CARNEY, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 292903,
+            "won": true
+          },
+          {
+            "name": "JULIANNE E. MURRAY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 190312
+          },
+          {
+            "name": "KATHY S. DE MATTEIS",
+            "party": "other",
+            "label": "Indep Pty of DE",
+            "votes": 6150
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 425784,
+        "candidates": [
+          {
+            "name": "JOHN CHARLES CARNEY, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 248404,
+            "won": true
+          },
+          {
+            "name": "COLIN R.M.J. BONINI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 166852
+          },
+          { "name": "ANDREW RICHARD GROFF", "party": "other", "label": "Green", "votes": 5951 },
+          { "name": "LOUIS SEAN GOWARD", "party": "other", "label": "Libertarian", "votes": 4577 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 398029,
+        "otherVotes": 3668,
+        "candidates": [
+          {
+            "name": "JACK A. MARKELL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 275993,
+            "won": true
+          },
+          {
+            "name": "JEFFREY E. (JEFF) CRAGG",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 113793
+          },
+          { "name": "MARK JOSEPH PERRI", "party": "other", "label": "Green", "votes": 4575 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 395204,
+        "otherVotes": 1681,
+        "candidates": [
+          {
+            "name": "JACK A. MARKELL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 266861,
+            "won": true
+          },
+          {
+            "name": "WILLIAM SWAIN (BILL) LEE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 126662
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "FL": [
+      {
+        "year": 2022,
+        "totalVotes": 7771399,
+        "otherVotes": 50876,
+        "candidates": [
+          {
+            "name": "RONALD D. (RON) DESANTIS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4614210,
+            "won": true
+          },
+          {
+            "name": "CHARLES J. (CHARLIE) CRIST, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3106313
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 8220494,
+        "otherVotes": 100585,
+        "candidates": [
+          {
+            "name": "RONALD D. (RON) DESANTIS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4076186,
+            "won": true
+          },
+          {
+            "name": "ANDREW GILLUM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 4043723
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 5951424,
+        "otherVotes": 61527,
+        "candidates": [
+          {
+            "name": "RICHARD (RICK) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2865343,
+            "won": true
+          },
+          {
+            "name": "CHARLES J. (CHARLIE) CRIST, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2801198
+          },
+          { "name": "ADRIAN WYLIE", "party": "other", "label": "Libertarian", "votes": 223356 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 5359714,
+        "otherVotes": 58763,
+        "candidates": [
+          {
+            "name": "RICHARD (RICK) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2619335,
+            "won": true
+          },
+          {
+            "name": "ADELAIDE (ALEX) SINK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2557785
+          },
+          { "name": "PETER ALLEN", "party": "other", "label": "I", "votes": 123831 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 4829270,
+        "otherVotes": 38541,
+        "candidates": [
+          {
+            "name": "CHARLES J. (CHARLIE) CRIST, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2519845,
+            "won": true
+          },
+          {
+            "name": "JAMES OSCAR (JIM) DAVIS, III",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2178289
+          },
+          { "name": "MAX LINN", "party": "other", "label": "Reform", "votes": 92595 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "GA": [
+      {
+        "year": 2022,
+        "totalVotes": 3953408,
+        "otherVotes": 28163,
+        "candidates": [
+          {
+            "name": "BRIAN P. KEMP",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2111572,
+            "won": true
+          },
+          {
+            "name": "STACEY ABRAMS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1813673
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 3939328,
+        "otherVotes": 37235,
+        "candidates": [
+          {
+            "name": "BRIAN P. KEMP",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1978408,
+            "won": true
+          },
+          {
+            "name": "STACEY ABRAMS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1923685
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 2550216,
+        "candidates": [
+          {
+            "name": "J. NATHAN DEAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1345237,
+            "won": true
+          },
+          {
+            "name": "JASON J. CARTER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1144794
+          },
+          { "name": "ANDREW T. HUNT", "party": "other", "label": "Libertarian", "votes": 60185 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 2576037,
+        "candidates": [
+          {
+            "name": "J. NATHAN DEAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1365832,
+            "won": true
+          },
+          {
+            "name": "ROY E. BARNES",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1107011
+          },
+          { "name": "JOHN H. MONDS", "party": "other", "label": "Libertarian", "votes": 103194 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 2122185,
+        "candidates": [
+          {
+            "name": "SONNY PERDUE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1229724,
+            "won": true
+          },
+          { "name": "MARK TAYLOR", "party": "democratic", "label": "Democratic", "votes": 811049 },
+          {
+            "name": "GARRETT MICHAEL HAYES",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 81412
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "HI": [
+      {
+        "year": 2022,
+        "totalVotes": 413262,
+        "candidates": [
+          {
+            "name": "JOSH GREEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 261025,
+            "won": true
+          },
+          {
+            "name": "JAMES R. (DUKE) AIONA, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 152237
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 396843,
+        "candidates": [
+          {
+            "name": "DAVID YUTAKA IGE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 244934,
+            "won": true
+          },
+          {
+            "name": "ANDRIA TUPOLA",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 137719
+          },
+          { "name": "JIM BREWER", "party": "other", "label": "Green", "votes": 10123 },
+          { "name": "TERRENCE TERUYA", "party": "other", "label": "Nonpartisan", "votes": 4067 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 366210,
+        "candidates": [
+          {
+            "name": "DAVID YUTAKA IGE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 181106,
+            "won": true
+          },
+          {
+            "name": "JAMES R. (DUKE) AIONA, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 135775
+          },
+          {
+            "name": "MULIUFI FRANCIS (MUFI) HANNEMANN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 42934
+          },
+          { "name": "JEFF DAVIS", "party": "other", "label": "Libertarian", "votes": 6395 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 382563,
+        "otherVotes": 2528,
+        "candidates": [
+          {
+            "name": "NEIL ABERCROMBIE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 222724,
+            "won": true
+          },
+          {
+            "name": "JAMES R. (DUKE) AIONA, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 157311
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 344315,
+        "otherVotes": 1850,
+        "candidates": [
+          {
+            "name": "LINDA LINGLE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 215313,
+            "won": true
+          },
+          { "name": "RANDY IWASE", "party": "democratic", "label": "Democratic", "votes": 121717 },
+          { "name": "JIM BREWER", "party": "other", "label": "Green", "votes": 5435 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "IA": [
+      {
+        "year": 2022,
+        "totalVotes": 1221146,
+        "candidates": [
+          {
+            "name": "KIM REYNOLDS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 709198,
+            "won": true
+          },
+          {
+            "name": "DEIDRE DEJEAR",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 482950
+          },
+          { "name": "RICK W. STEWART", "party": "other", "label": "Libertarian", "votes": 28998 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1327150,
+        "otherVotes": 7463,
+        "candidates": [
+          {
+            "name": "KIM REYNOLDS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 667275,
+            "won": true
+          },
+          { "name": "FRED HUBBELL", "party": "democratic", "label": "Democratic", "votes": 630986 },
+          { "name": "JAKE PORTER", "party": "other", "label": "Libertarian", "votes": 21426 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1127941,
+        "otherVotes": 20821,
+        "candidates": [
+          {
+            "name": "TERRY EDWARD BRANSTAD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 666023,
+            "won": true
+          },
+          { "name": "JACK HATCH", "party": "democratic", "label": "Democratic", "votes": 420778 },
+          { "name": "LEE DEAKINS HIEB", "party": "other", "label": "Libertarian", "votes": 20319 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1119190,
+        "otherVotes": 6641,
+        "candidates": [
+          {
+            "name": "TERRY EDWARD BRANSTAD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 592494,
+            "won": true
+          },
+          {
+            "name": "CHESTER (CHET) CULVER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 484798
+          },
+          {
+            "name": "JONATHAN R. NARCISSE",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 20859
+          },
+          { "name": "ERIC COOPER", "party": "other", "label": "Libertarian", "votes": 14398 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1052005,
+        "otherVotes": 15559,
+        "candidates": [
+          {
+            "name": "CHESTER (CHET) CULVER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 569021,
+            "won": true
+          },
+          {
+            "name": "JAMES ALLEN (JIM) NUSSLE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 467425
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "ID": [
+      {
+        "year": 2022,
+        "totalVotes": 592557,
+        "otherVotes": 5250,
+        "candidates": [
+          {
+            "name": "BRAD LITTLE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 358598,
+            "won": true
+          },
+          {
+            "name": "STEPHEN HEIDT",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 120160
+          },
+          {
+            "name": "AMMON BUNDY",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 101835
+          },
+          { "name": "PAUL SAND", "party": "other", "label": "Libertarian", "votes": 6714 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 605131,
+        "otherVotes": 5838,
+        "candidates": [
+          {
+            "name": "BRAD LITTLE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 361661,
+            "won": true
+          },
+          {
+            "name": "PAULETTE JORDAN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 231081
+          },
+          { "name": "BEV (ANGEL) BOECK", "party": "other", "label": "Libertarian", "votes": 6551 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 439742,
+        "otherVotes": 2868,
+        "candidates": [
+          {
+            "name": "CLEMENT LEROY (BUTCH) OTTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 235378,
+            "won": true
+          },
+          {
+            "name": "A.J. BALUKOFF",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 169595
+          },
+          { "name": "JOHN T. BUJAK", "party": "other", "label": "Libertarian", "votes": 17883 },
+          { "name": "JILL HUMBLE", "party": "independent", "label": "Independent", "votes": 8800 },
+          {
+            "name": "STEVEN DANA (STEVE) PANKEY",
+            "party": "other",
+            "label": "Const",
+            "votes": 5218
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 452535,
+        "otherVotes": 3850,
+        "candidates": [
+          {
+            "name": "CLEMENT LEROY (BUTCH) OTTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 267483,
+            "won": true
+          },
+          { "name": "KEITH ALLRED", "party": "democratic", "label": "Democratic", "votes": 148680 },
+          {
+            "name": "JANA M. KEMP",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 26655
+          },
+          { "name": "TED DUNLAP", "party": "other", "label": "Libertarian", "votes": 5867 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 450832,
+        "candidates": [
+          {
+            "name": "CLEMENT LEROY (BUTCH) OTTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 237437,
+            "won": true
+          },
+          {
+            "name": "JERRY M. BRADY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 198845
+          },
+          {
+            "name": "MARVIN (PRO-LIFE) RICHARDSON",
+            "party": "other",
+            "label": "Const",
+            "votes": 7309
+          },
+          { "name": "TED DUNLAP", "party": "other", "label": "Libertarian", "votes": 7241 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "IL": [
+      {
+        "year": 2022,
+        "totalVotes": 4104555,
+        "candidates": [
+          {
+            "name": "JAY (J.B.) PRITZKER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2253748,
+            "won": true
+          },
+          {
+            "name": "DARREN BAILEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1739095
+          },
+          { "name": "SCOTT SCHLUTER", "party": "other", "label": "Libertarian", "votes": 111712 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 4547442,
+        "candidates": [
+          {
+            "name": "JAY (J.B.) PRITZKER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2479746,
+            "won": true
+          },
+          {
+            "name": "BRUCE V. RAUNER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1765651
+          },
+          { "name": "SAM MCCANN", "party": "other", "label": "C", "votes": 192527 },
+          {
+            "name": "GRAYSON KASH JACKSON",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 109518
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 3626504,
+        "candidates": [
+          {
+            "name": "BRUCE V. RAUNER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1823627,
+            "won": true
+          },
+          {
+            "name": "PATRICK G. (PAT) QUINN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1681343
+          },
+          { "name": "CHAD GRIMM", "party": "other", "label": "Lbt", "votes": 121534 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 3729746,
+        "otherVotes": 34681,
+        "candidates": [
+          {
+            "name": "PATRICK G. (PAT) QUINN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1745219,
+            "won": true
+          },
+          {
+            "name": "WILLIAM E. (BILL) BRADY, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1713385
+          },
+          {
+            "name": "SCOTT LEE COHEN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 135705
+          },
+          { "name": "RICHARD (RICH) WHITNEY", "party": "other", "label": "Green", "votes": 100756 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 3486655,
+        "otherVotes": 20591,
+        "candidates": [
+          {
+            "name": "ROD R. BLAGOJEVICH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1736219,
+            "won": true
+          },
+          {
+            "name": "JUDITH BAAR (JUDY) TOPINKA",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1368682
+          },
+          { "name": "RICHARD (RICH) WHITNEY", "party": "other", "label": "Green", "votes": 361163 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "IN": [
+      {
+        "year": 2024,
+        "totalVotes": 2741246,
+        "candidates": [
+          {
+            "name": "MIKE BRAUN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1561279,
+            "won": true
+          },
+          {
+            "name": "JENIFFER MCCORMICK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1179967
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 2709388,
+        "candidates": [
+          {
+            "name": "ERIC HOLCOMB",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1706727,
+            "won": true
+          },
+          {
+            "name": "WOODROW A. (WOODY) MYERS, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 968094
+          },
+          { "name": "DONAL G. RAINWATER", "party": "other", "label": "Libertarian", "votes": 34567 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 2719965,
+        "otherVotes": 41,
+        "candidates": [
+          {
+            "name": "ERIC HOLCOMB",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1397396,
+            "won": true
+          },
+          {
+            "name": "JOHN R. GREGG",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1235503
+          },
+          { "name": "REX ALAN BELL", "party": "other", "label": "Libertarian", "votes": 87025 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 2577308,
+        "candidates": [
+          {
+            "name": "MICHAEL RICHARD (MIKE) PENCE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1275424,
+            "won": true
+          },
+          {
+            "name": "JOHN R. GREGG",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1200016
+          },
+          { "name": "RUPERT BONEHAM", "party": "other", "label": "Libertarian", "votes": 101868 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 2703743,
+        "otherVotes": 19,
+        "candidates": [
+          {
+            "name": "MITCHELL E. (MITCH) DANIELS, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1563885,
+            "won": true
+          },
+          {
+            "name": "JILL LYNETTE LONG THOMPSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1082463
+          },
+          {
+            "name": "ANDREW MICHAEL (ANDY) HORNING",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 57376
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "KS": [
+      {
+        "year": 2022,
+        "totalVotes": 1008998,
+        "candidates": [
+          {
+            "name": "LAURA KELLY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 499849,
+            "won": true
+          },
+          {
+            "name": "DEREK SCHMIDT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 477591
+          },
+          {
+            "name": "DENNIS D. PYLE",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 20452
+          },
+          { "name": "SETH CORDELL", "party": "other", "label": "Libertarian", "votes": 11106 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1054630,
+        "otherVotes": 6584,
+        "candidates": [
+          {
+            "name": "LAURA KELLY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 506509,
+            "won": true
+          },
+          {
+            "name": "KRIS W. KOBACH",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 453030
+          },
+          {
+            "name": "GREGORY JOHN (GREG) ORMAN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 68498
+          },
+          { "name": "JEFF CALDWELL", "party": "other", "label": "Libertarian", "votes": 20009 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 869502,
+        "candidates": [
+          {
+            "name": "SAMUEL DALE (SAM) BROWNBACK",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 433196,
+            "won": true
+          },
+          { "name": "PAUL DAVIS", "party": "democratic", "label": "Democratic", "votes": 401100 },
+          { "name": "KEEN A. UMBEHR", "party": "other", "label": "Libertarian", "votes": 35206 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 838783,
+        "candidates": [
+          {
+            "name": "SAMUEL DALE (SAM) BROWNBACK",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 530760,
+            "won": true
+          },
+          {
+            "name": "G. THOMAS (TOM) HOLLAND, II",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 270166
+          },
+          { "name": "ANDREW P. GRAY", "party": "other", "label": "Libertarian", "votes": 22460 },
+          { "name": "KENNETH W. (KEN) CANNON", "party": "other", "label": "Reform", "votes": 15397 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 849696,
+        "otherVotes": 5221,
+        "candidates": [
+          {
+            "name": "KATHLEEN GILLIGAN SEBELIUS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 491993,
+            "won": true
+          },
+          {
+            "name": "JAMES A. (JIM) BARNETT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 343586
+          },
+          { "name": "CARL KRAMER", "party": "other", "label": "Libertarian", "votes": 8896 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "KY": [
+      {
+        "year": 2019,
+        "totalVotes": 1414644,
+        "candidates": [
+          {
+            "name": "ANDY BESHEAR",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 709890,
+            "won": true
+          },
+          {
+            "name": "MATTHEW G. (MATT) BEVIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 704754
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2015,
+        "totalVotes": 973591,
+        "candidates": [
+          {
+            "name": "MATTHEW G. (MATT) BEVIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 511374,
+            "won": true
+          },
+          { "name": "JACK CONWAY", "party": "democratic", "label": "Democratic", "votes": 426620 },
+          { "name": "DREW CURTIS", "party": "independent", "label": "Independent", "votes": 35597 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2011,
+        "totalVotes": 833139,
+        "candidates": [
+          {
+            "name": "STEVEN L. BESHEAR",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 464245,
+            "won": true
+          },
+          {
+            "name": "DAVID LEWIS WILLIAMS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 294034
+          },
+          {
+            "name": "LOUIS GATEWOOD GALBRAITH",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 74860
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2007,
+        "totalVotes": 1055325,
+        "candidates": [
+          {
+            "name": "STEVEN L. BESHEAR",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 619552,
+            "won": true
+          },
+          {
+            "name": "ERNEST L. (ERNIE) FLETCHER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 435773
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "LA": [
+      {
+        "year": 2019,
+        "totalVotes": 1508784,
+        "candidates": [
+          {
+            "name": "JOHN BEL EDWARDS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 774498,
+            "won": true
+          },
+          { "name": "EDDIE RISPONE", "party": "republican", "label": "Republican", "votes": 734286 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2015,
+        "totalVotes": 1152874,
+        "candidates": [
+          {
+            "name": "JOHN BEL EDWARDS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 646924,
+            "won": true
+          },
+          {
+            "name": "DAVID B. VITTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 505950
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2011,
+        "totalVotes": 1023163,
+        "otherVotes": 22530,
+        "candidates": [
+          {
+            "name": "BOBBY JINDAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 673239,
+            "won": true
+          },
+          { "name": "TARA HOLLIS", "party": "democratic", "label": "Democratic", "votes": 182925 },
+          {
+            "name": "CARY J. DEATON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 50071
+          },
+          {
+            "name": "IVO (TREY) ROBERTS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 33280
+          },
+          { "name": "DAVID BLANCHARD", "party": "other", "label": "NPA", "votes": 26705 },
+          {
+            "name": "NIKI BIRD PAPAZOGLAKIS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 21885
+          },
+          { "name": "SCOTT LEWIS", "party": "other", "label": "Libertarian", "votes": 12528 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2007,
+        "totalVotes": 699275,
+        "candidates": [
+          {
+            "name": "BOBBY JINDAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 699275,
+            "won": true
+          }
+        ],
+        "outcome": "unopposed",
+        "source": "cks-candidates"
+      }
+    ],
+    "MA": [
+      {
+        "year": 2022,
+        "totalVotes": 2482990,
+        "candidates": [
+          {
+            "name": "MAURA HEALEY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1584403,
+            "won": true
+          },
+          { "name": "GEOFF DIEHL", "party": "republican", "label": "Republican", "votes": 859343 },
+          { "name": "KEVIN REED", "party": "other", "label": "Libertarian", "votes": 39244 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2667111,
+        "candidates": [
+          {
+            "name": "CHARLES D. (CHARLIE) BAKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1781341,
+            "won": true
+          },
+          {
+            "name": "JAY M. GONZALEZ",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 885770
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 2048981,
+        "candidates": [
+          {
+            "name": "CHARLES D. (CHARLIE) BAKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1044573,
+            "won": true
+          },
+          {
+            "name": "MARTHA COAKLEY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1004408
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 2294439,
+        "candidates": [
+          {
+            "name": "DEVAL PATRICK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1112283,
+            "won": true
+          },
+          {
+            "name": "CHARLES D. (CHARLIE) BAKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 964866
+          },
+          {
+            "name": "TIMOTHY P. CAHILL",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 184395
+          },
+          { "name": "JILL E. STEIN", "party": "other", "label": "Grn-Rainbow", "votes": 32895 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 2217147,
+        "candidates": [
+          {
+            "name": "DEVAL PATRICK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1234984,
+            "won": true
+          },
+          {
+            "name": "KERRY MURPHY HEALEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 784342
+          },
+          {
+            "name": "CHRISTY MIHOS",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 154628
+          },
+          { "name": "GRACE ROSS", "party": "other", "label": "Green", "votes": 43193 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MD": [
+      {
+        "year": 2022,
+        "totalVotes": 1999779,
+        "otherVotes": 31734,
+        "candidates": [
+          {
+            "name": "WES MOORE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1293944,
+            "won": true
+          },
+          { "name": "DAN COX", "party": "republican", "label": "Republican", "votes": 644000 },
+          { "name": "DAVID LASHAR", "party": "other", "label": "Libertarian", "votes": 30101 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2302699,
+        "otherVotes": 24416,
+        "candidates": [
+          {
+            "name": "LAWRENCE JOSEPH (LARRY) HOGAN, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1275644,
+            "won": true
+          },
+          { "name": "BEN JEALOUS", "party": "democratic", "label": "Democratic", "votes": 1002639 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1728672,
+        "candidates": [
+          {
+            "name": "LAWRENCE JOSEPH (LARRY) HOGAN, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 884400,
+            "won": true
+          },
+          {
+            "name": "ANTHONY G. BROWN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 818890
+          },
+          { "name": "SHAWN QUINN", "party": "other", "label": "Libertarian", "votes": 25382 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1856352,
+        "otherVotes": 35072,
+        "candidates": [
+          {
+            "name": "MARTIN O'MALLEY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1044961,
+            "won": true
+          },
+          {
+            "name": "ROBERT L. (BOB) EHRLICH, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 776319
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1786775,
+        "otherVotes": 19032,
+        "candidates": [
+          {
+            "name": "MARTIN O'MALLEY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 942279,
+            "won": true
+          },
+          {
+            "name": "ROBERT L. (BOB) EHRLICH, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 825464
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "ME": [
+      {
+        "year": 2022,
+        "totalVotes": 676819,
+        "candidates": [
+          {
+            "name": "JANET T. MILLS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 376934,
+            "won": true
+          },
+          {
+            "name": "PAUL R. LEPAGE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 287304
+          },
+          { "name": "SAM HUNKLER", "party": "independent", "label": "Independent", "votes": 12581 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 630541,
+        "candidates": [
+          {
+            "name": "JANET T. MILLS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 320962,
+            "won": true
+          },
+          {
+            "name": "SHAWN H. MOODY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 272311
+          },
+          {
+            "name": "TERESEA M. HAYES",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 37268
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 611148,
+        "candidates": [
+          {
+            "name": "PAUL R. LEPAGE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 294519,
+            "won": true
+          },
+          {
+            "name": "MICHAEL H. (MIKE) MICHAUD",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 265114
+          },
+          {
+            "name": "ELIOT R. CUTLER",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 51515
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 564142,
+        "candidates": [
+          {
+            "name": "PAUL R. LEPAGE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 218065,
+            "won": true
+          },
+          {
+            "name": "ELIOT R. CUTLER",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 208270
+          },
+          {
+            "name": "ELIZABETH H. (LIBBY) MITCHELL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 103387
+          },
+          {
+            "name": "SHAWN H. MOODY",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 28756
+          },
+          {
+            "name": "KEVIN L. SCOTT",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 5664
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 550865,
+        "otherVotes": 3108,
+        "candidates": [
+          {
+            "name": "JOHN ELIAS BALDACCI",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 209927,
+            "won": true
+          },
+          {
+            "name": "CHANDLER E. WOODCOCK",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 166425
+          },
+          { "name": "BARBARA E. MERRILL", "party": "other", "label": "I", "votes": 118715 },
+          {
+            "name": "PATRICIA H. (PAT) LAMARCHE",
+            "party": "other",
+            "label": "Grn-I",
+            "votes": 52690
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MI": [
+      {
+        "year": 2022,
+        "totalVotes": 4461925,
+        "otherVotes": 70785,
+        "candidates": [
+          {
+            "name": "GRETCHEN WHITMER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2430505,
+            "won": true
+          },
+          {
+            "name": "TUDOR M. DIXON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1960635
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 4250553,
+        "otherVotes": 68220,
+        "candidates": [
+          {
+            "name": "GRETCHEN WHITMER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2266193,
+            "won": true
+          },
+          {
+            "name": "WILLIAM (BILL) SCHUETTE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1859534
+          },
+          { "name": "BILL GELINEAU", "party": "other", "label": "Libertarian", "votes": 56606 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 3086456,
+        "candidates": [
+          {
+            "name": "RICHARD (RICK) SNYDER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1607399,
+            "won": true
+          },
+          {
+            "name": "MARK H. SCHAUER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1479057
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 3226061,
+        "otherVotes": 63907,
+        "candidates": [
+          {
+            "name": "RICHARD (RICK) SNYDER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1874834,
+            "won": true
+          },
+          { "name": "VIRG BERNERO", "party": "democratic", "label": "Democratic", "votes": 1287320 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 3801219,
+        "otherVotes": 50620,
+        "candidates": [
+          {
+            "name": "JENNIFER M. GRANHOLM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2142513,
+            "won": true
+          },
+          {
+            "name": "RICHARD M. (DICK) DEVOS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1608086
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MN": [
+      {
+        "year": 2022,
+        "totalVotes": 2509632,
+        "otherVotes": 47996,
+        "candidates": [
+          {
+            "name": "TIMOTHY J. (TIM) WALZ",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1312349,
+            "won": true
+          },
+          {
+            "name": "SCOTT JENSEN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1119941
+          },
+          { "name": "JAMES MCCASKEL", "party": "other", "label": "LMN", "votes": 29346 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2586203,
+        "candidates": [
+          {
+            "name": "TIMOTHY J. (TIM) WALZ",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1393096,
+            "won": true
+          },
+          {
+            "name": "JEFF JOHNSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1097705
+          },
+          { "name": "CHRIS WRIGHT", "party": "other", "label": "Grassroots", "votes": 68667 },
+          { "name": "JOSH WELTER", "party": "other", "label": "Libertarian", "votes": 26735 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1868370,
+        "candidates": [
+          {
+            "name": "MARK DAYTON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 989113,
+            "won": true
+          },
+          { "name": "JEFF JOHNSON", "party": "republican", "label": "Republican", "votes": 879257 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 2105157,
+        "otherVotes": 23976,
+        "candidates": [
+          {
+            "name": "MARK DAYTON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 919232,
+            "won": true
+          },
+          {
+            "name": "THOMAS (TOM) EMMER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 910462
+          },
+          { "name": "THOMAS (TOM) HORNER", "party": "other", "label": "I", "votes": 251487 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 2201988,
+        "otherVotes": 24225,
+        "candidates": [
+          {
+            "name": "TIM PAWLENTY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1028568,
+            "won": true
+          },
+          {
+            "name": "MICHAEL (MIKE) HATCH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1007460
+          },
+          { "name": "PETER HUTCHINSON", "party": "other", "label": "I", "votes": 141735 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MO": [
+      {
+        "year": 2024,
+        "totalVotes": 2887469,
+        "candidates": [
+          {
+            "name": "MICHAEL LEO KEHOE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1746317,
+            "won": true
+          },
+          {
+            "name": "CRYSTAL QUADE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1141152
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 2945973,
+        "candidates": [
+          {
+            "name": "MIKE PARSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1720202,
+            "won": true
+          },
+          {
+            "name": "NICOLE GALLOWAY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1225771
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 2803018,
+        "otherVotes": 21088,
+        "candidates": [
+          {
+            "name": "ERIC GREITENS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1433397,
+            "won": true
+          },
+          {
+            "name": "CHRIS KOSTER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1277360
+          },
+          { "name": "CISSE W. SPRAGINS", "party": "other", "label": "Libertarian", "votes": 41154 },
+          {
+            "name": "LESTER BENTON (LES) TURILLI, JR.",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 30019
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 2727830,
+        "candidates": [
+          {
+            "name": "JEREMIAH W. (JAY) NIXON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1494056,
+            "won": true
+          },
+          {
+            "name": "DAVID (DAVE) SPENCE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1160265
+          },
+          {
+            "name": "JAMES EDWARD (JIM) HIGGINS",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 73509
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 2877766,
+        "candidates": [
+          {
+            "name": "JEREMIAH W. (JAY) NIXON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1680611,
+            "won": true
+          },
+          {
+            "name": "KENNY C. HULSHOF",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1136364
+          },
+          {
+            "name": "ANDREW W. FINKENSTADT",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 31850
+          },
+          { "name": "GREGORY E. THOMPSON", "party": "other", "label": "Const", "votes": 28941 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MS": [
+      {
+        "year": 2019,
+        "totalVotes": 873764,
+        "candidates": [
+          {
+            "name": "JONATHAN (TATE) REEVES",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 459396,
+            "won": true
+          },
+          { "name": "JIM HOOD", "party": "democratic", "label": "Democratic", "votes": 414368 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2015,
+        "totalVotes": 725102,
+        "candidates": [
+          {
+            "name": "PHIL BRYANT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 480399,
+            "won": true
+          },
+          { "name": "ROBERT GRAY", "party": "democratic", "label": "Democratic", "votes": 234858 },
+          { "name": "SHAWN R. O'HARA", "party": "other", "label": "Reform", "votes": 9845 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2011,
+        "totalVotes": 893468,
+        "candidates": [
+          {
+            "name": "PHIL BRYANT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 544851,
+            "won": true
+          },
+          {
+            "name": "JOHNNY L. DUPREE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 348617
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2007,
+        "totalVotes": 743990,
+        "candidates": [
+          {
+            "name": "HALEY BARBOUR",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 430758,
+            "won": true
+          },
+          {
+            "name": "JOHN ARTHUR EAVES, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 313232
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "MT": [
+      {
+        "year": 2024,
+        "totalVotes": 602186,
+        "candidates": [
+          {
+            "name": "GREG GIANFORTE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 354448,
+            "won": true
+          },
+          { "name": "RYAN BUSSE", "party": "democratic", "label": "Democratic", "votes": 232547 },
+          { "name": "KAISER LEIB", "party": "other", "label": "Libertarian", "votes": 15191 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 579408,
+        "candidates": [
+          {
+            "name": "GREG GIANFORTE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 328548,
+            "won": true
+          },
+          {
+            "name": "MICHAEL R. (MIKE) COONEY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 250860
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 509360,
+        "candidates": [
+          {
+            "name": "STEVE BULLOCK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 255933,
+            "won": true
+          },
+          {
+            "name": "GREG GIANFORTE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 236115
+          },
+          { "name": "TED DUNLAP", "party": "other", "label": "Libertarian", "votes": 17312 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 483489,
+        "candidates": [
+          {
+            "name": "STEVE BULLOCK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 236450,
+            "won": true
+          },
+          { "name": "RICK A. HILL", "party": "republican", "label": "Republican", "votes": 228879 },
+          { "name": "RON VANDEVENDER", "party": "other", "label": "Libertarian", "votes": 18160 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 486734,
+        "candidates": [
+          {
+            "name": "BRIAN SCHWEITZER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 318670,
+            "won": true
+          },
+          { "name": "ROY BROWN", "party": "republican", "label": "Republican", "votes": 158268 },
+          {
+            "name": "STANLEY R. (STAN) JONES",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 9796
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NC": [
+      {
+        "year": 2024,
+        "totalVotes": 5591547,
+        "otherVotes": 104350,
+        "candidates": [
+          {
+            "name": "JOSHUA HAROLD STEIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3069496,
+            "won": true
+          },
+          {
+            "name": "MARK KEITH ROBINSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2241309
+          },
+          { "name": "MIKE ROSS", "party": "other", "label": "Libertarian", "votes": 176392 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 5421395,
+        "candidates": [
+          {
+            "name": "ROY A. COOPER, III",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2834790,
+            "won": true
+          },
+          { "name": "DAN FOREST", "party": "republican", "label": "Republican", "votes": 2586605 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 4711014,
+        "candidates": [
+          {
+            "name": "ROY A. COOPER, III",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2309157,
+            "won": true
+          },
+          {
+            "name": "PATRICK LLOYD (PAT) MCCRORY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2298880
+          },
+          { "name": "LON VERNON CECIL", "party": "other", "label": "Libertarian", "votes": 102977 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 4466998,
+        "otherVotes": 59,
+        "candidates": [
+          {
+            "name": "PATRICK LLOYD (PAT) MCCRORY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2440707,
+            "won": true
+          },
+          {
+            "name": "WALTER H. DALTON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1931580
+          },
+          { "name": "BARBARA J. HOWE", "party": "other", "label": "Libertarian", "votes": 94652 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 4268941,
+        "candidates": [
+          {
+            "name": "BEVERLY EAVES (BEV) PERDUE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2146189,
+            "won": true
+          },
+          {
+            "name": "PATRICK LLOYD (PAT) MCCRORY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2001168
+          },
+          { "name": "MICHAEL C. MUNGER", "party": "other", "label": "Libertarian", "votes": 121584 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "ND": [
+      {
+        "year": 2024,
+        "totalVotes": 361421,
+        "candidates": [
+          {
+            "name": "KELLY ARMSTRONG",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 247056,
+            "won": true
+          },
+          {
+            "name": "MERRILL PIEPKORN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 94043
+          },
+          {
+            "name": "MICHAEL COACHMAN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 20322
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 340450,
+        "candidates": [
+          {
+            "name": "DOUGLAS (DOUG) BURGUM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 235692,
+            "won": true
+          },
+          { "name": "SHELLEY LENZ", "party": "democratic", "label": "Democratic", "votes": 90925 },
+          { "name": "DUWAYNE HENDRICKSON", "party": "other", "label": "LBT", "votes": 13833 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 338948,
+        "candidates": [
+          {
+            "name": "DOUGLAS (DOUG) BURGUM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 259863,
+            "won": true
+          },
+          {
+            "name": "MARVIN E. NELSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 65855
+          },
+          { "name": "MARTY RISKE", "party": "other", "label": "Libertarian", "votes": 13230 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 317547,
+        "otherVotes": 2618,
+        "candidates": [
+          {
+            "name": "JACK DALRYMPLE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 200525,
+            "won": true
+          },
+          {
+            "name": "RYAN M. TAYLOR",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 109048
+          },
+          {
+            "name": "PAUL JEFFREY SORUM",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 5356
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 315692,
+        "candidates": [
+          {
+            "name": "JOHN H. HOEVEN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 235009,
+            "won": true
+          },
+          { "name": "TIM MATHERN", "party": "democratic", "label": "Democratic", "votes": 74279 },
+          {
+            "name": "DUWAYNE HENDRICKSON",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 6404
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NE": [
+      {
+        "year": 2022,
+        "totalVotes": 666795,
+        "candidates": [
+          {
+            "name": "JIM PILLEN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 398334,
+            "won": true
+          },
+          { "name": "CAROL BLOOD", "party": "democratic", "label": "Democratic", "votes": 242006 },
+          { "name": "SCOTT ZIMMERMAN", "party": "other", "label": "Libertarian", "votes": 26455 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 697981,
+        "candidates": [
+          {
+            "name": "PETE RICKETTS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 411812,
+            "won": true
+          },
+          { "name": "BOB KRIST", "party": "democratic", "label": "Democratic", "votes": 286169 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 539657,
+        "candidates": [
+          {
+            "name": "PETE RICKETTS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 308751,
+            "won": true
+          },
+          {
+            "name": "CHARLES H. (CHUCK) HASSEBROOK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 211905
+          },
+          {
+            "name": "MARK G. ELWORTH, JR.",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 19001
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 487988,
+        "candidates": [
+          {
+            "name": "DAVID (DAVE) HEINEMAN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 360645,
+            "won": true
+          },
+          { "name": "MIKE MEISTER", "party": "democratic", "label": "Democratic", "votes": 127343 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 593357,
+        "otherVotes": 3782,
+        "candidates": [
+          {
+            "name": "DAVID (DAVE) HEINEMAN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 435507,
+            "won": true
+          },
+          { "name": "DAVID HAHN", "party": "democratic", "label": "Democratic", "votes": 145115 },
+          { "name": "BARRY RICHARDS", "party": "other", "label": "Nebraska", "votes": 8953 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NH": [
+      {
+        "year": 2024,
+        "totalVotes": 795468,
+        "candidates": [
+          {
+            "name": "KELLY A. AYOTTE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 435400,
+            "won": true
+          },
+          { "name": "JOYCE CRAIG", "party": "democratic", "label": "Democratic", "votes": 360068 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2022,
+        "totalVotes": 617422,
+        "otherVotes": 7843,
+        "candidates": [
+          {
+            "name": "CHRISTOPHER (CHRIS) SUNUNU",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 352813,
+            "won": true
+          },
+          { "name": "TOM SHERMAN", "party": "democratic", "label": "Democratic", "votes": 256766 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 781248,
+        "candidates": [
+          {
+            "name": "CHRISTOPHER (CHRIS) SUNUNU",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 516609,
+            "won": true
+          },
+          { "name": "DAN FELTES", "party": "democratic", "label": "Democratic", "votes": 264639 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 565123,
+        "candidates": [
+          {
+            "name": "CHRISTOPHER (CHRIS) SUNUNU",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 302764,
+            "won": true
+          },
+          { "name": "MOLLY KELLY", "party": "democratic", "label": "Democratic", "votes": 262359 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 722872,
+        "candidates": [
+          {
+            "name": "CHRISTOPHER (CHRIS) SUNUNU",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 354040,
+            "won": true
+          },
+          {
+            "name": "COLIN VAN OSTERN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 337589
+          },
+          { "name": "MAX ABRAMSON", "party": "other", "label": "Libertarian", "votes": 31243 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 485276,
+        "candidates": [
+          {
+            "name": "MARGARET WOOD (MAGGIE) HASSEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 254666,
+            "won": true
+          },
+          {
+            "name": "WALT HAVENSTEIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 230610
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 693211,
+        "candidates": [
+          {
+            "name": "MARGARET WOOD (MAGGIE) HASSEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 378934,
+            "won": true
+          },
+          {
+            "name": "OVIDE M. LAMONTAGNE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 295026
+          },
+          { "name": "JOHN J. BABIARZ", "party": "other", "label": "Libertarian", "votes": 19251 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 456051,
+        "candidates": [
+          {
+            "name": "JOHN LYNCH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 240346,
+            "won": true
+          },
+          {
+            "name": "JOHN A. STEPHEN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 205616
+          },
+          { "name": "JOHN J. BABIARZ", "party": "other", "label": "Libertarian", "votes": 10089 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 682584,
+        "candidates": [
+          {
+            "name": "JOHN LYNCH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 479042,
+            "won": true
+          },
+          {
+            "name": "JOSEPH D. (JOE) KENNEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 188555
+          },
+          { "name": "SUSAN NEWELL", "party": "other", "label": "Libertarian", "votes": 14987 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 403371,
+        "otherVotes": 323,
+        "candidates": [
+          {
+            "name": "JOHN LYNCH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 298760,
+            "won": true
+          },
+          {
+            "name": "JAMES B. (JIM) COBURN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 104288
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NJ": [
+      {
+        "year": 2021,
+        "totalVotes": 2594656,
+        "candidates": [
+          {
+            "name": "PHILIP MURPHY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1339471,
+            "won": true
+          },
+          {
+            "name": "JACK CIATTARELLI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1255185
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2013,
+        "totalVotes": 2120866,
+        "otherVotes": 31956,
+        "candidates": [
+          {
+            "name": "CHRIS CHRISTIE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1278932,
+            "won": true
+          },
+          {
+            "name": "BARBARA A. BUONO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 809978
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2009,
+        "totalVotes": 2423684,
+        "otherVotes": 21929,
+        "candidates": [
+          {
+            "name": "CHRIS CHRISTIE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1174445,
+            "won": true
+          },
+          {
+            "name": "JON STEVENS CORZINE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1087731
+          },
+          {
+            "name": "CHRISTOPHER J. DAGGETT",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 139579
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NM": [
+      {
+        "year": 2022,
+        "totalVotes": 712256,
+        "candidates": [
+          {
+            "name": "MICHELLE LUJAN GRISHAM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 370168,
+            "won": true
+          },
+          {
+            "name": "MARK V. RONCHETTI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 324701
+          },
+          {
+            "name": "KAREN EVETTE BEDONIE",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 17387
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 696459,
+        "candidates": [
+          {
+            "name": "MICHELLE LUJAN GRISHAM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 398368,
+            "won": true
+          },
+          {
+            "name": "STEVAN E. (STEVE) PEARCE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 298091
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 512805,
+        "candidates": [
+          {
+            "name": "SUSANA MARTINEZ",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 293443,
+            "won": true
+          },
+          { "name": "GARY K. KING", "party": "democratic", "label": "Democratic", "votes": 219362 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 601833,
+        "candidates": [
+          {
+            "name": "SUSANA MARTINEZ",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 321219,
+            "won": true
+          },
+          {
+            "name": "DIANE D. DENISH",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 280614
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 559170,
+        "candidates": [
+          {
+            "name": "WILLIAM B. (BILL) RICHARDSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 384806,
+            "won": true
+          },
+          { "name": "JOHN DENDAHL", "party": "republican", "label": "Republican", "votes": 174364 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NV": [
+      {
+        "year": 2022,
+        "totalVotes": 1004205,
+        "otherVotes": 9918,
+        "candidates": [
+          {
+            "name": "JOE LOMBARDO",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 497377,
+            "won": true
+          },
+          {
+            "name": "STEVE SISOLAK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 481991
+          },
+          { "name": "BRANDON DAVIS", "party": "other", "label": "LPN", "votes": 14919 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 952934,
+        "otherVotes": 8640,
+        "candidates": [
+          {
+            "name": "STEVE SISOLAK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 480007,
+            "won": true
+          },
+          {
+            "name": "ADAM PAUL LAXALT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 440320
+          },
+          { "name": "RYAN BUNDY", "party": "independent", "label": "Independent", "votes": 13891 },
+          { "name": "RUSSELL (RUSS) BEST", "party": "other", "label": "IAP", "votes": 10076 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 547349,
+        "candidates": [
+          {
+            "name": "BRIAN SANDOVAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 386340,
+            "won": true
+          },
+          {
+            "name": "ROBERT E. (BOB) GOODMAN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 130722
+          },
+          {
+            "name": "[NONE OF THESE]",
+            "party": "independent",
+            "label": "No party affiliation",
+            "votes": 15751
+          },
+          {
+            "name": "DAVID LORY VANDERBEEK",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 14536
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 716529,
+        "otherVotes": 23777,
+        "candidates": [
+          {
+            "name": "BRIAN SANDOVAL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 382350,
+            "won": true
+          },
+          { "name": "RORY REID", "party": "democratic", "label": "Democratic", "votes": 298171 },
+          {
+            "name": "[NONE OF THESE]",
+            "party": "independent",
+            "label": "No party affiliation",
+            "votes": 12231
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 582158,
+        "candidates": [
+          {
+            "name": "JAMES A. (JIM) GIBBONS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 279003,
+            "won": true
+          },
+          {
+            "name": "ALICE C. (DINA) TITUS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 255684
+          },
+          {
+            "name": "[NONE OF THESE]",
+            "party": "independent",
+            "label": "No party affiliation",
+            "votes": 20699
+          },
+          { "name": "CHRISTOPHER H. HANSEN", "party": "other", "label": "IAP", "votes": 20019 },
+          { "name": "CRAIG O. BERGLAND", "party": "other", "label": "Green", "votes": 6753 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "NY": [
+      {
+        "year": 2022,
+        "totalVotes": 5902996,
+        "candidates": [
+          {
+            "name": "KATHLEEN COURTNEY (KATHY) HOCHUL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3140415,
+            "won": true
+          },
+          {
+            "name": "LEE M. ZELDIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2762581
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 5605321,
+        "otherVotes": 55441,
+        "candidates": [
+          {
+            "name": "ANDREW M. CUOMO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3424416,
+            "won": true
+          },
+          {
+            "name": "MARCUS J. (MARC) MOLINARO",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1926485
+          },
+          { "name": "HOWIE HAWKINS", "party": "other", "label": "Green", "votes": 103946 },
+          { "name": "LARRY SHARPE", "party": "other", "label": "Libertarian", "votes": 95033 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 3812708,
+        "otherVotes": 21732,
+        "candidates": [
+          {
+            "name": "ANDREW M. CUOMO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2069480,
+            "won": true
+          },
+          {
+            "name": "ROB ASTORINO",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1537077
+          },
+          { "name": "HOWIE HAWKINS", "party": "other", "label": "Green", "votes": 184419 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 4654352,
+        "otherVotes": 86132,
+        "candidates": [
+          {
+            "name": "ANDREW M. CUOMO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2911721,
+            "won": true
+          },
+          {
+            "name": "CARL P. PALADINO",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1548184
+          },
+          { "name": "HOWIE HAWKINS", "party": "other", "label": "Green", "votes": 59929 },
+          { "name": "WARREN REDLICH", "party": "other", "label": "Libertarian", "votes": 48386 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 4437218,
+        "otherVotes": 76174,
+        "candidates": [
+          {
+            "name": "ELIOT L. SPITZER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3086709,
+            "won": true
+          },
+          { "name": "JOHN J. FASO", "party": "republican", "label": "Republican", "votes": 1274335 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "OH": [
+      {
+        "year": 2022,
+        "totalVotes": 4125913,
+        "candidates": [
+          {
+            "name": "MICHAEL (MIKE) DEWINE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2580424,
+            "won": true
+          },
+          { "name": "NAN WHALEY", "party": "democratic", "label": "Democratic", "votes": 1545489 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 4435462,
+        "candidates": [
+          {
+            "name": "MICHAEL (MIKE) DEWINE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2235825,
+            "won": true
+          },
+          {
+            "name": "RICHARD A. CORDRAY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2070046
+          },
+          { "name": "TRAVIS M. IRVINE", "party": "other", "label": "Libertarian", "votes": 80055 },
+          { "name": "CONSTANCE GADELL-NEWTON", "party": "other", "label": "Green", "votes": 49536 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 2954207,
+        "candidates": [
+          {
+            "name": "JOHN R. KASICH",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1944848,
+            "won": true
+          },
+          {
+            "name": "EDWARD (ED) FITZGERALD",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1009359
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 3852469,
+        "otherVotes": 633,
+        "candidates": [
+          {
+            "name": "JOHN R. KASICH",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1889186,
+            "won": true
+          },
+          {
+            "name": "TED STRICKLAND",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1812059
+          },
+          { "name": "KEN MATESZ", "party": "other", "label": "Libertarian", "votes": 92116 },
+          { "name": "DENNIS SPISAK", "party": "other", "label": "Green", "votes": 58475 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 4022681,
+        "otherVotes": 579,
+        "candidates": [
+          {
+            "name": "TED STRICKLAND",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2435384,
+            "won": true
+          },
+          {
+            "name": "JOHN KENNETH (KEN) BLACKWELL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1474285
+          },
+          {
+            "name": "WILLIAM S. (BILL) PEIRCE",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 71468
+          },
+          {
+            "name": "ROBERT (BOB) FITRAKIS",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 40965
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "OK": [
+      {
+        "year": 2022,
+        "totalVotes": 1153284,
+        "candidates": [
+          {
+            "name": "KEVIN STITT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 639484,
+            "won": true
+          },
+          {
+            "name": "JOY HOFMEISTER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 481904
+          },
+          { "name": "NATALIE BRUNO", "party": "other", "label": "Libertarian", "votes": 16243 },
+          {
+            "name": "ERVIN STONE YEN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 15653
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1186385,
+        "candidates": [
+          {
+            "name": "KEVIN STITT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 644579,
+            "won": true
+          },
+          {
+            "name": "DREW EDMONDSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 500973
+          },
+          { "name": "CHRIS POWELL", "party": "other", "label": "Libertarian", "votes": 40833 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 824831,
+        "candidates": [
+          {
+            "name": "MARY FALLIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 460298,
+            "won": true
+          },
+          { "name": "JOE DORMAN", "party": "democratic", "label": "Democratic", "votes": 338239 },
+          {
+            "name": "KIMBERLY WILLIS",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 17169
+          },
+          {
+            "name": "RICHARD PRAWDZIENSKI",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 9125
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1034767,
+        "candidates": [
+          {
+            "name": "MARY FALLIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 625506,
+            "won": true
+          },
+          { "name": "JARI ASKINS", "party": "democratic", "label": "Democratic", "votes": 409261 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 926462,
+        "candidates": [
+          {
+            "name": "BRAD HENRY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 616135,
+            "won": true
+          },
+          {
+            "name": "ERNEST JIM ISTOOK, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 310327
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "OR": [
+      {
+        "year": 2022,
+        "totalVotes": 1950770,
+        "otherVotes": 14918,
+        "candidates": [
+          {
+            "name": "TINA KOTEK",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 917074,
+            "won": true
+          },
+          {
+            "name": "CHRISTINE DRAZAN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 850347
+          },
+          { "name": "BETSY JOHNSON", "party": "other", "label": "NAV", "votes": 168431 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1863963,
+        "otherVotes": 11013,
+        "candidates": [
+          {
+            "name": "KATE BROWN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 934498,
+            "won": true
+          },
+          {
+            "name": "KNUTE C. BUEHLER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 814988
+          },
+          {
+            "name": "PATRICK E. STARNES",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 53392
+          },
+          { "name": "NICK CHEN", "party": "other", "label": "Libertarian", "votes": 28927 },
+          { "name": "AARON DONALD AUER", "party": "other", "label": "Const", "votes": 21145 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "special": true,
+        "totalVotes": 1942708,
+        "otherVotes": 19400,
+        "candidates": [
+          {
+            "name": "KATE BROWN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 985027,
+            "won": true
+          },
+          {
+            "name": "WILLIAM C. (BUD) PIERCE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 845609
+          },
+          {
+            "name": "CLIFF W. THOMASON",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 47481
+          },
+          { "name": "JAMES G. FOSTER", "party": "other", "label": "Libertarian", "votes": 45191 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1463063,
+        "otherVotes": 13898,
+        "candidates": [
+          {
+            "name": "JOHN A. KITZHABER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 733230,
+            "won": true
+          },
+          {
+            "name": "DENNIS RICHARDSON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 648542
+          },
+          { "name": "JASON LEVIN", "party": "other", "label": "Pacific Grn", "votes": 29561 },
+          { "name": "PAUL GRAD", "party": "other", "label": "Libertarian", "votes": 21903 },
+          { "name": "AARON AVER", "party": "other", "label": "Const", "votes": 15929 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1450335,
+        "candidates": [
+          {
+            "name": "JOHN A. KITZHABER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 716525,
+            "won": true
+          },
+          { "name": "CHRIS DUDLEY", "party": "republican", "label": "Republican", "votes": 694287 },
+          { "name": "GREG KORD", "party": "other", "label": "Const", "votes": 20475 },
+          { "name": "WES WAGNER", "party": "other", "label": "Libertarian", "votes": 19048 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1374379,
+        "candidates": [
+          {
+            "name": "THEODORE (TED) KULONGOSKI",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 698959,
+            "won": true
+          },
+          { "name": "RON SAXTON", "party": "republican", "label": "Republican", "votes": 588529 },
+          { "name": "MARY STARRETT", "party": "other", "label": "Const", "votes": 50134 },
+          { "name": "JOE KEATING", "party": "other", "label": "Pacific Grn", "votes": 19987 },
+          { "name": "RICHARD MORLEY", "party": "other", "label": "Libertarian", "votes": 16770 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "PA": [
+      {
+        "year": 2022,
+        "totalVotes": 5366179,
+        "otherVotes": 96565,
+        "candidates": [
+          {
+            "name": "JOSHUA D. (JOSH) SHAPIRO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3031137,
+            "won": true
+          },
+          {
+            "name": "DOUGLAS VINCENT MASTRIANO",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2238477
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 5012625,
+        "otherVotes": 77091,
+        "candidates": [
+          {
+            "name": "THOMAS W. (TOM) WOLF",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2895652,
+            "won": true
+          },
+          {
+            "name": "SCOTT R. WAGNER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2039882
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 3495866,
+        "candidates": [
+          {
+            "name": "THOMAS W. (TOM) WOLF",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1920355,
+            "won": true
+          },
+          {
+            "name": "THOMAS W. (TOM) CORBETT, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1575511
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 3987551,
+        "candidates": [
+          {
+            "name": "THOMAS W. (TOM) CORBETT, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2172763,
+            "won": true
+          },
+          { "name": "DAN ONORATO", "party": "democratic", "label": "Democratic", "votes": 1814788 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 4092652,
+        "candidates": [
+          {
+            "name": "EDWARD G. (ED) RENDELL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2470517,
+            "won": true
+          },
+          { "name": "LYNN SWANN", "party": "republican", "label": "Republican", "votes": 1622135 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "RI": [
+      {
+        "year": 2022,
+        "totalVotes": 356613,
+        "otherVotes": 5934,
+        "candidates": [
+          {
+            "name": "DANIEL J. MCKEE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 207166,
+            "won": true
+          },
+          {
+            "name": "ASHLEY MARIE KALUS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 139001
+          },
+          {
+            "name": "ZACHARY BAKER HURWITZ",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 4512
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 338054,
+        "candidates": [
+          {
+            "name": "GINA M. RAIMONDO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 198122,
+            "won": true
+          },
+          { "name": "ALLAN W. FUNG", "party": "republican", "label": "Republican", "votes": 139932 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 249327,
+        "candidates": [
+          {
+            "name": "GINA M. RAIMONDO",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 131899,
+            "won": true
+          },
+          { "name": "ALLAN W. FUNG", "party": "republican", "label": "Republican", "votes": 117428 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 386809,
+        "candidates": [
+          {
+            "name": "DONALD L. CARCIERI",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 197306,
+            "won": true
+          },
+          {
+            "name": "CHARLES J. FOGARTY",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 189503
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "SC": [
+      {
+        "year": 2022,
+        "totalVotes": 1702018,
+        "candidates": [
+          {
+            "name": "HENRY D. MCMASTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 988501,
+            "won": true
+          },
+          {
+            "name": "JOE CUNNINGHAM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 692691
+          },
+          { "name": "BRUCE REEVES", "party": "other", "label": "Libertarian", "votes": 20826 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 1705524,
+        "candidates": [
+          {
+            "name": "HENRY D. MCMASTER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 921342,
+            "won": true
+          },
+          {
+            "name": "JAMES E. SMITH, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 784182
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1245367,
+        "otherVotes": 17118,
+        "candidates": [
+          {
+            "name": "NIKKI R. HALEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 696645,
+            "won": true
+          },
+          {
+            "name": "VINCENT SHEHEEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 516166
+          },
+          { "name": "STEVE FRENCH", "party": "other", "label": "Libertarian", "votes": 15438 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1341174,
+        "otherVotes": 20115,
+        "candidates": [
+          {
+            "name": "NIKKI R. HALEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 690525,
+            "won": true
+          },
+          {
+            "name": "VINCENT SHEHEEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 630534
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1090944,
+        "candidates": [
+          {
+            "name": "MARSHALL CLEMENT (MARK) SANFORD, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 601868,
+            "won": true
+          },
+          {
+            "name": "THOMAS L. (TOMMY) MOORE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 489076
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "SD": [
+      {
+        "year": 2022,
+        "totalVotes": 350166,
+        "candidates": [
+          {
+            "name": "KRISTI LYNN NOEM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 217035,
+            "won": true
+          },
+          { "name": "JAMIE SMITH", "party": "democratic", "label": "Democratic", "votes": 123148 },
+          { "name": "TRACEY QUINT", "party": "other", "label": "Libertarian", "votes": 9983 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 339214,
+        "candidates": [
+          {
+            "name": "KRISTI LYNN NOEM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 172912,
+            "won": true
+          },
+          {
+            "name": "BILLIE SUTTON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 161454
+          },
+          { "name": "KURT EVANS", "party": "other", "label": "Libertarian", "votes": 4848 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 277403,
+        "candidates": [
+          {
+            "name": "DENNIS M. DAUGAARD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 195477,
+            "won": true
+          },
+          { "name": "SUSAN WISMER", "party": "democratic", "label": "Democratic", "votes": 70549 },
+          { "name": "MIKE MYERS", "party": "independent", "label": "Independent", "votes": 11377 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 317083,
+        "candidates": [
+          {
+            "name": "DENNIS M. DAUGAARD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 195046,
+            "won": true
+          },
+          {
+            "name": "SCOTT HEIDEPRIEM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 122037
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 335534,
+        "otherVotes": 3286,
+        "candidates": [
+          {
+            "name": "MICHAEL (MIKE) ROUNDS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 207000,
+            "won": true
+          },
+          { "name": "JACK BILLION", "party": "democratic", "label": "Democratic", "votes": 121242 },
+          { "name": "STEVEN WILLIS", "party": "other", "label": "C", "votes": 4006 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "TN": [
+      {
+        "year": 2022,
+        "totalVotes": 1739493,
+        "otherVotes": 37285,
+        "candidates": [
+          {
+            "name": "BILL LEE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1129390,
+            "won": true
+          },
+          {
+            "name": "JASON BRANTLEY MARTIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 572818
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2242283,
+        "otherVotes": 41314,
+        "candidates": [
+          {
+            "name": "BILL LEE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1336106,
+            "won": true
+          },
+          { "name": "KARL DEAN", "party": "democratic", "label": "Democratic", "votes": 864863 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 1353724,
+        "otherVotes": 16962,
+        "candidates": [
+          {
+            "name": "WILLIAM (BILL) HASLAM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 951796,
+            "won": true
+          },
+          {
+            "name": "CHARLES V. (CHARLIE) BROWN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 309237
+          },
+          {
+            "name": "JOHN JAY HOOKER",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 30579
+          },
+          { "name": "SHAUN E. CROWELL", "party": "other", "label": "Const", "votes": 26580 },
+          { "name": "ISA INFANTE", "party": "other", "label": "Green", "votes": 18570 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 1601587,
+        "otherVotes": 30191,
+        "candidates": [
+          {
+            "name": "WILLIAM (BILL) HASLAM",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1041545,
+            "won": true
+          },
+          {
+            "name": "MICHAEL R. (MIKE) MCWHERTER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 529851
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 1818542,
+        "otherVotes": 30198,
+        "candidates": [
+          {
+            "name": "PHILIP NORMAN (PHIL) BREDESEN, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1247491,
+            "won": true
+          },
+          { "name": "JIM BRYSON", "party": "republican", "label": "Republican", "votes": 540853 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "TX": [
+      {
+        "year": 2022,
+        "totalVotes": 8101271,
+        "otherVotes": 28584,
+        "candidates": [
+          {
+            "name": "GREG ABBOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4437099,
+            "won": true
+          },
+          {
+            "name": "ROBERT (BETO) O'ROURKE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 3553656
+          },
+          { "name": "MARK TIPPETTS", "party": "other", "label": "Libertarian", "votes": 81932 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 8343443,
+        "candidates": [
+          {
+            "name": "GREG ABBOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 4656196,
+            "won": true
+          },
+          { "name": "LUPE VALDEZ", "party": "democratic", "label": "Democratic", "votes": 3546615 },
+          { "name": "MARK TIPPETTS", "party": "other", "label": "Libertarian", "votes": 140632 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 4717206,
+        "otherVotes": 18520,
+        "candidates": [
+          {
+            "name": "GREG ABBOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2796547,
+            "won": true
+          },
+          {
+            "name": "WENDY R. DAVIS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1835596
+          },
+          { "name": "KATHIE GLASS", "party": "other", "label": "Libertarian", "votes": 66543 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 4979870,
+        "otherVotes": 26783,
+        "candidates": [
+          {
+            "name": "RICK PERRY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 2737481,
+            "won": true
+          },
+          {
+            "name": "BILL (2) WHITE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2106395
+          },
+          { "name": "KATHIE GLASS", "party": "other", "label": "Libertarian", "votes": 109211 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 4399116,
+        "otherVotes": 27462,
+        "candidates": [
+          {
+            "name": "RICK PERRY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1716792,
+            "won": true
+          },
+          { "name": "CHRIS BELL", "party": "democratic", "label": "Democratic", "votes": 1310337 },
+          {
+            "name": "CAROLE KEETON STRAYHORN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 796851
+          },
+          {
+            "name": "RICHARD (KINKY) FRIEDMAN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 547674
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "UT": [
+      {
+        "year": 2024,
+        "totalVotes": 1471139,
+        "candidates": [
+          {
+            "name": "SPENCER JAMES COX",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 781431,
+            "won": true
+          },
+          {
+            "name": "BRIAN STEPHEN KING",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 420513
+          },
+          {
+            "name": "PHILLIP (PHIL) KAY LYMAN",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 200551
+          },
+          { "name": "J. ROBERT LATHAM", "party": "other", "label": "Libertarian", "votes": 41164 },
+          { "name": "TOMMY WILLIAMS", "party": "other", "label": "Other", "votes": 27480 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 1361508,
+        "candidates": [
+          {
+            "name": "SPENCER J. COX",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 918754,
+            "won": true
+          },
+          {
+            "name": "CHRIS PETERSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 442754
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 1125919,
+        "otherVotes": 97,
+        "candidates": [
+          {
+            "name": "GARY RICHARD HERBERT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 750850,
+            "won": true
+          },
+          {
+            "name": "MIKE WEINHOLTZ",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 323349
+          },
+          { "name": "BRIAN E. KAMERATH", "party": "other", "label": "Libertarian", "votes": 34687 },
+          { "name": "DELL (SUPERDELL) SCHANZE", "party": "other", "label": "IAP", "votes": 16936 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 1006521,
+        "candidates": [
+          {
+            "name": "GARY RICHARD HERBERT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 688592,
+            "won": true
+          },
+          {
+            "name": "PETER S. COOKE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 277622
+          },
+          { "name": "KEN LARSEN", "party": "other", "label": "Libertarian", "votes": 22611 },
+          { "name": "KIRK D. PEARSON", "party": "other", "label": "Const", "votes": 17696 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "special": true,
+        "totalVotes": 643306,
+        "candidates": [
+          {
+            "name": "GARY RICHARD HERBERT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 412151,
+            "won": true
+          },
+          {
+            "name": "PETER CORROON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 205246
+          },
+          {
+            "name": "FARLEY ANDERSON",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 13038
+          },
+          {
+            "name": "W. ANDREW MCCULLOUGH",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 12871
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 899315,
+        "candidates": [
+          {
+            "name": "JON M. HUNTSMAN, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 700565,
+            "won": true
+          },
+          {
+            "name": "BOB SPRINGMEYER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 175301
+          },
+          {
+            "name": "DELL (SUPERDELL) SCHANZE",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 23449
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "VA": [
+      {
+        "year": 2021,
+        "totalVotes": 3262628,
+        "candidates": [
+          {
+            "name": "GLENN A. YOUNGKIN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1663158,
+            "won": true
+          },
+          {
+            "name": "TERENCE RICHARD (TERRY) MCAULIFFE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1599470
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2017,
+        "totalVotes": 2584550,
+        "candidates": [
+          {
+            "name": "RALPH SHEARER NORTHAM",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1408818,
+            "won": true
+          },
+          {
+            "name": "EDWARD WALTER (ED) GILLESPIE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1175732
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2013,
+        "totalVotes": 2229297,
+        "candidates": [
+          {
+            "name": "TERENCE RICHARD (TERRY) MCAULIFFE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1069859,
+            "won": true
+          },
+          {
+            "name": "KENNETH T. (KEN) CUCCINELLI, II",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1013354
+          },
+          { "name": "ROBERT C. SARVIS", "party": "other", "label": "Libertarian", "votes": 146084 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2009,
+        "totalVotes": 1982432,
+        "candidates": [
+          {
+            "name": "ROBERT F. (BOB) MCDONNELL",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1163523,
+            "won": true
+          },
+          {
+            "name": "R. CREIGH DEEDS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 818909
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "VT": [
+      {
+        "year": 2024,
+        "totalVotes": 362841,
+        "otherVotes": 3305,
+        "candidates": [
+          {
+            "name": "PHILLIP B. (PHIL) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 266439,
+            "won": true
+          },
+          {
+            "name": "ESTHER CHARLESTIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 79217
+          },
+          { "name": "KEVIN HOYT", "party": "independent", "label": "Independent", "votes": 9368 },
+          { "name": "JUNE GOODBAND", "party": "independent", "label": "Independent", "votes": 4512 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2022,
+        "totalVotes": 283455,
+        "otherVotes": 2315,
+        "candidates": [
+          {
+            "name": "PHILLIP B. (PHIL) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 202147,
+            "won": true
+          },
+          { "name": "BRENDA SIEGEL", "party": "democratic", "label": "Democratic", "votes": 68248 },
+          { "name": "KEVIN HOYT", "party": "independent", "label": "Independent", "votes": 6022 },
+          { "name": "PETER DUVAL", "party": "independent", "label": "Independent", "votes": 4723 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 347627,
+        "candidates": [
+          {
+            "name": "PHILLIP B. (PHIL) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 248412,
+            "won": true
+          },
+          {
+            "name": "DAVID E. (DAVE) ZUCKERMAN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 99215
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 272972,
+        "otherVotes": 8110,
+        "candidates": [
+          {
+            "name": "PHILLIP B. (PHIL) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 151261,
+            "won": true
+          },
+          {
+            "name": "CHRISTINE HALLQUIST",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 110335
+          },
+          {
+            "name": "TREVEOR BARLOW",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 3266
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 314982,
+        "candidates": [
+          {
+            "name": "PHILLIP B. (PHIL) SCOTT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 166817,
+            "won": true
+          },
+          {
+            "name": "SUE M. MINTER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 139253
+          },
+          {
+            "name": "BILL (SPACEMAN) LEE",
+            "party": "other",
+            "label": "Liberty Union",
+            "votes": 8912
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 178257,
+        "otherVotes": 1673,
+        "candidates": [
+          {
+            "name": "PETER E. SHUMLIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 89509,
+            "won": true
+          },
+          { "name": "SCOTT MILNE", "party": "republican", "label": "Republican", "votes": 87075 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 294443,
+        "otherVotes": 1303,
+        "candidates": [
+          {
+            "name": "PETER E. SHUMLIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 170749,
+            "won": true
+          },
+          {
+            "name": "RANDOLPH D. (RANDY) BROCK",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 110940
+          },
+          {
+            "name": "EMILY (EM) PEYTON",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 5868
+          },
+          { "name": "CRIS ERICSON", "party": "other", "label": "US Marij", "votes": 5583 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 240945,
+        "otherVotes": 6190,
+        "candidates": [
+          {
+            "name": "PETER E. SHUMLIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 119543,
+            "won": true
+          },
+          {
+            "name": "BRIAN E. DUBIE",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 115212
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 318827,
+        "otherVotes": 9010,
+        "candidates": [
+          {
+            "name": "JAMES H. (JIM) DOUGLAS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 170492,
+            "won": true
+          },
+          { "name": "ANTHONY POLLINA", "party": "other", "label": "Prog", "votes": 69791 },
+          { "name": "GAYE SYMINGTON", "party": "democratic", "label": "Democratic", "votes": 69534 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 262371,
+        "otherVotes": 6267,
+        "candidates": [
+          {
+            "name": "JAMES H. (JIM) DOUGLAS",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 148014,
+            "won": true
+          },
+          {
+            "name": "SCUDDER H. PARKER",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 108090
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "WA": [
+      {
+        "year": 2024,
+        "totalVotes": 3861388,
+        "otherVotes": 8202,
+        "candidates": [
+          {
+            "name": "ROBERT (BOB) W. FERGUSON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2143368,
+            "won": true
+          },
+          {
+            "name": "DAVID GEORGE (DAVE) REICHERT",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1709818
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 4043309,
+        "candidates": [
+          {
+            "name": "JAY ROBERT INSLEE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 2294243,
+            "won": true
+          },
+          { "name": "LOREN CULP", "party": "republican", "label": "Republican", "votes": 1749066 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 3236866,
+        "candidates": [
+          {
+            "name": "JAY ROBERT INSLEE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1760520,
+            "won": true
+          },
+          { "name": "BILL BRYANT", "party": "republican", "label": "Republican", "votes": 1476346 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 3071047,
+        "candidates": [
+          {
+            "name": "JAY ROBERT INSLEE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1582802,
+            "won": true
+          },
+          { "name": "ROB MCKENNA", "party": "republican", "label": "Republican", "votes": 1488245 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 3002862,
+        "candidates": [
+          {
+            "name": "CHRISTINE GREGOIRE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1598738,
+            "won": true
+          },
+          { "name": "DINO ROSSI", "party": "republican", "label": "Republican", "votes": 1404124 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "WI": [
+      {
+        "year": 2022,
+        "totalVotes": 2654507,
+        "candidates": [
+          {
+            "name": "ANTHONY STEVEN (TONY) EVERS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1358774,
+            "won": true
+          },
+          { "name": "TIM MICHELS", "party": "republican", "label": "Republican", "votes": 1268535 },
+          {
+            "name": "JOAN ELLIS BELLINGER",
+            "party": "independent",
+            "label": "Independent",
+            "votes": 27198
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 2669613,
+        "otherVotes": 50226,
+        "candidates": [
+          {
+            "name": "ANTHONY STEVEN (TONY) EVERS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1324307,
+            "won": true
+          },
+          {
+            "name": "SCOTT KEVIN WALKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1295080
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 2408869,
+        "otherVotes": 26250,
+        "candidates": [
+          {
+            "name": "SCOTT KEVIN WALKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1259706,
+            "won": true
+          },
+          { "name": "MARY BURKE", "party": "democratic", "label": "Democratic", "votes": 1122913 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 2152125,
+        "otherVotes": 18881,
+        "candidates": [
+          {
+            "name": "SCOTT KEVIN WALKER",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 1128941,
+            "won": true
+          },
+          {
+            "name": "THOMAS M. (TOM) BARRETT",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1004303
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 2159251,
+        "candidates": [
+          {
+            "name": "JAMES E. (JIM) DOYLE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 1139115,
+            "won": true
+          },
+          {
+            "name": "MARK A. GREEN",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 979427
+          },
+          { "name": "NELSON EISMAN", "party": "other", "label": "Green", "votes": 40709 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "WV": [
+      {
+        "year": 2024,
+        "totalVotes": 693276,
+        "candidates": [
+          {
+            "name": "PATRICK J. MORRISEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 459300,
+            "won": true
+          },
+          {
+            "name": "STEPHEN (STEVE) T. WILLIAMS",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 233976
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2020,
+        "totalVotes": 734968,
+        "candidates": [
+          {
+            "name": "JAMES (JIM) JUSTICE, JR.",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 497944,
+            "won": true
+          },
+          { "name": "BEN SALANGO", "party": "democratic", "label": "Democratic", "votes": 237024 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2016,
+        "totalVotes": 713858,
+        "otherVotes": 4041,
+        "candidates": [
+          {
+            "name": "JAMES (JIM) JUSTICE, JR.",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 350408,
+            "won": true
+          },
+          {
+            "name": "WILLIAM PAUL (BILL) COLE, III",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 301987
+          },
+          { "name": "CHARLOTTE JEAN PRITT", "party": "other", "label": "Mountain", "votes": 42068 },
+          {
+            "name": "DAVID D. (DAVE) MORAN",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 15354
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2012,
+        "totalVotes": 593450,
+        "candidates": [
+          {
+            "name": "EARL RAY TOMBLIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 297207,
+            "won": true
+          },
+          {
+            "name": "WILLIAM (BILL) MALONEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 273130
+          },
+          {
+            "name": "JESSE CLARENCE JOHNSON, JR.",
+            "party": "other",
+            "label": "Mountain",
+            "votes": 15179
+          },
+          {
+            "name": "DAVID D. (DAVE) MORAN",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 7934
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2011,
+        "special": true,
+        "totalVotes": 300927,
+        "otherVotes": 3986,
+        "candidates": [
+          {
+            "name": "EARL RAY TOMBLIN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 149202,
+            "won": true
+          },
+          {
+            "name": "WILLIAM (BILL) MALONEY",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 141656
+          },
+          { "name": "BOB HENRY BABER", "party": "other", "label": "Mountain", "votes": 6083 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2008,
+        "totalVotes": 674309,
+        "candidates": [
+          {
+            "name": "JOE MANCHIN, III",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 492697,
+            "won": true
+          },
+          { "name": "RUSS WEEKS", "party": "republican", "label": "Republican", "votes": 181612 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ],
+    "WY": [
+      {
+        "year": 2022,
+        "totalVotes": 182549,
+        "candidates": [
+          {
+            "name": "MARK GORDON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 143696,
+            "won": true
+          },
+          {
+            "name": "THERESA A. LIVINGSTON",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 30686
+          },
+          { "name": "JARED J. BALDES", "party": "other", "label": "Libertarian", "votes": 8167 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2018,
+        "totalVotes": 202138,
+        "candidates": [
+          {
+            "name": "MARK GORDON",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 136412,
+            "won": true
+          },
+          {
+            "name": "MARY A. THRONE",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 55965
+          },
+          { "name": "REX (T-REX) RAMMELL", "party": "other", "label": "Const", "votes": 6751 },
+          {
+            "name": "LAWRENCE GERARD (LARRY) STRUEMPF",
+            "party": "other",
+            "label": "Libertarian",
+            "votes": 3010
+          }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2014,
+        "totalVotes": 159387,
+        "candidates": [
+          {
+            "name": "MATT MEAD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 99700,
+            "won": true
+          },
+          { "name": "PETE GOSAR", "party": "democratic", "label": "Democratic", "votes": 45752 },
+          { "name": "DON WILLS", "party": "independent", "label": "Independent", "votes": 9895 },
+          { "name": "DEE COZZENS", "party": "other", "label": "Libertarian", "votes": 4040 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2010,
+        "totalVotes": 172382,
+        "candidates": [
+          {
+            "name": "MATT MEAD",
+            "party": "republican",
+            "label": "Republican",
+            "votes": 123780,
+            "won": true
+          },
+          {
+            "name": "LESLIE PETERSEN",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 43240
+          },
+          { "name": "MIKE WHEELER", "party": "other", "label": "Libertarian", "votes": 5362 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      },
+      {
+        "year": 2006,
+        "totalVotes": 193616,
+        "candidates": [
+          {
+            "name": "DAVE FREUDENTHAL",
+            "party": "democratic",
+            "label": "Democratic",
+            "votes": 135516,
+            "won": true
+          },
+          { "name": "RAY HUNKINS", "party": "republican", "label": "Republican", "votes": 58100 }
+        ],
+        "outcome": "won",
+        "source": "cks-candidates"
+      }
+    ]
+  }
+}

@@ -19,3 +19,12 @@ export const daysUntil = (election: Election, now: Date): number => {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
   return Math.round(toUtcDay(election.date) - toUtcDay(today));
 };
+
+// Senate seats filled by a special election, by state. Sources key them by state like regular
+// seats. 2026: Florida and Ohio (source: Wikipedia, "2026 United States Senate elections").
+const SENATE_SPECIALS: Readonly<Record<ElectionId, readonly string[]>> = {
+  "2026-general": ["FL", "OH"],
+};
+
+export const isSenateSpecial = (election: ElectionId, state: string): boolean =>
+  SENATE_SPECIALS[election].includes(state);

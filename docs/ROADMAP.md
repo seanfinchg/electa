@@ -16,15 +16,15 @@ without asking anyone.
 | E-4  | done   | P1       | 2026 race model and race list (Senate, governor, House)                | E-2      |
 | E-5  | done   | P1       | Called-races map: Senate and governor, with who called each race       | E-3, E-4 |
 | E-6  | done   | P1       | Called-races map: House by district, with balance-of-power bar         | E-5      |
-| E-7  | ready  | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
-| E-8  | ready  | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2      |
-| E-9  | ready  | P2       | Polls: latest polls by race with pollster details                      | E-4      |
+| E-7  | done   | P2       | Race pages: candidates, results, call status, sources                  | E-4      |
+| E-8  | done   | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2      |
+| E-9  | done   | P2       | Polls: latest polls by race with pollster details                      | E-4      |
 | E-10 | idea   | P3       | News aggregation from outlet feeds                                     | E-2      |
 | E-11 | idea   | P3       | Officials: who represents me                                           | E-2      |
 | E-12 | idea   | P3       | Build-your-own map scenarios (saved in the browser)                    | E-5      |
 | E-13 | done   | P1       | Code quality: stricter lint gates, dead-code and style-rule checks     | E-0      |
 | E-14 | idea   | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race      | E-4      |
-| E-15 | ready  | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
+| E-15 | done   | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4      |
 | E-17 | ready  | P1       | Product scope in the harness: vision, epics, long-run autopilot        | E-0      |
 | E-18 | done   | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6      |
 | E-19 | ready  | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6      |
@@ -39,6 +39,8 @@ without asking anyone.
 | E-28 | idea   | P2       | State legislatures and ballot measures                                 | E-4      |
 | E-29 | idea   | P3       | Officials, campaign finance, news, calendar                            | E-2      |
 | E-30 | idea   | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8      |
+| E-31 | done   | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18     |
+| E-32 | ready  | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31     |
 
 ## Acceptance criteria
 
@@ -145,6 +147,10 @@ without asking anyone.
 - `/races/<seat>` history: past winners and margins for every House seat, Senate class and
   governorship, from MIT Election Data + Science Lab (CC0), with the source on screen.
 - Note: district lines change; history is shown per district number with the plan year.
+- Shipped at `/races/history/<seat>` (`/races/[id]` is E-7's): Senate 1976–2024 (MEDSL to 2004,
+  then Cha–Kuriwaki–Snyder, CC0), House and governor 2006–2024 (Cha–Kuriwaki–Snyder; MEDSL's
+  House file is gated, D-29). House history is split by the census whose lines were used;
+  mid-decade redraws aren't in the data and are said so on the page.
 
 ### E-18 Election-night dashboard
 
@@ -168,3 +174,28 @@ without asking anyone.
 
 - Every election with data, at the finest level available (county, district), with swing and
   trend views. Sources: MEDSL (CC0) first; others only with compatible licences.
+
+### E-31 Distinct visual identity
+
+- An original wordmark (SVG) and favicon/app icons; a type pairing loaded with `next/font`;
+  a refined neutral brand palette that never reads as partisan; spacing, radius and elevation
+  scales; data-viz tokens (map strokes, bars, axes). All in `src/theme/tokens.css`.
+- Applied to the shell (header, nav, footer), home, the maps and `/live` without changing data
+  logic. Light and dark both first-class; WCAG AA contrast tested; visible focus; the live
+  pulse respects reduced motion.
+- `docs/brand.md` documents the identity; font and asset licences recorded.
+
+### E-32 UI polish after stacking
+
+From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-11-04).
+
+- MUI controls (desktop nav, theme toggle, toggle groups) show the `--electa-focus` outline on
+  `.Mui-focusVisible`, like plain links (`src/theme/theme.ts`).
+- Toggle groups use tokens in both themes: unselected `muted`, selected `ink` on `accent-soft`;
+  toggles that are links are plain links with `aria-current`, each reachable by Tab.
+- The race page links to the seat's past results and its polls; the past-results page has a
+  back link and a `kicker` label.
+- Past-results party names display like the race pages ("Democratic"), keeping the source value
+  only where it adds meaning; district poll cards show each candidate's party, or say it isn't
+  given.
+- Race page live bar says "Updated" once; unconfirmed vote links carry a visible tag.

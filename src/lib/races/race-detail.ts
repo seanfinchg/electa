@@ -1,3 +1,4 @@
+import { historyHref } from "@/lib/history/seat.ts";
 import type { Party, Race } from "@/lib/races/types.ts";
 
 // Everything the map's tooltip, side panel and race list need about one race, as plain data
@@ -21,6 +22,8 @@ export type RaceDetail = {
   shapeId: string;
   state: string;
   title: string;
+  // The seat's past results (/races/history/<seat>).
+  historyHref: string;
   statusKind: RaceStatusKind;
   statusText: string;
   caller?: string;
@@ -28,6 +31,9 @@ export type RaceDetail = {
   percentReporting?: number;
   candidates: readonly DetailCandidate[];
 };
+
+// Every race has its own page; maps, lists and the live dashboard link to it.
+export const raceHref = (id: string): string => `/races/${encodeURIComponent(id)}`;
 
 export const shapeIdFor = (race: Race): string => {
   if (race.key.office !== "house") return race.key.state;
@@ -60,6 +66,7 @@ export const toDetail = (race: Race): RaceDetail => {
     shapeId: shapeIdFor(race),
     state: race.key.state,
     title: race.key.special ? `${race.name} (special)` : race.name,
+    historyHref: historyHref(race.key),
     statusKind: status.kind,
     statusText: statusText(race),
     ...(caller === undefined ? {} : { caller }),
