@@ -4,14 +4,19 @@ import { notFound } from "next/navigation";
 
 import {
   COMPARED_WITH,
+  flipLabel,
+  flipSummary,
   historyLink,
   isShiftOffice,
+  medianSentence,
+  orderFlips,
   rowMargins,
   seatName,
   SHIFT_OFFICE_TITLE,
   SHIFT_OFFICES,
   shiftLegend,
   shiftShapeStyles,
+  tableOrder,
 } from "@/app/shifts/[office]/[year]/shift-view.ts";
 import { HistoryUnavailable } from "@/app/shifts/HistoryUnavailable.tsx";
 import { LinkedStateMap } from "@/components/map/LinkedStateMap.tsx";
@@ -23,6 +28,7 @@ import type { HistoryOffice } from "@/lib/history/schema.ts";
 import {
   NOT_COMPARED_TEXT,
   officeShifts,
+  partyFlips,
   shiftText,
   shiftYears,
   summarizeShifts,
@@ -80,6 +86,7 @@ const OfficeShifts = async ({ office, year }: { office: HistoryOffice; year: num
   if (!years.includes(year)) notFound();
   const shifts = officeShifts(history.seats, office, year);
   const summary = summarizeShifts(shifts);
+  const flips = partyFlips(shifts);
   const title = `How ${SHIFT_OFFICE_TITLE[office]} races shifted in ${year}`;
   const used = shifts.flatMap((shift) =>
     shift.previous === undefined ? [shift.current] : [shift.current, shift.previous],
@@ -120,14 +127,37 @@ const OfficeShifts = async ({ office, year }: { office: HistoryOffice; year: num
           Of {summary.compared} {summary.compared === 1 ? "seat" : "seats"} compared,{" "}
           {summary.towardDemocrats} shifted toward Democrats and {summary.towardRepublicans} toward
           Republicans.
-          {summary.medianShift === undefined
-            ? ""
-            : ` The middle seat shifted ${shiftText(summary.medianShift).toLowerCase()}.`}
+          {medianSentence(summary.medianShift)}
         </p>
         <p className="mt-1 text-sm text-muted">
           The middle seat is the median of the compared seats, each counted once, not weighted by
           votes.
         </p>
+      </section>
+
+      <section aria-labelledby="flips-heading" className="flex flex-col gap-2">
+        <h2 id="flips-heading" className="text-xl font-semibold text-ink">
+          Seats that changed party
+        </h2>
+        <p className="text-ink">{flipSummary(flips)}</p>
+        <p className="text-sm text-muted">
+          The winner&apos;s party against the seat&apos;s previous regular election, compared the
+          same way as the shifts. In order of {office === "house" ? "district" : "state"}.
+        </p>
+        {flips.length > 0 && (
+          <ul className="flex flex-col gap-1 text-sm">
+            {orderFlips(flips, office).map((flip) => (
+              <li key={flip.seat}>
+                <Link
+                  href={historyLink(office, flip.seat)}
+                  className="flex min-h-11 items-center text-accent underline underline-offset-2"
+                >
+                  {flipLabel(flip, office)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {office === "house" ? (
@@ -168,7 +198,7 @@ const ShiftTable = ({
       party&apos;s margin in points.
     </p>
     <div className="overflow-x-auto rounded-card border border-line bg-surface">
-      <table className="w-full text-start text-sm">
+      <table className="w-full min-w-xl text-start text-sm">
         <thead className="border-b border-line text-muted">
           <tr>
             <th scope="col" className="p-3 text-start font-medium">
@@ -186,7 +216,7 @@ const ShiftTable = ({
           </tr>
         </thead>
         <tbody>
-          {shifts.map((shift) => (
+          {tableOrder(shifts, office).map((shift) => (
             <ShiftRow key={shift.seat} office={office} shift={shift} />
           ))}
         </tbody>
@@ -208,8 +238,8 @@ const ShiftRow = ({ office, shift }: { office: HistoryOffice; shift: SeatShift }
           {office === "house" ? shift.seat : seatName(office, shift.seat)}
         </Link>
       </th>
-      <td className="p-3 text-end tabular-nums text-ink">{margins.last}</td>
-      <td className="p-3 text-end tabular-nums text-ink">{margins.current}</td>
+      <td className="p-3 text-end whitespace-nowrap tabular-nums text-ink">{margins.last}</td>
+      <td className="p-3 text-end whitespace-nowrap tabular-nums text-ink">{margins.current}</td>
       <td className="p-3 text-ink">
         {comparison.kind === "compared" ? (
           shiftText(comparison.shift)

@@ -1,14 +1,19 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  flipLabel,
+  flipSummary,
   historyLink,
   isShiftOffice,
+  orderFlips,
+  medianSentence,
   rowMargins,
   seatName,
   shiftBucket,
   shiftLabel,
   shiftLegend,
   shiftShapeStyles,
+  tableOrder,
 } from "@/app/shifts/[office]/[year]/shift-view.ts";
 import { toPastResult } from "@/lib/history/seat.ts";
 import type { SeatShift } from "@/lib/history/shift.ts";
@@ -124,5 +129,73 @@ describe("rowMargins", () => {
       }),
     ).toEqual({ last: "–", current: "D+4.0" });
     expect(rowMargins(notCompared("PA"))).toEqual({ last: "–", current: "–" });
+  });
+});
+
+describe("medianSentence", () => {
+  it("names the median shift with the party capitalised", () => {
+    expect(medianSentence(-8.4)).toBe(" The middle seat shifted 8.4 points toward Republicans.");
+  });
+
+  it("says no change, or nothing when no seat was compared", () => {
+    expect(medianSentence(0)).toBe(" The middle seat didn't change.");
+    expect(medianSentence(undefined)).toBe("");
+  });
+});
+
+describe("tableOrder", () => {
+  it("sorts states by name, not postal code", () => {
+    const order = tableOrder([compared("MO", 1), compared("MS", 1)], "senate");
+    expect(order.map((shift) => shift.seat)).toEqual(["MS", "MO"]);
+  });
+
+  it("keeps House districts in seat order", () => {
+    const order = tableOrder([compared("MO-01", 1), compared("MS-01", 1)], "house");
+    expect(order.map((shift) => shift.seat)).toEqual(["MO-01", "MS-01"]);
+  });
+});
+
+describe("flipSummary", () => {
+  it("counts flips by direction, most first", () => {
+    expect(
+      flipSummary([
+        { seat: "AZ", from: "republican", to: "democratic", previousYear: 2014 },
+        { seat: "OH", from: "democratic", to: "republican", previousYear: 2018 },
+        { seat: "MT", from: "democratic", to: "republican", previousYear: 2018 },
+      ]),
+    ).toBe(
+      "3 seats changed party: 2 from Democratic to Republican, 1 from Republican to Democratic.",
+    );
+  });
+
+  it("says when no seat changed party", () => {
+    expect(flipSummary([])).toBe("No seat changed party.");
+  });
+});
+
+describe("flipLabel", () => {
+  it("names the seat, both parties and the previous election", () => {
+    expect(
+      flipLabel(
+        { seat: "AZ", from: "republican", to: "democratic", previousYear: 2014 },
+        "governor",
+      ),
+    ).toBe("Arizona: Republican to Democratic (previous election 2014)");
+  });
+});
+
+const flip = (seat: string) => ({
+  seat,
+  from: "democratic" as const,
+  to: "republican" as const,
+  previousYear: 2018,
+});
+
+describe("orderFlips", () => {
+  it("sorts statewide flips by state name", () => {
+    expect(orderFlips([flip("MO"), flip("MS")], "senate").map((each) => each.seat)).toEqual([
+      "MS",
+      "MO",
+    ]);
   });
 });

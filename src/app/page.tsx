@@ -27,6 +27,11 @@ const SECTIONS = [
     body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
   },
   {
+    href: "/states",
+    title: "States",
+    body: "Each state's Senate seats, governor and House delegation, with every past result and how to vote there.",
+  },
+  {
     href: "/shifts/senate",
     title: "How races shifted",
     body: "How each Senate, governor and House seat moved since its last election, back to 1982, with the method on the page.",
