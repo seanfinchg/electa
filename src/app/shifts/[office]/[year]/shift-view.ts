@@ -27,7 +27,7 @@ export const COMPARED_WITH: Readonly<Record<HistoryOffice, string>> = {
   governor:
     "Each governorship is compared with the state's previous regular election for governor.",
   house:
-    "Each House district is compared with the election two years earlier, only when both were held on the same census's district lines.",
+    "Each House district is compared with the election two years earlier, only when both were held on the same census's district lines. Some states also redrew lines between censuses, by court order or new law; the source data doesn't record those changes, so those districts are compared as if their lines were unchanged.",
 };
 
 // Ten points or more is a large shift; the map shades it in the full party colour.
@@ -125,4 +125,13 @@ export const rowMargins = (shift: SeatShift): { last: string; current: string } 
     last: "–",
     current: comparison.currentMargin === undefined ? "–" : marginText(comparison.currentMargin),
   };
+};
+
+// The summary's last sentence, about the median seat.
+export const medianSentence = (medianShift: number | undefined): string => {
+  if (medianShift === undefined) return "";
+  const text = shiftText(medianShift);
+  return text === "No change"
+    ? " The middle seat didn't change."
+    : ` The middle seat shifted ${text}.`;
 };

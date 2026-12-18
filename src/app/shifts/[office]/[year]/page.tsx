@@ -6,6 +6,7 @@ import {
   COMPARED_WITH,
   historyLink,
   isShiftOffice,
+  medianSentence,
   rowMargins,
   seatName,
   SHIFT_OFFICE_TITLE,
@@ -120,9 +121,7 @@ const OfficeShifts = async ({ office, year }: { office: HistoryOffice; year: num
           Of {summary.compared} {summary.compared === 1 ? "seat" : "seats"} compared,{" "}
           {summary.towardDemocrats} shifted toward Democrats and {summary.towardRepublicans} toward
           Republicans.
-          {summary.medianShift === undefined
-            ? ""
-            : ` The middle seat shifted ${shiftText(summary.medianShift).toLowerCase()}.`}
+          {medianSentence(summary.medianShift)}
         </p>
         <p className="mt-1 text-sm text-muted">
           The middle seat is the median of the compared seats, each counted once, not weighted by

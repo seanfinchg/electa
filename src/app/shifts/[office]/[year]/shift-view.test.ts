@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   historyLink,
   isShiftOffice,
+  medianSentence,
   rowMargins,
   seatName,
   shiftBucket,
@@ -124,5 +125,16 @@ describe("rowMargins", () => {
       }),
     ).toEqual({ last: "–", current: "D+4.0" });
     expect(rowMargins(notCompared("PA"))).toEqual({ last: "–", current: "–" });
+  });
+});
+
+describe("medianSentence", () => {
+  it("names the median shift with the party capitalised", () => {
+    expect(medianSentence(-8.4)).toBe(" The middle seat shifted 8.4 points toward Republicans.");
+  });
+
+  it("says no change, or nothing when no seat was compared", () => {
+    expect(medianSentence(0)).toBe(" The middle seat didn't change.");
+    expect(medianSentence(undefined)).toBe("");
   });
 });
