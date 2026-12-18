@@ -8,7 +8,14 @@ import type { ScheduleSourceId } from "@/lib/schedule/sources.ts";
 
 export type ContestOffice = "president" | "senate" | "governor" | "house";
 
-export type ContestDateKind = "primary" | "primary-runoff" | "general" | "general-runoff";
+// "general-if-no-majority": Louisiana's open primary elects anyone with a majority outright;
+// the general is held only if no one has one.
+export type ContestDateKind =
+  | "primary"
+  | "primary-runoff"
+  | "general"
+  | "general-if-no-majority"
+  | "general-runoff";
 
 type ContestDate = {
   kind: ContestDateKind;
@@ -139,7 +146,7 @@ const ELECTION_2027: UpcomingElection = {
       basis: "la-ethics-2027",
       dates: [
         { kind: "primary", date: "2027-10-09", source: "la-ethics-2027" },
-        general("2027-11-20", "la-ethics-2027"),
+        { kind: "general-if-no-majority", date: "2027-11-20", source: "la-ethics-2027" },
       ],
     },
     {
