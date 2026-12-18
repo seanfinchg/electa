@@ -2,12 +2,12 @@
 # Node must match package.json "engines" and the Dockerfile FROM line (once there is one);
 # pnpm must match "packageManager" in package.json. scripts/check-versions.ts enforces both.
 [tools]
-node = "24.22.2"
-pnpm = "10.34.7"
+node = "24.24.0"
+pnpm = "10.34.10"
 gitleaks = "8.30.1"
-osv-scanner = "2.7.0"
+osv-scanner = "2.7.1"
 actionlint = "1.7.12"
-lefthook = "2.2.2"
+lefthook = "2.3.3"
 
 [env]
 FORCE_COLOR = "1"
