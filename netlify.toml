@@ -1,0 +1,9 @@
+# Netlify builds the prod branch (D-31). The OpenNext Next.js runtime is detected automatically.
+[build]
+command = "pnpm build"
+publish = ".next"
+
+[build.environment]
+# Keep in step with mise.toml (scripts/check-versions.ts compares them).
+NODE_VERSION = "24.24.0"
+NEXT_TELEMETRY_DISABLED = "1"
