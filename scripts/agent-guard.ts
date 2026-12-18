@@ -24,9 +24,10 @@ const PUBLISHING = new RegExp(
 );
 const SKIPS_HOOKS = /\s--no-verify\b/;
 // The other ways to skip hooks: `git commit -n` (short for --no-verify, also bundled as -nm)
-// and pointing core.hooksPath somewhere else for one command.
+// pointing core.hooksPath somewhere else for one command, and lefthook's own off switches
+// (LEFTHOOK=0, LEFTHOOK_EXCLUDE=...; CI sets them in the workflow, never in an agent command).
 const SKIPS_HOOKS_OTHERWISE = new RegExp(
-  `${GIT}commit\\b.*\\s-[a-zA-Z]*n[a-zA-Z]*\\b|${PREFIX}git(?:\\.exe)?\\s(?:.*\\s)?-c\\s+core\\.hooksPath\\b`,
+  `${GIT}commit\\b.*\\s-[a-zA-Z]*n[a-zA-Z]*\\b|${PREFIX}git(?:\\.exe)?\\s(?:.*\\s)?-c\\s+core\\.hooksPath\\b|\\bLEFTHOOK(?:_EXCLUDE)?\\s*=`,
   "i",
 );
 // A force-push rewrites shared history: --force, --force-with-lease, -f, --mirror or a +refspec.
