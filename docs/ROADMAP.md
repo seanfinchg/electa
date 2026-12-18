@@ -43,7 +43,7 @@ without asking anyone.
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
-| E-40 | ready       | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
+| E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
 | E-41 | blocked     | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | blocked     | P2       | 2028 presidential polls (general and primary, national and by state)   | E-24      |
 | E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
@@ -136,7 +136,8 @@ without asking anyone.
 ### E-40 Polls hub
 
 - `/polls` lists every race with polls across offices, sortable by most recent poll or most
-  polls, each with its latest poll and Electa's average when there is one.
+  polls, each with its latest poll and Electa's average when there is one. One election for now;
+  past cycles join as their poll data arrives (polls are already keyed by election).
 
 ### E-41 National polls
 
