@@ -13,6 +13,7 @@ import {
   SHIFT_OFFICES,
   shiftLegend,
   shiftShapeStyles,
+  tableOrder,
 } from "@/app/shifts/[office]/[year]/shift-view.ts";
 import { HistoryUnavailable } from "@/app/shifts/HistoryUnavailable.tsx";
 import { LinkedStateMap } from "@/components/map/LinkedStateMap.tsx";
@@ -167,7 +168,7 @@ const ShiftTable = ({
       party&apos;s margin in points.
     </p>
     <div className="overflow-x-auto rounded-card border border-line bg-surface">
-      <table className="w-full text-start text-sm">
+      <table className="w-full min-w-xl text-start text-sm">
         <thead className="border-b border-line text-muted">
           <tr>
             <th scope="col" className="p-3 text-start font-medium">
@@ -185,7 +186,7 @@ const ShiftTable = ({
           </tr>
         </thead>
         <tbody>
-          {shifts.map((shift) => (
+          {tableOrder(shifts, office).map((shift) => (
             <ShiftRow key={shift.seat} office={office} shift={shift} />
           ))}
         </tbody>
@@ -207,8 +208,8 @@ const ShiftRow = ({ office, shift }: { office: HistoryOffice; shift: SeatShift }
           {office === "house" ? shift.seat : seatName(office, shift.seat)}
         </Link>
       </th>
-      <td className="p-3 text-end tabular-nums text-ink">{margins.last}</td>
-      <td className="p-3 text-end tabular-nums text-ink">{margins.current}</td>
+      <td className="p-3 text-end whitespace-nowrap tabular-nums text-ink">{margins.last}</td>
+      <td className="p-3 text-end whitespace-nowrap tabular-nums text-ink">{margins.current}</td>
       <td className="p-3 text-ink">
         {comparison.kind === "compared" ? (
           shiftText(comparison.shift)

@@ -135,3 +135,10 @@ export const medianSentence = (medianShift: number | undefined): string => {
     ? " The middle seat didn't change."
     : ` The middle seat shifted ${text}.`;
 };
+
+// The table's order: states by name for statewide offices (postal codes sort Missouri before
+// Mississippi), districts by state and number for the House.
+export const tableOrder = (shifts: readonly SeatShift[], office: HistoryOffice): SeatShift[] =>
+  office === "house"
+    ? [...shifts]
+    : shifts.toSorted((a, b) => seatName(office, a.seat).localeCompare(seatName(office, b.seat)));

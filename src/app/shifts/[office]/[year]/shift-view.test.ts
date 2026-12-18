@@ -10,6 +10,7 @@ import {
   shiftLabel,
   shiftLegend,
   shiftShapeStyles,
+  tableOrder,
 } from "@/app/shifts/[office]/[year]/shift-view.ts";
 import { toPastResult } from "@/lib/history/seat.ts";
 import type { SeatShift } from "@/lib/history/shift.ts";
@@ -136,5 +137,17 @@ describe("medianSentence", () => {
   it("says no change, or nothing when no seat was compared", () => {
     expect(medianSentence(0)).toBe(" The middle seat didn't change.");
     expect(medianSentence(undefined)).toBe("");
+  });
+});
+
+describe("tableOrder", () => {
+  it("sorts states by name, not postal code", () => {
+    const order = tableOrder([compared("MO", 1), compared("MS", 1)], "senate");
+    expect(order.map((shift) => shift.seat)).toEqual(["MS", "MO"]);
+  });
+
+  it("keeps House districts in seat order", () => {
+    const order = tableOrder([compared("MO-01", 1), compared("MS-01", 1)], "house");
+    expect(order.map((shift) => shift.seat)).toEqual(["MO-01", "MS-01"]);
   });
 });
