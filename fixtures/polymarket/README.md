@@ -19,4 +19,8 @@ kept value is as the API returned it.
 | `event-1360224.json` | 2027 Louisiana Governor Election Winner         |
 | `event-1360165.json` | 2027 Mississippi Governor Election Winner       |
 
+`prices-history-senate-2028-{dem,rep}.json`: untrimmed responses from
+`GET https://data-api.polymarket.com/v2/prices-history?token_id={yes token}&interval=max&bucket_seconds=86400`
+for the two outcomes of event 1284996, recorded on 2026-12-18.
+
 Terms: see `docs/DATA-SOURCES.md` and D-34. Re-record only when the API's shape changes.
