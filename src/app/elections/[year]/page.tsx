@@ -245,7 +245,10 @@ const HouseSeats = ({ contests }: { contests: readonly Contest[] }) => (
     <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {houseByState(contests).map((entry) => (
         <li key={entry.state} className="flex justify-between gap-3 border-b border-line py-2">
-          <Link href={`/states/${entry.state}`} className="text-ink underline underline-offset-2">
+          <Link
+            href={`/states/${entry.state.toLowerCase()}`}
+            className="text-ink underline underline-offset-2"
+          >
             {entry.name}
           </Link>
           <span className="text-muted tabular-nums">
