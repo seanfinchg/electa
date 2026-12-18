@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SeatSectionView } from "@/app/races/history/[seat]/SeatSectionView.tsx";
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
+import { stateByPostal } from "@/lib/geo/states.ts";
 import { officeHistory } from "@/lib/history/load.ts";
 import { HISTORY_OFFICES } from "@/lib/history/schema.ts";
 import {
@@ -90,6 +91,12 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
           Candidates under 1% of the vote are summed into &quot;other candidates&quot;.
         </p>
         <DatasetCredit sources={sourcesOf(results)} />
+        <Link
+          href={`/states/${seatRef.state.toLowerCase()}`}
+          className="w-fit text-sm text-accent underline underline-offset-2"
+        >
+          Every seat in {stateByPostal(seatRef.state)?.name ?? seatRef.state}
+        </Link>
         <Link
           href={`/shifts/${seatRef.office}`}
           className="w-fit text-sm text-accent underline underline-offset-2"
