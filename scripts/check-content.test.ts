@@ -44,11 +44,17 @@ describe("scanText", () => {
 // Runs the pre-push mode the way lefthook does (git's push refs on stdin), in a throwaway
 // one-commit repo so the scan doesn't grow with this repo's history.
 const SCRIPT = fileURLToPath(new URL("check-content.ts", import.meta.url));
+// Inside a git hook, GIT_DIR, GIT_INDEX_FILE and friends point at the real repo; without
+// dropping them the scratch commit lands on the branch being committed or pushed.
+const cleanEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")),
+);
 const scratchRepo = () => {
   const dir = mkdtempSync(join(tmpdir(), "electa-push-"));
   const git = (...args: string[]) =>
     spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], {
       cwd: dir,
+      env: cleanEnv,
       encoding: "utf8",
     }).stdout.trim();
   git("init", "-q");
@@ -58,7 +64,12 @@ const scratchRepo = () => {
   return { dir, head: git("rev-parse", "HEAD") };
 };
 const prePush = (dir: string, stdin: string) =>
-  spawnSync(process.execPath, [SCRIPT, "push"], { cwd: dir, input: stdin, encoding: "utf8" });
+  spawnSync(process.execPath, [SCRIPT, "push"], {
+    cwd: dir,
+    env: cleanEnv,
+    input: stdin,
+    encoding: "utf8",
+  });
 
 describe("check-content push", { timeout: 30_000 }, () => {
   const zero = "0".repeat(40);
