@@ -4,17 +4,25 @@ import { marginPoints, raceHref, toDetail, type RaceDetail } from "@/lib/races/r
 import type { OfficeResults, Party, SeatCount } from "@/lib/races/types.ts";
 
 // The election-night dashboard's numbers, worked out from the same civicAPI results the maps use.
-// Nothing here is estimated: seat counts are the source's, and "needs N more" is the majority
-// minus the seats the source reports.
+// Nothing here is estimated: seat counts are the source's. "Needs N more" is the majority minus
+// the seats the source reports, and only shown while the races not yet called (runoffs included)
+// could still make up the difference.
 
 export type OfficeData = { office: MapOffice; results: OfficeResults };
+
+// Where a party stands against the majority line.
+export type MajorityPath =
+  | { kind: "reached" }
+  | { kind: "needs"; seats: number }
+  // Its seats plus every seat still open fall short of a majority.
+  | { kind: "out-of-reach" };
 
 type PartyStanding = {
   party: Party;
   label: string;
   seats: number;
-  // Seats still needed for a majority; 0 once reached. Undefined for governors.
-  needed?: number;
+  // Undefined for governors.
+  path?: MajorityPath;
 };
 
 export type ChamberSummary = {
@@ -42,11 +50,20 @@ const PARTY_ORDER: Readonly<Record<Party, number>> = {
   other: 3,
 };
 
+// `open` is the seats still to be decided: this year's races not yet called. Seats not up this
+// year are already in the source's counts.
+export const majorityPath = (seats: number, majority: number, open: number): MajorityPath => {
+  if (seats >= majority) return { kind: "reached" };
+  if (seats + open < majority) return { kind: "out-of-reach" };
+  return { kind: "needs", seats: majority - seats };
+};
+
 export const chamberSummary = ({ office, results }: OfficeData): ChamberSummary => {
   const chamber = CHAMBER[office];
   const { majority } = chamber;
   const tally = tallyCalls(results.races);
   const racesCalled = Object.values(tally.called).reduce((sum, count) => sum + count, 0);
+  const open = results.races.length - racesCalled;
   return {
     office,
     title: CHAMBER_TITLE[office],
@@ -59,7 +76,7 @@ export const chamberSummary = ({ office, results }: OfficeData): ChamberSummary 
         party: row.party,
         label: row.label,
         seats: row.seats,
-        ...(majority === undefined ? {} : { needed: Math.max(majority - row.seats, 0) }),
+        ...(majority === undefined ? {} : { path: majorityPath(row.seats, majority, open) }),
       })),
     racesCalled,
     racesTotal: results.races.length,
