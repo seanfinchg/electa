@@ -28,15 +28,38 @@ const NationalCandidateSchema = z.looseObject({
   seats: z.number().int().nonnegative().optional(),
 });
 
-export const CivicRaceSchema = z.looseObject({
-  election_name: z.string(),
-  candidates: z.array(NationalCandidateSchema).default([]),
-  election_date: z.string(),
-  test_data: z.boolean().default(false),
-  last_updated: z.string(),
-  region_results: z.record(z.string(), RegionSchema).default({}),
-});
+export type CivicRegion = z.infer<typeof RegionSchema>;
+
+// Each region is parsed on its own: one malformed state or district (a share over 100, negative
+// votes) is dropped and named in `skippedRegions`, instead of failing the whole office.
+const RegionResultsSchema = z
+  .record(z.string(), z.unknown())
+  .default({})
+  .transform((regions) => {
+    const parsed: Record<string, CivicRegion> = {};
+    const skippedRegions: string[] = [];
+    for (const [key, value] of Object.entries(regions)) {
+      const region = RegionSchema.safeParse(value);
+      if (region.success) parsed[key] = region.data;
+      else skippedRegions.push(key);
+    }
+    return { parsed, skippedRegions };
+  });
+
+export const CivicRaceSchema = z
+  .looseObject({
+    election_name: z.string(),
+    candidates: z.array(NationalCandidateSchema).default([]),
+    election_date: z.string(),
+    test_data: z.boolean().default(false),
+    last_updated: z.string(),
+    region_results: RegionResultsSchema,
+  })
+  .transform(({ region_results, ...race }) => ({
+    ...race,
+    region_results: region_results.parsed,
+    skippedRegions: region_results.skippedRegions,
+  }));
 
 export type CivicRace = z.infer<typeof CivicRaceSchema>;
-export type CivicRegion = z.infer<typeof RegionSchema>;
 export type CivicCandidate = z.infer<typeof CandidateSchema>;

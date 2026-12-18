@@ -1,4 +1,4 @@
-import { seatSegments } from "@/components/races/seat-bar.ts";
+import { majorityLineX, seatSegments } from "@/components/races/seat-bar.ts";
 import type { SeatCount } from "@/lib/races/types.ts";
 
 // A chamber at a glance: seats per party, the undecided remainder, and the majority line.
@@ -14,7 +14,7 @@ export const SeatBar = ({
   majority?: number;
 }) => {
   const segments = seatSegments(seats, size);
-  const majorityX = majority === undefined ? undefined : (majority / size) * 1000;
+  const majorityX = majority === undefined ? undefined : majorityLineX(seats, size, majority);
   return (
     <figure className="flex flex-col gap-2">
       {/* Stretched to the card's width; strokes keep their pixel width. Segments are parted by a

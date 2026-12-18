@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   chamberSummary,
   closestRaces,
+  majorityPath,
   uncountedRaces,
   type OfficeData,
 } from "@/app/live/dashboard.ts";
@@ -49,6 +50,14 @@ const houseRace = (district: number, candidates: readonly Candidate[]): Race => 
   status: { kind: "not-called" },
 });
 
+const called = (district: number, party: Candidate["party"]): Race => ({
+  ...houseRace(district, []),
+  status: {
+    kind: "called",
+    call: { winner: { ...candidate("W", 1, 100), party }, caller: "test" },
+  },
+});
+
 describe("chamberSummary", () => {
   it("reports the source's seats, what each party needs for a majority, and races called", () => {
     expect(chamberSummary(senate)).toMatchObject({
@@ -56,8 +65,8 @@ describe("chamberSummary", () => {
       size: 100,
       majority: 51,
       standings: [
-        { label: "Democrats", seats: 50, needed: 1 },
-        { label: "Republicans", seats: 40, needed: 11 },
+        { label: "Democrats", seats: 50, path: { kind: "needs", seats: 1 } },
+        { label: "Republicans", seats: 40, path: { kind: "out-of-reach" } },
       ],
       racesCalled: 5,
       racesTotal: 8,
@@ -70,14 +79,14 @@ describe("chamberSummary", () => {
       results: { races: [], seats: [{ party: "republican", label: "Republicans", seats: 220 }] },
     });
     expect(summary.standings).toEqual([
-      { party: "republican", label: "Republicans", seats: 220, needed: 0 },
+      { party: "republican", label: "Republicans", seats: 220, path: { kind: "reached" } },
     ]);
   });
 
   it("has no majority for governors", () => {
     const summary = chamberSummary(governor);
     expect(summary.majority).toBeUndefined();
-    expect(summary.standings.every((standing) => standing.needed === undefined)).toBe(true);
+    expect(summary.standings.every((standing) => standing.path === undefined)).toBe(true);
   });
 
   it("lists Democrats before Republicans whatever order the source uses", () => {
@@ -95,6 +104,69 @@ describe("chamberSummary", () => {
       "Democrats",
       "Republicans",
     ]);
+  });
+
+  it("never asks a party for seats that are no longer open", () => {
+    const summary = chamberSummary({
+      office: "senate",
+      results: {
+        races: [called(1, "democratic"), called(2, "republican")],
+        seats: [
+          { party: "democratic", label: "Democrats", seats: 53 },
+          { party: "republican", label: "Republicans", seats: 44 },
+        ],
+      },
+    });
+    expect(summary.standings.map((standing) => standing.path)).toEqual([
+      { kind: "reached" },
+      { kind: "out-of-reach" },
+    ]);
+  });
+
+  it("counts seats the source hasn't assigned as open, even when no race is listed", () => {
+    const summary = chamberSummary({
+      office: "senate",
+      results: {
+        races: [called(1, "democratic")],
+        seats: [
+          { party: "democratic", label: "Democrats", seats: 49 },
+          { party: "republican", label: "Republicans", seats: 48 },
+        ],
+      },
+    });
+    expect(summary.standings.map((standing) => standing.path)).toEqual([
+      { kind: "needs", seats: 2 },
+      { kind: "needs", seats: 3 },
+    ]);
+  });
+
+  it("counts runoffs as seats still open", () => {
+    const runoff: Race = {
+      ...houseRace(3, []),
+      status: { kind: "runoff", between: [], caller: "test" },
+    };
+    const summary = chamberSummary({
+      office: "senate",
+      results: {
+        races: [called(1, "democratic"), runoff],
+        seats: [{ party: "republican", label: "Republicans", seats: 50 }],
+      },
+    });
+    expect(summary.standings[0]?.path).toEqual({ kind: "needs", seats: 1 });
+  });
+});
+
+describe("majorityPath", () => {
+  it("gives the seats still needed while the open seats could cover them", () => {
+    expect(majorityPath(48, 51, 3)).toEqual({ kind: "needs", seats: 3 });
+  });
+
+  it("says a majority can no longer be reached when every race is called", () => {
+    expect(majorityPath(44, 51, 0)).toEqual({ kind: "out-of-reach" });
+  });
+
+  it("says a majority can no longer be reached when the open seats fall short", () => {
+    expect(majorityPath(173, 218, 2)).toEqual({ kind: "out-of-reach" });
   });
 });
 

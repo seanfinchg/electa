@@ -44,6 +44,16 @@ describe("filterRaces", () => {
     expect(filterRaces(races, "closest", "").map((r) => r.shapeId)).toEqual(["ME", "MI"]);
   });
 
+  it("leaves runoffs out of the closest races", () => {
+    const withRunoff = [...races, race("GA", "runoff", [49, 48])];
+    expect(filterRaces(withRunoff, "closest", "").map((r) => r.shapeId)).toEqual(["ME", "MI"]);
+  });
+
+  it("lists equally close races by title", () => {
+    const tied = [race("WI", "not-called", [50, 49]), race("AZ", "not-called", [50, 49])];
+    expect(filterRaces(tied, "closest", "").map((r) => r.shapeId)).toEqual(["AZ", "WI"]);
+  });
+
   it("searches titles, place codes and candidate names", () => {
     expect(filterRaces(races, "all", "tx").map((r) => r.shapeId)).toEqual(["TX"]);
     expect(filterRaces(races, "all", "MI second").map((r) => r.shapeId)).toEqual(["MI"]);

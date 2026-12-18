@@ -73,6 +73,40 @@ describe("mapAggregateRace on the Senate fixture", () => {
   });
 });
 
+const tied = (winnerFlags: { advanced?: boolean }) =>
+  CivicRaceSchema.parse({
+    election_name: "Synthetic",
+    election_date: "2026-11-03",
+    last_updated: "2026-11-04T05:00:00Z",
+    region_results: {
+      pa: {
+        name: "Pennsylvania",
+        candidates: [
+          { name: "Zed Roe", party: "Republican", votes: 100, ...winnerFlags },
+          { name: "Amy Doe", party: "Democratic", votes: 100, ...winnerFlags },
+        ],
+      },
+    },
+  });
+
+describe("mapAggregateRace with tied candidates", () => {
+  it("lists candidates with the same count alphabetically, not in source order", () => {
+    const [race] = mapAggregateRace(tied({}), { office: "senate", election: "2026-general" });
+    expect(race?.candidates.map((candidate) => candidate.name)).toEqual(["Amy Doe", "Zed Roe"]);
+  });
+
+  it("lists runoff candidates in the same order", () => {
+    const [race] = mapAggregateRace(tied({ advanced: true }), {
+      office: "senate",
+      election: "2026-general",
+    });
+    expect(race?.status.kind === "runoff" && race.status.between.map((c) => c.name)).toEqual([
+      "Amy Doe",
+      "Zed Roe",
+    ]);
+  });
+});
+
 describe("mapAggregateRace on the House fixture", () => {
   const races = mapAggregateRace(fixture("race-87524-house-trimmed.json"), {
     office: "house",
@@ -136,5 +170,36 @@ describe("mapSeats", () => {
       { party: "democratic", label: "Democrats", seats: 24 },
       { party: "republican", label: "Republicans", seats: 13 },
     ]);
+  });
+});
+
+const withPennsylvania = (pennsylvania: unknown) => ({
+  election_name: "Synthetic",
+  election_date: "2026-11-03",
+  last_updated: "2026-11-04T05:00:00Z",
+  region_results: {
+    oh: { name: "Ohio", candidates: [{ name: "A. Doe", party: "Democratic", votes: 10 }] },
+    pa: pennsylvania,
+  },
+});
+
+describe("CivicRaceSchema with a malformed region", () => {
+  it("skips and names the bad region, and still maps every other race", () => {
+    const parsed = CivicRaceSchema.parse(
+      withPennsylvania({
+        name: "Pennsylvania",
+        candidates: [{ name: "B", party: "Other", percent: 150 }],
+      }),
+    );
+    expect(parsed.skippedRegions).toEqual(["pa"]);
+    const races = mapAggregateRace(parsed, { office: "senate", election: "2026-general" });
+    expect(races.map((race) => race.key.state)).toEqual(["OH"]);
+  });
+
+  it("skips nothing when every region is well formed", () => {
+    const parsed = CivicRaceSchema.parse(
+      withPennsylvania({ name: "Pennsylvania", candidates: [] }),
+    );
+    expect(parsed.skippedRegions).toEqual([]);
   });
 });

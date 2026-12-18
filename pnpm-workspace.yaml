@@ -10,3 +10,4 @@ onlyBuiltDependencies:
 # lift vulnerable versions; drop each once the parent package pulls a fixed one.
 overrides:
   "vite@>=8.3.0 <8.3.7": 8.3.8
+  "semver@>=7.0.0 <7.8.6": 7.8.6

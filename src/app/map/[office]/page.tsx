@@ -105,6 +105,7 @@ const OfficeMap = async ({ office }: { office: MapOffice }) => {
               fallback={{ tone: "uncalled", label: "No results reported yet" }}
               races={detailsByShape(result.data.races)}
               legend={legendItems(result.data.races, office)}
+              listId="races-heading"
             />
           ) : (
             <ResultsMap
@@ -114,10 +115,11 @@ const OfficeMap = async ({ office }: { office: MapOffice }) => {
               fallback={{ tone: "no-race", label: "No race this year" }}
               races={detailsByShape(result.data.races)}
               legend={legendItems(result.data.races, office)}
+              listId="races-heading"
             />
           )}
           <section aria-labelledby="races-heading" className="flex flex-col gap-3">
-            <h2 id="races-heading" className="text-xl font-semibold text-ink">
+            <h2 id="races-heading" tabIndex={-1} className="text-xl font-semibold text-ink">
               Every {OFFICE_TITLE[office]} race
             </h2>
             <RaceList

@@ -5,9 +5,15 @@ import TextField from "@mui/material/TextField";
 import { useActionState } from "react";
 
 import { lookUpPollingPlaces } from "@/app/vote/[state]/lookup-action.ts";
-import { ADDRESS_MAX, ADDRESS_MIN, IDLE, type LookupState } from "@/app/vote/[state]/lookup.ts";
+import {
+  ADDRESS_MAX,
+  ADDRESS_MIN,
+  IDLE,
+  rateLimitText,
+  type LookupState,
+} from "@/app/vote/[state]/lookup.ts";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
-import { formatClock } from "@/lib/format/as-of.ts";
+import { formatTimestamp } from "@/lib/format/as-of.ts";
 import type { VotingPlaceKind } from "@/lib/sources/google-civic/map.ts";
 
 const KIND_LABEL: Record<VotingPlaceKind, string> = {
@@ -19,7 +25,10 @@ const KIND_LABEL: Record<VotingPlaceKind, string> = {
 // The address is posted to a server action, never put in the URL.
 export const PollingLookupForm = () => {
   const [state, action, pending] = useActionState(lookUpPollingPlaces, IDLE);
-  const address = state.status === "found" || state.status === "unavailable" ? state.address : "";
+  const address =
+    state.status === "found" || state.status === "unavailable" || state.status === "rate-limited"
+      ? state.address
+      : "";
 
   return (
     <div className="flex flex-col gap-3">
@@ -53,6 +62,13 @@ const LookupResult = ({ state }: { state: LookupState }) => {
   if (state.status === "found") return <Places state={state} />;
   if (state.status === "unavailable")
     return <SourceUnavailable source={state.source} reason={state.reason} />;
+  if (state.status === "rate-limited") {
+    return (
+      <p className="rounded-card border border-line bg-surface p-4 text-muted">
+        {rateLimitText(state.retryAfterSeconds)}
+      </p>
+    );
+  }
   return null;
 };
 
@@ -87,9 +103,9 @@ const Places = ({ state }: { state: Extract<LookupState, { status: "found" }> })
         {state.source.name}
       </a>
       {state.info.electionName !== undefined && <> for {state.info.electionName}</>}
-      {" · "}as of <time dateTime={state.asOf}>{formatClock(state.asOf)}</time>. Polling place data
-      provided by Google, listed in the order Google returned it. Confirm with your county election
-      office before you go.
+      {" · "}as of <time dateTime={state.asOf}>{formatTimestamp(state.asOf)}</time>. Polling place
+      data provided by Google, listed in the order Google returned it. Confirm with your county
+      election office before you go.
     </p>
   </div>
 );

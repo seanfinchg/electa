@@ -49,6 +49,14 @@ export const civicRaces = async (
     return result;
   }
   if (result.data.test_data) return unavailable(CIVICAPI, "schema", "Source is serving test data");
+  if (result.data.skippedRegions.length > 0) {
+    // Those races are left out (shown as missing), and the rest of the office still renders.
+    logger.warn("source regions skipped", {
+      source: CIVICAPI.id,
+      office,
+      regions: result.data.skippedRegions.join(", "),
+    });
+  }
   const races = mapAggregateRace(result.data, { election, office });
   // The source's own update time, not ours: it's what the "as of" should say.
   const asOf = result.data.last_updated;

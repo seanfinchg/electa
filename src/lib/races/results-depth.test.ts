@@ -103,6 +103,11 @@ describe("leadOf", () => {
     expect(lead?.points).toBe(10);
   });
 
+  it("breaks a tie for the lead alphabetically, whatever the input order", () => {
+    const lead = leadOf([candidate("Zed", 100, 50), candidate("Amy", 100, 50)]);
+    expect(lead?.leader.name).toBe("Amy");
+  });
+
   it("has no lead before anyone has a vote", () => {
     expect(leadOf([candidate("A", 0, 0), candidate("B", 0, 0)])).toBeUndefined();
     expect(leadOf([candidate("A", 10, 100)])).toBeUndefined();

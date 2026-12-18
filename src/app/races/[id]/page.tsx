@@ -5,15 +5,14 @@ import { Suspense } from "react";
 
 import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import {
-  CANDIDATE_ORDER,
   callDetail,
   electionYear,
   findRace,
   noComparisonText,
-  orderedCandidates,
   parseRaceId,
   raceTitle,
 } from "@/app/races/[id]/race-page.ts";
+import { CANDIDATE_ORDER, orderedCandidates } from "@/lib/races/candidate-order.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
 import { CountHistory } from "@/components/races/CountHistory.tsx";
 import { ResultsDepthPanel } from "@/components/races/ResultsDepthPanel.tsx";
@@ -23,7 +22,7 @@ import { LiveRefresh } from "@/components/ui/LiveRefresh.tsx";
 import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
-import { formatClock } from "@/lib/format/as-of.ts";
+import { formatTimestamp } from "@/lib/format/as-of.ts";
 import { officeHistory } from "@/lib/history/load.ts";
 import { outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { previousElection, type PreviousElection } from "@/lib/history/previous.ts";
@@ -161,7 +160,7 @@ const CallStatus = ({ race, asOf }: { race: Race; asOf: string }) => {
       </p>
       <p className="text-sm text-muted">
         Calls are made by the civicAPI decision desk, not by Electa. civicAPI doesn&apos;t publish
-        when it called a race; this status is as of its {formatClock(asOf)} update.
+        when it called a race; this status is as of its {formatTimestamp(asOf)} update.
       </p>
     </section>
   );

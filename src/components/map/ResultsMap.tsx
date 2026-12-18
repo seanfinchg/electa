@@ -5,7 +5,7 @@ import Paper from "@mui/material/Paper";
 import Popper from "@mui/material/Popper";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 
 import {
   boxToViewBox,
@@ -15,6 +15,7 @@ import {
   zoomBoxFor,
   type Box,
 } from "@/components/map/map-zoom.ts";
+import { nextShapeId, tabStopId } from "@/components/map/map-focus.ts";
 import { FILL_CLASS, type LegendItem, type ShapeStyle, type Tone } from "@/components/map/tones.ts";
 import { RaceDetailCard } from "@/components/races/RaceDetailCard.tsx";
 import type { MapShape } from "@/lib/geo/state-shapes.ts";
@@ -31,6 +32,8 @@ type Props = {
   // State outlines over district maps, and per-state boxes to zoom into.
   borders?: string;
   zoomBounds?: Readonly<Record<string, Box>>;
+  // Id of the race list below the map, which the skip link jumps to.
+  listId: string;
 };
 
 const prefersReducedMotion = () =>
@@ -63,7 +66,8 @@ const useAnimatedBox = (target: Box): Box => {
 const stateOf = (shapeId: string) => shapeId.slice(0, 2);
 
 // The interactive results map: hover for a quick read, click or press Enter for the full race,
-// filter by status from the legend, and (for district maps) zoom into a state.
+// filter by status from the legend, and (for district maps) zoom into a state. The map is one tab
+// stop (arrow keys move between shapes), and a skip link jumps past it to the full race list.
 export const ResultsMap = ({
   title,
   shapes,
@@ -73,6 +77,7 @@ export const ResultsMap = ({
   legend,
   borders,
   zoomBounds,
+  listId,
 }: Props) => {
   const [hovered, setHovered] = useState<{ id: string; x: number; y: number } | undefined>(
     undefined,
@@ -80,6 +85,8 @@ export const ResultsMap = ({
   const [selected, setSelected] = useState<string | undefined>(undefined);
   const [zoomState, setZoomState] = useState<string | undefined>(undefined);
   const [highlight, setHighlight] = useState<Tone | undefined>(undefined);
+  const [lastFocused, setLastFocused] = useState<string | undefined>(undefined);
+  const svgRef = useRef<SVGSVGElement>(null);
 
   const zoomTarget = useMemo<Box>(() => {
     const bounds = zoomState === undefined ? undefined : zoomBounds?.[zoomState];
@@ -91,6 +98,22 @@ export const ResultsMap = ({
   const select = (id: string) => {
     setSelected(id);
     if (zoomBounds !== undefined) setZoomState(stateOf(id));
+  };
+
+  const isDimmed = (id: string) => {
+    const style = styles[id] ?? fallback;
+    const outsideZoom = zoomState !== undefined && stateOf(id) !== zoomState;
+    return (highlight !== undefined && style.tone !== highlight) || outsideZoom;
+  };
+  const reachable = shapes.map((shape) => shape.id).filter((id) => !isDimmed(id));
+  const tabStop = tabStopId(reachable, lastFocused);
+
+  const onShapeKey = (id: string) => (event: KeyboardEvent) => {
+    const next = nextShapeId(reachable, id, event.key);
+    if (next === undefined) return;
+    event.preventDefault();
+    setLastFocused(next);
+    svgRef.current?.querySelector<SVGAElement>(`[data-shape-id="${next}"]`)?.focus();
   };
 
   const onHover = (id: string) => (event: MouseEvent) =>
@@ -148,8 +171,15 @@ export const ResultsMap = ({
           )}
         </div>
 
+        <a
+          href={`#${listId}`}
+          className="sr-only focus:not-sr-only focus:self-start focus:rounded-card focus:bg-surface focus:px-3 focus:py-2 focus:text-accent focus:underline"
+        >
+          Skip the map to the list of races
+        </a>
         <div className="overflow-hidden rounded-card border border-line bg-surface">
           <svg
+            ref={svgRef}
             viewBox={boxToViewBox(box)}
             aria-labelledby="results-map-title"
             className="block h-auto w-full touch-manipulation"
@@ -178,8 +208,7 @@ export const ResultsMap = ({
             {shapes.map((shape) => {
               const style = styles[shape.id] ?? fallback;
               // Fade by legend highlight, and fade other states while zoomed into one.
-              const outsideZoom = zoomState !== undefined && stateOf(shape.id) !== zoomState;
-              const dimmed = (highlight !== undefined && style.tone !== highlight) || outsideZoom;
+              const dimmed = isDimmed(shape.id);
               const isSelected = shape.id === selected;
               return (
                 <a
@@ -187,12 +216,18 @@ export const ResultsMap = ({
                   href={`#race-${shape.id}`}
                   aria-label={style.label}
                   aria-current={isSelected ? "true" : undefined}
+                  data-shape-id={shape.id}
+                  tabIndex={shape.id === tabStop ? 0 : -1}
+                  onKeyDown={onShapeKey(shape.id)}
                   onClick={(event) => {
                     event.preventDefault();
                     select(shape.id);
                   }}
                   onMouseMove={onHover(shape.id)}
-                  onFocus={() => setHovered(undefined)}
+                  onFocus={() => {
+                    setHovered(undefined);
+                    setLastFocused(shape.id);
+                  }}
                   className="cursor-pointer"
                 >
                   <path
@@ -224,7 +259,9 @@ export const ResultsMap = ({
         <p className="text-sm text-muted">
           Hover for a quick look. Click, tap or press Enter on a{" "}
           {zoomBounds === undefined ? "state" : "district"} for the full race
-          {zoomBounds === undefined ? "" : "; the map zooms into its state"}.
+          {zoomBounds === undefined ? "" : "; the map zooms into its state"}. With a keyboard, tab
+          to the map and use the arrow keys to move between{" "}
+          {zoomBounds === undefined ? "states" : "districts"}.
         </p>
       </div>
 
