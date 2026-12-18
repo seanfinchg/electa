@@ -6,3 +6,8 @@ minimumReleaseAge: 4320
 strictDepBuilds: true
 onlyBuiltDependencies:
   - lefthook
+# Security floors for transitive packages (osv-scanner findings). Selector-scoped so they only
+# lift vulnerable versions; drop each once the parent package pulls a fixed one.
+overrides:
+  "vite@>=8.3.0 <8.3.7": 8.3.8
+  "semver@>=7.0.0 <7.8.6": 7.8.6

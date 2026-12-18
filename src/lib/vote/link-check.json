@@ -1,0 +1,714 @@
+{
+  "checkedOn": "2026-11-04",
+  "userAgent": "Electa/0.1 (+https://electa.seanfinch.com; nonpartisan election aggregator)",
+  "results": [
+    {
+      "url": "https://app.mt.gov/voterinfo/",
+      "status": 200,
+      "finalUrl": "https://voterportal.mt.gov/WhereToVote.aspx",
+      "error": null
+    },
+    {
+      "url": "https://azsos.gov/elections",
+      "status": 403,
+      "finalUrl": "https://azsos.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://dmv.ny.gov/more-info/electronic-voter-registration-application",
+      "status": 200,
+      "finalUrl": "https://dmv.ny.gov/more-info/electronic-voter-registration-application",
+      "error": null
+    },
+    {
+      "url": "https://dos.fl.gov/elections/",
+      "status": 200,
+      "finalUrl": "https://dos.fl.gov/elections/",
+      "error": null
+    },
+    {
+      "url": "https://elect.ky.gov/",
+      "status": 200,
+      "finalUrl": "https://elect.ky.gov/Pages/default.aspx",
+      "error": null
+    },
+    {
+      "url": "https://elections.delaware.gov/",
+      "status": 200,
+      "finalUrl": "https://elections.delaware.gov/index.html",
+      "error": null
+    },
+    {
+      "url": "https://elections.hawaii.gov/",
+      "status": 200,
+      "finalUrl": "https://elections.hawaii.gov/",
+      "error": null
+    },
+    {
+      "url": "https://elections.il.gov/",
+      "status": 200,
+      "finalUrl": "https://elections.il.gov/",
+      "error": null
+    },
+    {
+      "url": "https://elections.maryland.gov/",
+      "status": 200,
+      "finalUrl": "https://elections.maryland.gov/",
+      "error": null
+    },
+    {
+      "url": "https://elections.ny.gov/",
+      "status": 403,
+      "finalUrl": "https://elections.ny.gov/",
+      "error": null
+    },
+    {
+      "url": "https://elections.sos.idaho.gov/ElectionLink/ElectionLink/VoterSearch.aspx",
+      "status": 200,
+      "finalUrl": "https://votertools.voteidaho.gov/TEDElectionLink/VoterServices/voter-search/ovr-voter-search?returnUrl=VoterServices%2Fvoter%2Fvoter-profile",
+      "error": null
+    },
+    {
+      "url": "https://elections.wi.gov/",
+      "status": 403,
+      "finalUrl": "https://elections.wi.gov/",
+      "error": null
+    },
+    {
+      "url": "https://idahovotes.gov/voter-registration/",
+      "status": 200,
+      "finalUrl": "https://voteidaho.gov/",
+      "error": null
+    },
+    {
+      "url": "https://ivote.de.gov/",
+      "status": 200,
+      "finalUrl": "https://ivote.de.gov/VoterView",
+      "error": null
+    },
+    {
+      "url": "https://ivote.de.gov/VoterView",
+      "status": 200,
+      "finalUrl": "https://ivote.de.gov/VoterView",
+      "error": null
+    },
+    {
+      "url": "https://mnvotes.sos.mn.gov/VoterRegistration/VoterRegistrationMain.aspx",
+      "status": 200,
+      "finalUrl": "https://mnvotes.sos.mn.gov/VoterRegistration/index",
+      "error": null
+    },
+    {
+      "url": "https://mnvotes.sos.mn.gov/VoterStatus.aspx",
+      "status": 200,
+      "finalUrl": "https://mnvotes.sos.mn.gov/voterstatuscheck/index",
+      "error": null
+    },
+    {
+      "url": "https://mvic.sos.state.mi.us/",
+      "status": 403,
+      "finalUrl": "https://mvic.sos.state.mi.us/",
+      "error": null
+    },
+    {
+      "url": "https://mvic.sos.state.mi.us/registervoter",
+      "status": 403,
+      "finalUrl": "https://mvic.sos.state.mi.us/registervoter",
+      "error": null
+    },
+    {
+      "url": "https://mvp.vermont.gov/",
+      "status": 200,
+      "finalUrl": "https://vote.vermont.gov/",
+      "error": null
+    },
+    {
+      "url": "https://myinfo.alabamavotes.gov/VoterView/RegistrantSearch.do",
+      "status": 200,
+      "finalUrl": "https://myinfo.alabamavotes.gov/VoterView/RegistrantSearch.do",
+      "error": null
+    },
+    {
+      "url": "https://myvote.wi.gov/en-us/Register-To-Vote",
+      "status": 403,
+      "finalUrl": "https://myvote.wi.gov/en-us/Register-To-Vote",
+      "error": null
+    },
+    {
+      "url": "https://myvoteinfo.voteks.org/VoterView/RegistrantSearch.do",
+      "status": 200,
+      "finalUrl": "https://myvoteinfo.voteks.org/VoterView/RegistrantSearch.do",
+      "error": null
+    },
+    {
+      "url": "https://nvsos.gov/sosvoterservices/Registration/CheckVoterRegistration.aspx",
+      "status": null,
+      "finalUrl": null,
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://oklahoma.gov/elections.html",
+      "status": 200,
+      "finalUrl": "https://oklahoma.gov/elections.html",
+      "error": null
+    },
+    {
+      "url": "https://oklahoma.gov/elections/voter-registration.html",
+      "status": 200,
+      "finalUrl": "https://oklahoma.gov/elections/voter-registration.html",
+      "error": null
+    },
+    {
+      "url": "https://okvoterportal.okelections.us/",
+      "status": 403,
+      "finalUrl": "https://okvoterportal.okelections.us/",
+      "error": null
+    },
+    {
+      "url": "https://olvr.hawaii.gov/",
+      "status": 200,
+      "finalUrl": "https://olvr.hawaii.gov/",
+      "error": null
+    },
+    {
+      "url": "https://olvr.vermont.gov/",
+      "status": 200,
+      "finalUrl": "https://vote.vermont.gov/",
+      "error": null
+    },
+    {
+      "url": "https://ova.elections.il.gov/",
+      "status": 200,
+      "finalUrl": "https://ova.elections.il.gov/RegistrationClosed.aspx",
+      "error": null
+    },
+    {
+      "url": "https://ova.elections.il.gov/RegistrationLookup.aspx",
+      "status": 200,
+      "finalUrl": "https://ova.elections.il.gov/RegistrationLookup.aspx",
+      "error": null
+    },
+    {
+      "url": "https://ovr.govote.tn.gov/",
+      "status": 200,
+      "finalUrl": "https://ovr.govote.tn.gov/",
+      "error": null
+    },
+    {
+      "url": "https://ovr.sos.wv.gov/Register/Landing",
+      "status": 200,
+      "finalUrl": "https://ovr.sos.wv.gov/Register/Landing",
+      "error": null
+    },
+    {
+      "url": "https://portal.ct.gov/sots/election-services",
+      "status": 200,
+      "finalUrl": "https://portal.ct.gov/sots/election-services",
+      "error": null
+    },
+    {
+      "url": "https://registertovote.ca.gov/",
+      "status": 200,
+      "finalUrl": "https://registertovote.ca.gov/",
+      "error": null
+    },
+    {
+      "url": "https://registertovote.sos.ga.gov/",
+      "status": 403,
+      "finalUrl": "https://mvp.sos.ga.gov/s/olvr-home",
+      "error": null
+    },
+    {
+      "url": "https://registration.elections.myflorida.com/CheckVoterStatus",
+      "status": 200,
+      "finalUrl": "https://registration.dos.fl.gov/CheckVoterStatus",
+      "error": null
+    },
+    {
+      "url": "https://s1.sos.mo.gov/elections/voterlookup/",
+      "status": 403,
+      "finalUrl": "https://voteroutreach.sos.mo.gov/portal/",
+      "error": null
+    },
+    {
+      "url": "https://s1.sos.mo.gov/elections/voterregistration/",
+      "status": 200,
+      "finalUrl": "https://s1.sos.mo.gov/elections/voterregistration/",
+      "error": null
+    },
+    {
+      "url": "https://scvotes.gov/",
+      "status": 200,
+      "finalUrl": "https://scvotes.gov/",
+      "error": null
+    },
+    {
+      "url": "https://scvotes.gov/voters/register-to-vote/",
+      "status": 200,
+      "finalUrl": "https://scvotes.gov/voters/register-to-vote/",
+      "error": null
+    },
+    {
+      "url": "https://sdsos.gov/elections-voting/",
+      "status": 200,
+      "finalUrl": "https://sdsos.gov/elections-voting/",
+      "error": null
+    },
+    {
+      "url": "https://sdsos.gov/elections-voting/voting/register-to-vote/",
+      "status": 200,
+      "finalUrl": "https://sdsos.gov/elections-voting/voting/register-to-vote/",
+      "error": null
+    },
+    {
+      "url": "https://secure.sos.state.or.us/orestar/vr/showVoterSearch.do",
+      "status": 200,
+      "finalUrl": "https://secure.sos.state.or.us/orestar/vr/showVoterSearch.do",
+      "error": null
+    },
+    {
+      "url": "https://secure.utah.gov/voterreg/index.html",
+      "status": 200,
+      "finalUrl": "https://secure.utah.gov/voterreg/index.html",
+      "error": null
+    },
+    {
+      "url": "https://sos.ga.gov/",
+      "status": 403,
+      "finalUrl": "https://sos.ga.gov/",
+      "error": null
+    },
+    {
+      "url": "https://sos.iowa.gov/elections/",
+      "status": 403,
+      "finalUrl": "https://sos.iowa.gov/elections/",
+      "error": null
+    },
+    {
+      "url": "https://sos.ks.gov/elections/elections.html",
+      "status": 200,
+      "finalUrl": "https://sos.ks.gov/elections/elections.html",
+      "error": null
+    },
+    {
+      "url": "https://sos.nebraska.gov/elections",
+      "status": 200,
+      "finalUrl": "https://sos.nebraska.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://sos.oregon.gov/elections",
+      "status": 200,
+      "finalUrl": "https://sos.oregon.gov/elections/Pages/default.aspx",
+      "error": null
+    },
+    {
+      "url": "https://sos.tn.gov/elections",
+      "status": 403,
+      "finalUrl": "https://sos.tn.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://sos.vermont.gov/elections/",
+      "status": 200,
+      "finalUrl": "https://sos.vermont.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://sos.wv.gov/elections/",
+      "status": 200,
+      "finalUrl": "https://sos.wv.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://sos.wyo.gov/Elections/",
+      "status": 200,
+      "finalUrl": "https://sos.wyo.gov/Elections/",
+      "error": null
+    },
+    {
+      "url": "https://sosmt.gov/elections/",
+      "status": 403,
+      "finalUrl": "https://sosmt.gov/elections/",
+      "error": null
+    },
+    {
+      "url": "https://tnmap.tn.gov/voterlookup/",
+      "status": 200,
+      "finalUrl": "https://tnmap.tn.gov/voterlookup/",
+      "error": null
+    },
+    {
+      "url": "https://vip.sdsos.gov/viplogin.aspx",
+      "status": 200,
+      "finalUrl": "https://vip.sdsos.gov/viplogin.aspx",
+      "error": null
+    },
+    {
+      "url": "https://vip.sos.nd.gov/",
+      "status": 200,
+      "finalUrl": "https://vip.sos.nd.gov/PortalList.aspx",
+      "error": null
+    },
+    {
+      "url": "https://vote.elections.virginia.gov/VoterInformation",
+      "status": 200,
+      "finalUrl": "https://vote.elections.virginia.gov/VoterInformation",
+      "error": null
+    },
+    {
+      "url": "https://vote.sos.ri.gov/",
+      "status": 403,
+      "finalUrl": "https://vote.sos.ri.gov/",
+      "error": null
+    },
+    {
+      "url": "https://vote.sos.ri.gov/Voter/RegisterToVote",
+      "status": 403,
+      "finalUrl": "https://vote.sos.ri.gov/Voter/RegisterToVote",
+      "error": null
+    },
+    {
+      "url": "https://vote.utah.gov/",
+      "status": 200,
+      "finalUrl": "https://vote.utah.gov/",
+      "error": null
+    },
+    {
+      "url": "https://voteidaho.gov/",
+      "status": 200,
+      "finalUrl": "https://voteidaho.gov/",
+      "error": null
+    },
+    {
+      "url": "https://voter.svrs.nj.gov/register",
+      "status": 200,
+      "finalUrl": "https://voter.svrs.nj.gov/register",
+      "error": null
+    },
+    {
+      "url": "https://voter.svrs.nj.gov/registration-check",
+      "status": 200,
+      "finalUrl": "https://voter.svrs.nj.gov/registration-check",
+      "error": null
+    },
+    {
+      "url": "https://voter.votewa.gov/WhereToVote.aspx",
+      "status": 200,
+      "finalUrl": "https://voter.votewa.gov/portal2023/login.aspx",
+      "error": null
+    },
+    {
+      "url": "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx",
+      "status": null,
+      "finalUrl": null,
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://voterportal.sos.la.gov/",
+      "status": 200,
+      "finalUrl": "https://voterportal.sos.la.gov/",
+      "error": null
+    },
+    {
+      "url": "https://voterregistration.alaska.gov/",
+      "status": 200,
+      "finalUrl": "https://voterregistration.alaska.gov/",
+      "error": null
+    },
+    {
+      "url": "https://voterregistration.ct.gov/",
+      "status": 200,
+      "finalUrl": "https://voterregistration.ct.gov/",
+      "error": null
+    },
+    {
+      "url": "https://voterservices.elections.maryland.gov/votersearch",
+      "status": 200,
+      "finalUrl": "https://voterservices.elections.maryland.gov/votersearch",
+      "error": null
+    },
+    {
+      "url": "https://voterstatus.sos.ca.gov/",
+      "status": 200,
+      "finalUrl": "https://voterstatus.sos.ca.gov/",
+      "error": null
+    },
+    {
+      "url": "https://votesearch.utah.gov/voter-search/search/search-by-voter/voter-info",
+      "status": 200,
+      "finalUrl": "https://votesearch.utah.gov/voter-search/search/search-by-voter/voter-info",
+      "error": null
+    },
+    {
+      "url": "https://vt.ncsbe.gov/RegLkup/",
+      "status": 200,
+      "finalUrl": "https://vt.ncsbe.gov/RegLkup/",
+      "error": null
+    },
+    {
+      "url": "https://www.coloradosos.gov/pubs/elections/",
+      "status": 200,
+      "finalUrl": "https://www.coloradosos.gov/pubs/elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.dcboe.org/",
+      "status": 200,
+      "finalUrl": "https://www.dcboe.org/",
+      "error": null
+    },
+    {
+      "url": "https://www.dcboe.org/Voters/Register-To-Vote",
+      "status": 200,
+      "finalUrl": "https://www.dcboe.org/Voters/Register-To-Vote",
+      "error": null
+    },
+    {
+      "url": "https://www.dcboe.org/Voters/Register-To-Vote/Check-Voter-Registration-Status",
+      "status": 200,
+      "finalUrl": "https://apps.dcboe.org/vrs",
+      "error": null
+    },
+    {
+      "url": "https://www.elections.alaska.gov/",
+      "status": null,
+      "finalUrl": null,
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.elections.virginia.gov/",
+      "status": 200,
+      "finalUrl": "https://www.elections.virginia.gov/",
+      "error": null
+    },
+    {
+      "url": "https://www.elections.virginia.gov/registration/how-to-register/",
+      "status": 200,
+      "finalUrl": "https://www.elections.virginia.gov/registration/how-to-register/",
+      "error": null
+    },
+    {
+      "url": "https://www.in.gov/sos/elections/",
+      "status": 200,
+      "finalUrl": "https://www.in.gov/sos/elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.kdor.ks.gov/Apps/VoterReg/Default.aspx",
+      "status": 200,
+      "finalUrl": "https://www.kdor.ks.gov/apps/voterreg/home/index",
+      "error": null
+    },
+    {
+      "url": "https://www.maine.gov/portal/government/edemocracy/voter_lookup.php",
+      "status": 403,
+      "finalUrl": "https://www.maine.gov/portal/government/edemocracy/voter_lookup.php",
+      "error": null
+    },
+    {
+      "url": "https://www.maine.gov/sos/elections-voting",
+      "status": 403,
+      "finalUrl": "https://www.maine.gov/sos/elections-voting",
+      "error": null
+    },
+    {
+      "url": "https://www.michigan.gov/sos/elections",
+      "status": 403,
+      "finalUrl": "https://www.michigan.gov/sos/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.msegov.com/sos/voter_registration/AmIRegistered",
+      "status": 200,
+      "finalUrl": "https://www.msegov.com/sos/voter_registration/AmIRegistered",
+      "error": null
+    },
+    {
+      "url": "https://www.ncsbe.gov/",
+      "status": 200,
+      "finalUrl": "https://www.ncsbe.gov/",
+      "error": null
+    },
+    {
+      "url": "https://www.ncsbe.gov/registering",
+      "status": 200,
+      "finalUrl": "https://www.ncsbe.gov/registering",
+      "error": null
+    },
+    {
+      "url": "https://www.nebraska.gov/apps-sos-voter-registration/",
+      "status": 200,
+      "finalUrl": "https://www.votercheck.necvr.ne.gov/voterview/registrant/newregistrant",
+      "error": null
+    },
+    {
+      "url": "https://www.nj.gov/state/elections/",
+      "status": 200,
+      "finalUrl": "https://www.nj.gov/state/elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.nvsos.gov/sos/elections",
+      "status": 200,
+      "finalUrl": "https://www.nvsos.gov/sos/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.nvsos.gov/sosvoterservices/Registration/step1.aspx",
+      "status": 200,
+      "finalUrl": "https://www.nvsos.gov/sosvoterservices/Registration/step1.aspx",
+      "error": null
+    },
+    {
+      "url": "https://www.ohiosos.gov/elections/",
+      "status": 403,
+      "finalUrl": "https://www.ohiosos.gov/elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationApplication.aspx",
+      "status": 200,
+      "finalUrl": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationApplication.aspx",
+      "error": null
+    },
+    {
+      "url": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationStatus.aspx",
+      "status": 200,
+      "finalUrl": "https://www.pavoterservices.pa.gov/Pages/VoterRegistrationStatus.aspx",
+      "error": null
+    },
+    {
+      "url": "https://www.sec.state.ma.us/divisions/elections/",
+      "status": 200,
+      "finalUrl": "https://www.sec.state.ma.us/divisions/elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.sec.state.ma.us/ovr/",
+      "status": 200,
+      "finalUrl": "https://www.sec.state.ma.us/ovr/",
+      "error": null
+    },
+    {
+      "url": "https://www.sec.state.ma.us/wheredoivotema/bal/myelectioninfo.aspx",
+      "status": 200,
+      "finalUrl": "https://www.sec.state.ma.us/wheredoivotema/bal/myelectioninfo.aspx",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.alabama.gov/alabama-votes",
+      "status": 200,
+      "finalUrl": "https://www.sos.alabama.gov/alabama-votes",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.alabama.gov/alabama-votes/voter/register-to-vote",
+      "status": 200,
+      "finalUrl": "https://www.sos.alabama.gov/alabama-votes/voter/register-to-vote",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.arkansas.gov/elections",
+      "status": 200,
+      "finalUrl": "https://www.sos.arkansas.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.arkansas.gov/elections/voter-information/voter-registration-information",
+      "status": 200,
+      "finalUrl": "https://www.sos.arkansas.gov/elections/voter-information/voter-registration-information",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.ca.gov/elections",
+      "status": 200,
+      "finalUrl": "https://www.sos.ca.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.la.gov/",
+      "status": 200,
+      "finalUrl": "https://www.sos.la.gov/",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.mn.gov/elections-voting/",
+      "status": 200,
+      "finalUrl": "https://www.sos.mn.gov/elections-voting/",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.mo.gov/elections",
+      "status": 200,
+      "finalUrl": "https://www.sos.mo.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.ms.gov/elections-voting",
+      "status": 200,
+      "finalUrl": "https://www.sos.ms.gov/elections-voting",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.nh.gov/elections",
+      "status": 403,
+      "finalUrl": "https://www.sos.nh.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.nm.gov/voting-and-elections/",
+      "status": 200,
+      "finalUrl": "https://www.sos.nm.gov/voting-and-elections/",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.state.co.us/voter/pages/pub/home.xhtml",
+      "status": 200,
+      "finalUrl": "https://www.sos.state.co.us/voter/pages/pub/home.xhtml",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.state.co.us/voter/pages/pub/olvr/verifyNewVoter.xhtml",
+      "status": 200,
+      "finalUrl": "https://www.sos.state.co.us/voter/pages/pub/olvr/verifyNewVoter.xhtml",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.texas.gov/elections/index.shtml",
+      "status": 200,
+      "finalUrl": "https://www.sos.texas.gov/elections/index.shtml",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.texas.gov/elections/voter/reqvr.shtml",
+      "status": 200,
+      "finalUrl": "https://www.sos.texas.gov/elections/voter/reqvr.shtml",
+      "error": null
+    },
+    {
+      "url": "https://www.sos.wa.gov/elections",
+      "status": 200,
+      "finalUrl": "https://www.sos.wa.gov/elections",
+      "error": null
+    },
+    {
+      "url": "https://www.vote.pa.gov/",
+      "status": 200,
+      "finalUrl": "https://www.pa.gov/agencies/vote",
+      "error": null
+    },
+    {
+      "url": "https://www.votercheck.necvr.ne.gov/",
+      "status": 200,
+      "finalUrl": "https://www.votercheck.necvr.ne.gov/VoterView",
+      "error": null
+    },
+    {
+      "url": "https://www.voterview.ar-nova.org/voterview",
+      "status": 200,
+      "finalUrl": "https://www.voterview.ar-nova.org/voterview",
+      "error": null
+    }
+  ]
+}

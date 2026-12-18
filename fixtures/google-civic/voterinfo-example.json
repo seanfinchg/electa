@@ -1,0 +1,33 @@
+{
+  "election": { "id": "0000", "name": "Example general election", "electionDay": "2026-11-03" },
+  "pollingLocations": [
+    {
+      "address": {
+        "locationName": "Example Elementary School",
+        "line1": "100 Example St",
+        "city": "Exampleville",
+        "state": "EX",
+        "zip": "00000"
+      },
+      "pollingHours": "7:00 AM - 8:00 PM"
+    }
+  ],
+  "earlyVoteSites": [
+    {
+      "address": {
+        "locationName": "Example County Clerk",
+        "line1": "1 Main St",
+        "line2": "Room 2",
+        "city": "Exampleville",
+        "state": "EX",
+        "zip": "00000"
+      },
+      "pollingHours": "9:00 AM - 5:00 PM",
+      "startDate": "2026-10-20",
+      "endDate": "2026-10-30"
+    }
+  ],
+  "dropOffLocations": [
+    { "address": { "line1": "5 Library Way", "city": "Exampleville", "state": "EX" } }
+  ]
+}

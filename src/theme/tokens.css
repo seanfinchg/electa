@@ -1,0 +1,93 @@
+/* Electa design tokens: the single source of colour, type, shape, elevation and data-viz styles
+   for both Tailwind (globals.css @theme) and MUI (theme.ts reads the same variables).
+   The identity (docs/brand.md): newsprint paper and ink, one teal accent that belongs to no
+   party, a serif for headlines and a civic sans for everything else. Party colours follow the
+   US convention and appear only in data. Every foreground/background pair used for text meets
+   WCAG 2.2 AA (4.5:1) and every data mark meets 3:1; tokens.test.ts checks both schemes. */
+:root,
+.light {
+  /* Surfaces: warm newsprint page, white cards, a darker paper for wells and tracks. */
+  --electa-bg: #f7f5f0;
+  --electa-surface: #ffffff;
+  --electa-surface-2: #efebe3;
+  --electa-line: #ddd8cd;
+  --electa-line-strong: #8a8478;
+
+  /* Text. */
+  --electa-ink: #16181c;
+  --electa-muted: #5c5f66;
+
+  /* Brand accent ("ballot teal"): links, primary actions, focus. Never a party colour. */
+  --electa-accent: #0a6b63;
+  --electa-accent-ink: #ffffff;
+  --electa-accent-soft: #dcefeb;
+  --electa-focus: #0a6b63;
+
+  /* Status. */
+  --electa-ok: #1d7438;
+  --electa-warn: #8a5a00;
+  --electa-bad: #b3261e;
+
+  /* Party colours: US convention. "-soft" is for leaning/uncalled-but-leading states. */
+  --electa-dem: #1f5fbf;
+  --electa-dem-soft: #a9c3ec;
+  --electa-rep: #c4302b;
+  --electa-rep-soft: #f0b2ae;
+  --electa-ind: #7a5c00;
+  --electa-ind-soft: #e6d39a;
+  --electa-uncalled: #827e75;
+  --electa-no-race: #e9e5dc;
+
+  /* Data viz: the hairline between map shapes and bar segments. Axes use line-strong, gridlines
+     use line. */
+  --electa-map-edge: #ffffff;
+
+  /* Elevation: a hairline shadow for cards, a soft lift for popovers. */
+  --electa-shadow-card: 0 1px 2px rgb(22 24 28 / 0.06);
+  --electa-shadow-raised: 0 2px 6px rgb(22 24 28 / 0.08), 0 12px 32px rgb(22 24 28 / 0.12);
+
+  /* Type: next/font sets --font-public-sans and --font-newsreader on <html> (layout.tsx). */
+  --electa-font-sans:
+    var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  --electa-font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  /* Shape: small radii read as print, not as an app. */
+  --electa-radius-sm: 4px;
+  --electa-radius: 8px;
+  --electa-radius-lg: 14px;
+}
+
+.dark {
+  --electa-bg: #0f1114;
+  --electa-surface: #171a1e;
+  --electa-surface-2: #1f2328;
+  --electa-line: #2e333a;
+  --electa-line-strong: #6f747d;
+
+  --electa-ink: #ece9e3;
+  --electa-muted: #a7a49c;
+
+  --electa-accent: #4fc1b1;
+  --electa-accent-ink: #04231f;
+  --electa-accent-soft: #12332f;
+  --electa-focus: #4fc1b1;
+
+  --electa-ok: #6fcf8a;
+  --electa-warn: #f0b84a;
+  --electa-bad: #f2867f;
+
+  --electa-dem: #5b93e6;
+  --electa-dem-soft: #24406b;
+  --electa-rep: #ec6a63;
+  --electa-rep-soft: #6b2a27;
+  --electa-ind: #d9b54a;
+  --electa-ind-soft: #5a4a17;
+  --electa-uncalled: #7d8087;
+  --electa-no-race: #23262b;
+
+  --electa-map-edge: #0f1114;
+
+  --electa-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --electa-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
+}

@@ -86,8 +86,9 @@ const scanCommit = (sha: string): string[] => {
   ];
 };
 
-const scanRange = (range: string) =>
-  lines(git(["rev-list", "--no-merges", range])).flatMap(scanCommit);
+// Each revision argument is passed to git separately ("<sha>", "--not", "--remotes").
+const scanRange = (...revisions: readonly string[]) =>
+  lines(git(["rev-list", "--no-merges", ...revisions])).flatMap(scanCommit);
 
 const usage = (): never => {
   process.stderr.write("usage: check-content.ts staged|msg <file>|push|range <a..b>|text\n");
@@ -115,7 +116,7 @@ const run = (mode: string | undefined, args: readonly string[]): string[] => {
         const [, local = "", , remote = ""] = line.split(" ");
         if (ZERO.test(local)) return [];
         return ZERO.test(remote)
-          ? scanRange(`${local} --not --remotes`)
+          ? scanRange(local, "--not", "--remotes")
           : scanRange(`${remote}..${local}`);
       });
     case undefined:

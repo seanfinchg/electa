@@ -1,6 +1,6 @@
 // Fails when the Node or pnpm pins disagree between files. Run by `pnpm check`.
 //   Node: mise.toml must match package.json "engines.node", and the Dockerfile FROM line if
-//         there is a Dockerfile.
+//         there is a Dockerfile, and NODE_VERSION in netlify.toml if there is one.
 //   pnpm: mise.toml must match package.json "packageManager".
 import { existsSync, readFileSync } from "node:fs";
 
@@ -38,6 +38,18 @@ if (existsSync(path("Dockerfile"))) {
     mise: node,
     other: match(read("Dockerfile"), /^FROM node:([\d.]+)/m, "FROM node:<version> in Dockerfile"),
     otherFile: "Dockerfile",
+  });
+}
+if (existsSync(path("netlify.toml"))) {
+  pins.push({
+    tool: "node",
+    mise: node,
+    other: match(
+      read("netlify.toml"),
+      /^\s*NODE_VERSION\s*=\s*"([^"]+)"/m,
+      "NODE_VERSION in netlify.toml",
+    ),
+    otherFile: "netlify.toml",
   });
 }
 

@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 
 // Runs the hook the way the editor does: hook JSON on stdin, exit 2 to block. The PR base is
 // faked so the tests never call GitHub.
-const guard = (command: string, prBase = "dev") => {
+const guard = (command: string, prBase = "dev", remoteHold = "0") => {
   const result = spawnSync(process.execPath, ["scripts/agent-guard.ts"], {
     input: JSON.stringify({ tool_input: { command } }),
     encoding: "utf8",
-    env: { ...process.env, ELECTA_GUARD_PR_BASE: prBase },
+    env: { ...process.env, ELECTA_GUARD_PR_BASE: prBase, ELECTA_GUARD_REMOTE_HOLD: remoteHold },
   });
   return { status: result.status, stderr: result.stderr };
 };
@@ -20,7 +20,8 @@ const expectStatus = (commands: readonly string[], status: number, prBase = "dev
   }
 };
 
-describe("agent-guard", () => {
+// Each case spawns node; a dozen of them outrun the default 5 s timeout on Windows.
+describe("agent-guard", { timeout: 60_000 }, () => {
   it("lets ordinary commands run", () => {
     expectStatus(["git status", "pnpm check", "git log --oneline -5", "ls src"], 0);
   });
@@ -48,7 +49,28 @@ describe("agent-guard", () => {
   });
 
   it("blocks skipping the git hooks", () => {
-    expect(guard('git commit --no-verify -m "Add x"').status).toBe(2);
+    expectStatus(
+      [
+        'git commit --no-verify -m "Add x"',
+        'git commit -n -m "Add x"',
+        "git commit -nm wip",
+        "git commit -a -n",
+        'git -c core.hooksPath=/dev/null commit -m "Add x"',
+        "git -c core.hooksPath= push -u origin HEAD",
+        'LEFTHOOK=0 git commit -m "Add x"',
+        "LEFTHOOK_EXCLUDE=check git push -u origin HEAD",
+        "export LEFTHOOK=0",
+        "$env:LEFTHOOK = 0",
+      ],
+      2,
+    );
+  });
+
+  it("allows -n where it doesn't skip hooks", () => {
+    expectStatus(
+      ["git log -n 5", "git push -n origin HEAD", 'git commit -m "Drop the -n flag"'],
+      0,
+    );
   });
 
   it("blocks every kind of force-push", () => {
@@ -64,6 +86,7 @@ describe("agent-guard", () => {
       "GIT_TRACE=1 git push --force",
       "(git push -f)",
       "pnpm check && git push -f",
+      "pnpm check & git push -f",
     ]) {
       const { status, stderr } = guard(command);
       expect({ command, status }).toEqual({ command, status: 2 });
@@ -129,5 +152,20 @@ describe("agent-guard", () => {
       ],
       2,
     );
+  });
+
+  it("blocks everything that reaches GitHub while the remote hold is on", () => {
+    for (const command of [
+      "git push -u origin HEAD",
+      "gh pr create --base dev --fill",
+      "gh repo create seanfinchg/electa --private",
+      "gh api -X POST repos/o/r/labels",
+    ]) {
+      const { status, stderr } = guard(command, "dev", "1");
+      expect({ command, status }).toEqual({ command, status: 2 });
+      expect(stderr).toContain("remote hold");
+    }
+    expect(guard("git commit -m x", "dev", "1").status).toBe(0);
+    expect(guard("gh pr list", "dev", "1").status).toBe(0);
   });
 });

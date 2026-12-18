@@ -25,6 +25,9 @@ blob-report/
 !.env.example
 .secrets/
 
+# results snapshots recorded at runtime (ELECTA_DATA_DIR, src/lib/results-history)
+.data/
+
 # local-only notes, gates and harness output
 .local/
 .harness/runs/
@@ -36,3 +39,4 @@ Thumbs.db
 *.log
 .claude/settings.local.json
 .claude/worktrees/
+next-env.d.ts

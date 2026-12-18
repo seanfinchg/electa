@@ -6,12 +6,13 @@
 //   - `gh pr merge` without a PR number or merge method, or on a PR whose base isn't dev
 //     (promotions into stage and prod are merged by Sean, by hand)
 //   - deleting the repo or a release, changing visibility, or editing repo secrets
+//   - while .remote-hold exists: anything that pushes or writes to GitHub
 // Exit 2 blocks the command and shows the reason to the agent. Best effort: a command hidden
 // in a wrapper (`bash -c`, `sudo`) isn't recognised; CI and branch rulesets still stop it.
 // Adapted from KashmirLivingArchive's scripts/agent-guard.ts.
 // Usage (from .claude/settings.json): node scripts/agent-guard.ts
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // What may come before the tool name: a subshell bracket, VAR=value assignments, PowerShell's `&`.
 const PREFIX = String.raw`^\s*\(?\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:&\s*)?`;
@@ -22,6 +23,13 @@ const PUBLISHING = new RegExp(
   "i",
 );
 const SKIPS_HOOKS = /\s--no-verify\b/;
+// The other ways to skip hooks: `git commit -n` (short for --no-verify, also bundled as -nm)
+// pointing core.hooksPath somewhere else for one command, and lefthook's own off switches
+// (LEFTHOOK=0, LEFTHOOK_EXCLUDE=...; CI sets them in the workflow, never in an agent command).
+const SKIPS_HOOKS_OTHERWISE = new RegExp(
+  `${GIT}commit\\b.*\\s-[a-zA-Z]*n[a-zA-Z]*\\b|${PREFIX}git(?:\\.exe)?\\s(?:.*\\s)?-c\\s+core\\.hooksPath\\b|\\bLEFTHOOK(?:_EXCLUDE)?\\s*=`,
+  "i",
+);
 // A force-push rewrites shared history: --force, --force-with-lease, -f, --mirror or a +refspec.
 const FORCE_PUSH = new RegExp(
   `${GIT}push\\b.*(?:\\s--force(?:-with-lease|-if-includes)?\\b|\\s-[a-zA-Z]*f[a-zA-Z]*\\b|\\s--mirror\\b|\\s\\+\\S)`,
@@ -86,8 +94,22 @@ const mergeRefusal = (args: string): string | undefined => {
   return undefined;
 };
 
+// While .remote-hold exists nothing leaves the machine (docs/DECISIONS.md D-5).
+const REMOTE = new RegExp(
+  `${GIT}push\\b|${GH}(?:pr\\s+(?:create|merge|comment|review|edit|close|reopen)|repo\\s+(?:create|fork)|issue\\s+(?:create|edit|comment|close)|release|gist|api\\b.*(?:-X|--method)\\s*(?:POST|PUT|PATCH|DELETE))\\b`,
+  "i",
+);
+const remoteHeld = () =>
+  (process.env["ELECTA_GUARD_REMOTE_HOLD"] ?? (existsSync(".remote-hold") ? "1" : "0")) === "1";
+
 // Returns why a single command is refused, or undefined when it may run.
 const refusal = (part: string): string | undefined => {
+  if (remoteHeld() && REMOTE.test(part)) {
+    return "Blocked: remote hold. Nothing is pushed, created or opened on GitHub while .remote-hold exists; Sean lifts it.";
+  }
+  if (SKIPS_HOOKS_OTHERWISE.test(part)) {
+    return "Blocked: that skips the git hooks (`commit -n` or core.hooksPath). Fix the cause instead.";
+  }
   if (FORCE_PUSH.test(part)) {
     return "Blocked: force-pushing is not allowed. Push new commits instead, or ask Sean to do it by hand.";
   }
@@ -120,7 +142,8 @@ try {
   process.exit(0);
 }
 
-const parts = withoutMessages(command).split(/&&|\|\||;|\||\r?\n/);
+// A lone & (background job in sh, call operator in PowerShell) also starts a new command.
+const parts = withoutMessages(command).split(/&&|\|\||;|\||&|\r?\n/);
 for (const part of parts) {
   const reason = refusal(part);
   if (reason !== undefined) block(reason);

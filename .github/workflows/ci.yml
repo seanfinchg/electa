@@ -25,12 +25,12 @@ env:
 # Every step runs a command you can run locally, so `pnpm check` passing on your machine means
 # the check job passes too. Actions are pinned to full commit SHAs.
 #
-# security is the slow one: skipped on PRs into dev (a skipped required check passes) and
-# required before anything reaches stage or prod. Run it on dev before a promotion:
-# Actions → CI → Run workflow.
+# Required checks (the ruleset): check and secrets (gitleaks). In security, OSV-Scanner warns on
+# PRs into dev and blocks stage and prod; Semgrep is the slow one and stays off dev. Run both on
+# dev before a promotion: Actions → CI → Run workflow.
 jobs:
   check:
-    name: check (format, lint, types, tests, build)
+    name: check
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -49,14 +49,34 @@ jobs:
           restore-keys: pnpm-store-${{ runner.os }}-
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      # Runs once the app exists (E-1 adds a "build" script).
-      - name: Build
-        run: if pnpm run | grep -q '^  build$'; then pnpm build; else echo "no build script yet"; fi
+      - run: pnpm build
 
-  # The repository's own rules in one job: content policy, secrets, workflow lint and the
+  # Playwright against the production build, at phone and desktop width.
+  e2e:
+    name: e2e (Playwright, phone and desktop)
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+
+  # The repository's own rules in one job: content policy, workflow lint and the
   # dev → stage → prod flow.
   policy:
-    name: policy (content, secrets, workflows, branch flow)
+    name: policy (content, workflows, branch flow)
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -82,9 +102,6 @@ jobs:
             range="$BEFORE..$AFTER"
           fi
           node scripts/check-content.ts range "$range"
-      - name: Secrets (gitleaks)
-        if: success() || failure()
-        run: gitleaks git --redact --no-banner
       - name: Workflows (actionlint)
         if: success() || failure()
         run: actionlint
@@ -102,12 +119,26 @@ jobs:
           fi
           echo "OK: $HEAD -> $BASE"
 
+  # Every commit in the history, so a secret removed later still fails the check.
+  secrets:
+    name: secrets (gitleaks)
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+      - run: gitleaks git --redact --no-banner
+
   # Static analysis of our own code (injection, XSS, unsafe patterns, secrets), then known
   # vulnerabilities in every locked dependency (accepted ones, each with a reason and an
   # expiry date, live in osv-scanner.toml).
   security:
     name: security (Semgrep, OSV-Scanner)
-    if: github.event.pull_request.draft != true && (github.event_name == 'workflow_dispatch' || (github.base_ref != 'dev' && github.ref != 'refs/heads/dev'))
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -115,7 +146,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      # Off on PRs into dev; manual runs on dev include it.
       - name: Semgrep
+        if: github.event_name == 'workflow_dispatch' || github.base_ref != 'dev'
         run: |
           docker run --rm -v "$PWD:/src" -w /src \
             semgrep/semgrep:1.181.0@sha256:81474464c1f07483ba0682a44787fd93c91397419762a04abe2bafaae396304b \
@@ -123,6 +156,11 @@ jobs:
               --config p/typescript --config p/react --config p/nextjs \
               --config p/owasp-top-ten --config p/secrets \
               --exclude node_modules --exclude fixtures .
+      # Warning only on dev; blocking on stage and prod.
       - name: OSV-Scanner on pnpm-lock.yaml
+        id: osv
         if: success() || failure()
+        continue-on-error: ${{ github.base_ref == 'dev' || github.ref == 'refs/heads/dev' }}
         run: osv-scanner scan source --lockfile pnpm-lock.yaml
+      - if: steps.osv.outcome == 'failure'
+        run: echo "::warning title=OSV-Scanner::Findings above. Warning only on dev; this blocks stage and prod."
