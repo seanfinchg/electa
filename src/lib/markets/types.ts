@@ -30,3 +30,10 @@ export type Market = {
   // Highest price first, ties by label.
   outcomes: readonly MarketOutcome[];
 };
+
+// One outcome's price over time, oldest first, as the source reports it.
+export type MarketPriceSeries = {
+  label: string;
+  party: Party | null;
+  points: readonly { at: string; price: number }[];
+};

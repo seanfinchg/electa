@@ -65,3 +65,17 @@ export const PolymarketEventsSchema = z.array(PolymarketEventSchema);
 
 export type PolymarketEvent = z.infer<typeof PolymarketEventSchema>;
 export type PolymarketMarket = z.infer<typeof PolymarketMarketSchema>;
+
+// Price history (GET https://data-api.polymarket.com/v2/prices-history?token_id=...), as observed
+// on 2026-12-18. The older CLOB history endpoint answers 410 Gone and isn't used.
+export const PolymarketPriceHistorySchema = z.looseObject({
+  data: z.array(
+    z.looseObject({
+      // Unix seconds at the start of the bucket; the last point is the current price.
+      timestamp: z.number().int().nonnegative(),
+      price: z.number().min(0).max(1),
+    }),
+  ),
+});
+
+export type PolymarketPriceHistory = z.infer<typeof PolymarketPriceHistorySchema>;

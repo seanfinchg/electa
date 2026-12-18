@@ -1,6 +1,10 @@
-import type { Market, MarketOutcome } from "@/lib/markets/types.ts";
+import type { Market, MarketOutcome, MarketPriceSeries } from "@/lib/markets/types.ts";
 import type { PolymarketMapping } from "@/lib/sources/polymarket/events.ts";
-import type { PolymarketEvent, PolymarketMarket } from "@/lib/sources/polymarket/schema.ts";
+import type {
+  PolymarketEvent,
+  PolymarketMarket,
+  PolymarketPriceHistory,
+} from "@/lib/sources/polymarket/schema.ts";
 import { POLYMARKET, polymarketEventUrl } from "@/lib/sources/polymarket/source.ts";
 
 export type MappedEvent = { ok: true; market: Market } | { ok: false; detail: string };
@@ -54,3 +58,15 @@ export const mapEvent = (event: PolymarketEvent, mapping: PolymarketMapping): Ma
     },
   };
 };
+
+// Daily prices for one outcome, oldest first.
+export const mapPriceHistory = (
+  history: PolymarketPriceHistory,
+  outcome: Pick<MarketOutcome, "label" | "party">,
+): MarketPriceSeries => ({
+  label: outcome.label,
+  party: outcome.party,
+  points: history.data
+    .toSorted((a, b) => a.timestamp - b.timestamp)
+    .map((point) => ({ at: new Date(point.timestamp * 1000).toISOString(), price: point.price })),
+});

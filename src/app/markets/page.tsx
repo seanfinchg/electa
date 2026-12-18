@@ -44,7 +44,7 @@ const MarketsPage = async () => {
 const Contest = ({ entry }: { entry: ContestMarkets }) => {
   const headingId = `contest-${entry.contest.id}`;
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3">
+    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-3">
       <h3 id={headingId} className="text-lg font-semibold text-ink">
         {entry.contest.name}
       </h3>
@@ -67,9 +67,13 @@ const ContestBody = ({ entry }: { entry: ContestMarkets }) => {
     </p>
   ) : (
     <ul className="grid gap-4">
-      {entry.markets.map((result) => (
-        <li key={result.source.id}>
-          <MarketCard result={result} />
+      {entry.markets.map((market) => (
+        <li key={market.result.source.id} className="min-w-0">
+          <MarketCard
+            id={`${entry.contest.id}-${market.result.source.id}`}
+            result={market.result}
+            history={market.history}
+          />
         </li>
       ))}
     </ul>

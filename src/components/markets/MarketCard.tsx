@@ -4,16 +4,26 @@ import {
   notShownNote,
   splitOutcomes,
 } from "@/components/markets/market-view.ts";
+import { MarketHistoryChart } from "@/components/markets/MarketHistoryChart.tsx";
 import { ShareBar } from "@/components/ui/ShareBar.tsx";
 import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { formatTimestamp } from "@/lib/format/as-of.ts";
-import type { Market } from "@/lib/markets/types.ts";
+import type { Market, MarketPriceSeries } from "@/lib/markets/types.ts";
 import type { SourceResult } from "@/lib/sources/fetch-source.ts";
 
 // One market from one source, with each outcome's price as the market reports it. Cards for the
 // same contest sit side by side; they are never averaged or ranked against each other.
-export const MarketCard = ({ result }: { result: SourceResult<Market> }) => {
+export const MarketCard = ({
+  id,
+  result,
+  history,
+}: {
+  // Unique on the page, for the chart's label.
+  id: string;
+  result: SourceResult<Market>;
+  history?: SourceResult<readonly MarketPriceSeries[]> | undefined;
+}) => {
   if (!result.ok) return <SourceUnavailable source={result.source} reason={result.reason} />;
   const market = result.data;
   const { shown, notShown } = splitOutcomes(market.outcomes);
@@ -50,6 +60,7 @@ export const MarketCard = ({ result }: { result: SourceResult<Market> }) => {
         Price of a &ldquo;yes&rdquo; contract as {market.source.name} shows it. Ordered by price,
         highest first. {note}
       </p>
+      {history === undefined ? null : <MarketHistoryChart id={`${id}-history`} result={history} />}
       <div className="flex flex-col gap-1">
         <a
           href={market.url}
