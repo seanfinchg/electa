@@ -1,3 +1,4 @@
+import { orderedCandidates } from "@/lib/races/candidate-order.ts";
 import type { Candidate, Race } from "@/lib/races/types.ts";
 
 // The numbers behind one race's count: votes counted, how much of the expected vote that is,
@@ -72,9 +73,9 @@ export const remainingVotes = (counted?: number, percentExpected?: number): Rema
   };
 };
 
-// The top two by votes (the adapter's stated order). No lead before anyone has a vote.
+// The top two in the stated candidate order. No lead before anyone has a vote.
 export const leadOf = <C extends Counted>(candidates: readonly C[]): Lead<C> | undefined => {
-  const [leader, runnerUp] = candidates.toSorted((a, b) => (b.votes ?? 0) - (a.votes ?? 0));
+  const [leader, runnerUp] = orderedCandidates(candidates);
   if (leader === undefined || runnerUp === undefined || (leader.votes ?? 0) === 0) return undefined;
   const points =
     leader.percent === undefined || runnerUp.percent === undefined

@@ -8,6 +8,7 @@ import {
 } from "@/components/races/count-chart.ts";
 import { formatLeadSize } from "@/lib/format/lead.ts";
 import { formatClock } from "@/lib/format/as-of.ts";
+import { compareNames } from "@/lib/races/candidate-order.ts";
 import type { Party } from "@/lib/races/types.ts";
 import type { CountPoint, LeaderChange } from "@/lib/results-history/series.ts";
 
@@ -124,7 +125,7 @@ type Contender = { name: string; party: Party };
 // The candidates to chart shares for: the top two in the latest recorded update.
 const contendersOf = (points: readonly CountPoint[]): Contender[] =>
   (points.at(-1)?.shares ?? [])
-    .toSorted((a, b) => (b.percent ?? 0) - (a.percent ?? 0))
+    .toSorted((a, b) => (b.percent ?? 0) - (a.percent ?? 0) || compareNames(a.name, b.name))
     .slice(0, 2)
     .map(({ name, party }) => ({ name, party }));
 

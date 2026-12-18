@@ -1,5 +1,6 @@
 import { isSenateSpecial, type ElectionId } from "@/lib/elections.ts";
 import { stateByPostal } from "@/lib/geo/states.ts";
+import { orderedCandidates } from "@/lib/races/candidate-order.ts";
 import {
   raceId,
   type Candidate,
@@ -58,7 +59,11 @@ const statusOf = (candidates: readonly CivicCandidate[]): RaceStatus => {
   }
   const advanced = candidates.filter((candidate) => candidate.advanced);
   if (advanced.length >= 2) {
-    return { kind: "runoff", between: advanced.map(toCandidate), caller: CIVIC_CALLER };
+    return {
+      kind: "runoff",
+      between: orderedCandidates(advanced).map(toCandidate),
+      caller: CIVIC_CALLER,
+    };
   }
   // Zero or several winners flagged: not something we can present as a call.
   return { kind: "not-called" };
@@ -77,9 +82,7 @@ const toRace = (regionKey: string, region: CivicRegion, options: MapOptions): Ra
     special: options.office === "senate" && isSenateSpecial(options.election, place.state),
     ...(place.district === undefined ? {} : { district: place.district }),
   };
-  const candidates = region.candidates
-    .toSorted((a, b) => (b.votes ?? 0) - (a.votes ?? 0))
-    .map(toCandidate);
+  const candidates = orderedCandidates(region.candidates.map(toCandidate));
   return {
     id: raceId(options.election, key),
     election: options.election,

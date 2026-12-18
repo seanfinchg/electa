@@ -1,6 +1,7 @@
 import { ELECTIONS, isSenateSpecial, type ElectionId } from "@/lib/elections.ts";
 import { hasAtLargeSeat, stateByName, stateByPostal } from "@/lib/geo/states.ts";
 import type { Poll, PollAnswer, PollPartisan } from "@/lib/polls/types.ts";
+import { compareNames } from "@/lib/races/candidate-order.ts";
 import { raceId, type Office, type RaceKey } from "@/lib/races/types.ts";
 import type { VoteHubPoll } from "@/lib/sources/votehub/schema.ts";
 
@@ -60,7 +61,7 @@ const toWebUrl = (url: string | null): string | undefined => {
 
 // Highest share first; equal shares by name, so no candidate is favoured by input order.
 export const byShare = (a: PollAnswer, b: PollAnswer): number =>
-  b.percent - a.percent || a.choice.localeCompare(b.choice);
+  b.percent - a.percent || compareNames(a.choice, b.choice);
 
 const toPoll = (row: VoteHubPoll, options: MapOptions): Poll | undefined => {
   const place = parseSubject(row.subject, options);
