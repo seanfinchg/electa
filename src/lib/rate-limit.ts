@@ -4,7 +4,7 @@
 // global limit; a global one needs a shared store (Netlify Blobs, Redis) behind the same
 // RateLimiter type (DECISIONS D-31).
 
-export type RateLimitResult = { ok: true } | { ok: false; retryAfterSeconds: number };
+type RateLimitResult = { ok: true } | { ok: false; retryAfterSeconds: number };
 
 type RateLimiterOptions = {
   limit: number;
