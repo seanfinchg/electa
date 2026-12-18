@@ -37,6 +37,11 @@ const SECTIONS = [
     body: "How each Senate, governor and House seat moved since its last election, back to 1982, with the method on the page.",
   },
   {
+    href: "/president",
+    title: "Presidential results",
+    body: "Every presidential election since 1976, state by state: the popular vote, margins and a map.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",

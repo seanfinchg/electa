@@ -8,7 +8,7 @@ export const HISTORY_OFFICES = ["senate", "house", "governor"] as const;
 const HistoryOfficeSchema = z.enum(HISTORY_OFFICES);
 export type HistoryOffice = z.infer<typeof HistoryOfficeSchema>;
 
-const DatasetIdSchema = z.enum(["medsl-senate", "cks-candidates"]);
+const DatasetIdSchema = z.enum(["medsl-senate", "cks-candidates", "medsl-president"]);
 export type DatasetId = z.infer<typeof DatasetIdSchema>;
 
 const PastCandidateSchema = z.object({

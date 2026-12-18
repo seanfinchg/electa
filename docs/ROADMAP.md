@@ -30,7 +30,7 @@ without asking anyone.
 | E-19 | done        | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6       |
 | E-20 | in-progress | P1       | Results history store: snapshot every refresh to chart the count       | E-4       |
 | E-21 | ready       | P1       | County-level results and maps (live where sources allow, history)      | E-6       |
-| E-22 | ready       | P1       | Presidential results by state and county, every election with data     | E-15      |
+| E-22 | done        | P1       | Presidential results by state and county, every election with data     | E-15      |
 | E-23 | done        | P1       | Shift views: swing maps, trends per state/county/district, turnout     | E-15      |
 | E-24 | ready       | P2       | Polls over time per race; averages (source or published method)        | E-9       |
 | E-25 | idea        | P2       | Forecasts and ratings over time (sources whose terms allow it)         | E-9       |
@@ -179,6 +179,11 @@ without asking anyone.
 
 - Every election with data, at the finest level available (county, district), with swing and
   trend views. Sources: MEDSL (CC0) first; others only with compatible licences.
+- E-22 shipped (D-39): `/president/<year>` (1976–2024) with the national popular vote (sum of
+  states), a state map and table, and `/president/state/<st>` for each state's history, from
+  MEDSL's U.S. President file (CC0). County results not built: MEDSL's county file needs a
+  guestbook form (like its House file, D-29). Electoral votes aren't derived (ME/NE districts,
+  faithless electors); the page links the National Archives count.
 - E-23 shipped (D-33): `/shifts/<office>/<year>` for Senate (1982–2024), governor and House
   (2008–2024), from the E-15 files: margin and shift per seat, a state map for Senate and
   governor, a text table, seats-moved counts and the median shift, method on the page. Not

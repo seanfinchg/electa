@@ -99,6 +99,10 @@ const StateOverview = async ({ state }: { state: StateInfo }) => {
           <h2 className="font-serif text-lg font-semibold text-ink">How seats shifted</h2>
           <p className="mt-1 text-sm text-muted">Each seat&apos;s margin against the last time.</p>
         </LinkCard>
+        <LinkCard href={`/president/state/${slug}`}>
+          <h2 className="font-serif text-lg font-semibold text-ink">Presidential results</h2>
+          <p className="mt-1 text-sm text-muted">The state&apos;s popular vote since 1976.</p>
+        </LinkCard>
       </nav>
 
       <section aria-labelledby="statewide-heading" className="flex flex-col gap-3">
