@@ -72,3 +72,13 @@ export const sortHubRows = (rows: readonly HubRow[], sort: HubSort): HubRow[] =>
 
 export const isHubSort = (value: unknown): value is HubSort =>
   HUB_SORTS.some((sort) => sort === value);
+
+// The oldest fetch time among the offices that loaded, so "as of" never overstates how fresh the
+// list is. Undefined when none loaded.
+export const oldestAsOf = (
+  results: readonly { ok: boolean; asOf?: string }[],
+): string | undefined =>
+  results
+    .flatMap((result) => (result.ok && result.asOf !== undefined ? [result.asOf] : []))
+    .toSorted()
+    .at(0);

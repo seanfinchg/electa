@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { MAP_OFFICES, OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
-import { hubRows } from "@/app/polls/hub.ts";
+import { hubRows, oldestAsOf } from "@/app/polls/hub.ts";
 import { PollsHubList } from "@/app/polls/PollsHubList.tsx";
 import { pollsHref } from "@/app/polls/polls-view.ts";
 import { PollAttribution } from "@/components/polls/PollAttribution.tsx";
@@ -29,11 +29,7 @@ const PollsPage = async () => {
     result.ok ? hubRows(office, groupByRace(result.data)) : [],
   );
   const failed = results.flatMap(({ result }) => (result.ok ? [] : [result]));
-  // The oldest fetch time, so "as of" never overstates how fresh the list is.
-  const asOf = results
-    .flatMap(({ result }) => (result.ok ? [result.asOf] : []))
-    .toSorted()
-    .at(0);
+  const asOf = oldestAsOf(results.map(({ result }) => result));
 
   return (
     <div className="flex flex-col gap-6">

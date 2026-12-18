@@ -68,6 +68,10 @@ export const PollsHubList = ({ rows }: { rows: readonly HubRow[] }) => {
                         </span>
                       </span>
                     ))}
+                    <span className="text-sm text-muted">
+                      {" "}
+                      (as of {formatShortDate(row.average.date)})
+                    </span>
                   </p>
                 )}
                 <p className="text-sm text-muted">

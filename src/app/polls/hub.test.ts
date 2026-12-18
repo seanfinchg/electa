@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { hubRows, isHubSort, sortHubRows, type HubRow } from "@/app/polls/hub.ts";
+import { hubRows, isHubSort, oldestAsOf, sortHubRows, type HubRow } from "@/app/polls/hub.ts";
 import type { PollRace } from "@/lib/polls/group.ts";
 import type { Poll } from "@/lib/polls/types.ts";
 
@@ -100,5 +100,21 @@ describe("isHubSort", () => {
   it("accepts only the known sorts", () => {
     expect(isHubSort("count")).toBe(true);
     expect(isHubSort("party")).toBe(false);
+  });
+});
+
+describe("oldestAsOf", () => {
+  it("takes the oldest fetch among sources that loaded", () => {
+    expect(
+      oldestAsOf([
+        { ok: true, asOf: "2026-12-18T10:00:00.000Z" },
+        { ok: false },
+        { ok: true, asOf: "2026-12-18T09:00:00.000Z" },
+      ]),
+    ).toBe("2026-12-18T09:00:00.000Z");
+  });
+
+  it("has no time when nothing loaded", () => {
+    expect(oldestAsOf([{ ok: false }])).toBeUndefined();
   });
 });
