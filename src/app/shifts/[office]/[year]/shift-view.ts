@@ -1,0 +1,128 @@
+import { stateByPostal } from "@/lib/geo/states.ts";
+import type { HistoryOffice } from "@/lib/history/schema.ts";
+import { seatSlug, seatTitle } from "@/lib/history/seat.ts";
+import { marginText, NOT_COMPARED_TEXT, shiftText, type SeatShift } from "@/lib/history/shift.ts";
+import type { LegendItem, ShapeStyle, Tone } from "@/lib/map/style.ts";
+
+// House first, like the results map; the Senate has the longest history.
+export const SHIFT_OFFICES = [
+  "house",
+  "senate",
+  "governor",
+] as const satisfies readonly HistoryOffice[];
+
+export const isShiftOffice = (value: string): value is HistoryOffice =>
+  SHIFT_OFFICES.some((office) => office === value);
+
+export const SHIFT_OFFICE_TITLE: Readonly<Record<HistoryOffice, string>> = {
+  house: "House",
+  senate: "Senate",
+  governor: "Governor",
+};
+
+// What each seat is compared with, stated on the page.
+export const COMPARED_WITH: Readonly<Record<HistoryOffice, string>> = {
+  senate:
+    "Each Senate seat is compared with the last regular election for the same seat, six years earlier.",
+  governor:
+    "Each governorship is compared with the state's previous regular election for governor.",
+  house:
+    "Each House district is compared with the election two years earlier, only when both were held on the same census's district lines.",
+};
+
+// Ten points or more is a large shift; the map shades it in the full party colour.
+const LARGE_SHIFT = 10;
+
+export type ShiftBucket = "dem" | "dem-soft" | "rep" | "rep-soft" | "no-change" | "not-compared";
+
+export const shiftBucket = (shift: SeatShift): ShiftBucket => {
+  const { comparison } = shift;
+  if (comparison.kind === "not-compared") return "not-compared";
+  if (Math.abs(comparison.shift) < 0.05) return "no-change";
+  if (comparison.shift > 0) return comparison.shift >= LARGE_SHIFT ? "dem" : "dem-soft";
+  return comparison.shift <= -LARGE_SHIFT ? "rep" : "rep-soft";
+};
+
+// Plain grey for no change, hatched grey for not compared; states with no election this year
+// take the map's lighter "no race" fill.
+const BUCKET_STYLE: Readonly<Record<ShiftBucket, { tone: Tone; label: string; hatched?: true }>> = {
+  dem: { tone: "dem", label: "10+ points toward Democrats" },
+  "dem-soft": { tone: "dem-soft", label: "Under 10 points toward Democrats" },
+  "no-change": { tone: "uncalled", label: "No change" },
+  "rep-soft": { tone: "rep-soft", label: "Under 10 points toward Republicans" },
+  rep: { tone: "rep", label: "10+ points toward Republicans" },
+  "not-compared": { tone: "uncalled", label: "Not compared", hatched: true },
+};
+
+const LEGEND_ORDER: readonly ShiftBucket[] = [
+  "dem",
+  "dem-soft",
+  "no-change",
+  "rep-soft",
+  "rep",
+  "not-compared",
+];
+
+export const shiftLegend = (shifts: readonly SeatShift[]): LegendItem[] => {
+  const buckets = shifts.map(shiftBucket);
+  return LEGEND_ORDER.flatMap((bucket) => {
+    const count = buckets.filter((each) => each === bucket).length;
+    if (count === 0) return [];
+    const { tone, label, hatched } = BUCKET_STYLE[bucket];
+    return [{ tone, label, count, ...(hatched === undefined ? {} : { hatched }) }];
+  });
+};
+
+// One sentence a screen reader hears for the seat, also shown when hovering on the map.
+export const shiftLabel = (shift: SeatShift, office: HistoryOffice): string => {
+  const name = office === "house" ? shift.seat : (stateByPostal(shift.seat)?.name ?? shift.seat);
+  const { comparison, previous } = shift;
+  if (comparison.kind === "not-compared")
+    return `${name}: not compared. ${NOT_COMPARED_TEXT[comparison.reason]}.`;
+  return `${name}: ${shiftText(comparison.shift)}, from ${marginText(comparison.fromMargin)} in ${previous?.year ?? "the last election"} to ${marginText(comparison.toMargin)}.`;
+};
+
+// A map style per state (statewide offices only), linking to the seat's history.
+export const shiftShapeStyles = (
+  shifts: readonly SeatShift[],
+  office: HistoryOffice,
+): Record<string, ShapeStyle & { href: string }> =>
+  Object.fromEntries(
+    shifts.map((shift) => {
+      const { tone, hatched } = BUCKET_STYLE[shiftBucket(shift)];
+      return [
+        shift.seat,
+        {
+          tone,
+          label: shiftLabel(shift, office),
+          href: historyLink(office, shift.seat),
+          ...(hatched === undefined ? {} : { pattern: "hatch" as const }),
+        },
+      ];
+    }),
+  );
+
+export const historyLink = (office: HistoryOffice, seat: string): string =>
+  `/races/history/${seatSlug(office, seat)}`;
+
+export const seatName = (office: HistoryOffice, seat: string): string => {
+  if (office !== "house") return stateByPostal(seat)?.name ?? seat;
+  return seatTitle({ office, state: seat.slice(0, 2), seat });
+};
+
+// The table's two margin cells: the last election's (with its year) and this one's. A dash
+// where there is nothing to show.
+export const rowMargins = (shift: SeatShift): { last: string; current: string } => {
+  const { comparison, previous } = shift;
+  if (comparison.kind === "compared") {
+    const year = previous === undefined ? "" : ` (${previous.year})`;
+    return {
+      last: `${marginText(comparison.fromMargin)}${year}`,
+      current: marginText(comparison.toMargin),
+    };
+  }
+  return {
+    last: "–",
+    current: comparison.currentMargin === undefined ? "–" : marginText(comparison.currentMargin),
+  };
+};

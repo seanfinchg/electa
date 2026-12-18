@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SeatSectionView } from "@/app/races/history/[seat]/SeatSectionView.tsx";
@@ -44,6 +45,12 @@ const INTRO: Readonly<Record<SeatRef["office"], string>> = {
     "House district lines are redrawn after every census, so the same district number covers a different area in each section below. States sometimes redraw between censuses too, by court order or new law; the source data doesn't record those changes, so they aren't marked.",
 };
 
+const SHIFTS_NOUN: Readonly<Record<SeatRef["office"], string>> = {
+  senate: "Senate",
+  governor: "governor",
+  house: "House",
+};
+
 const SeatHistoryPage = async ({ params }: { params: Promise<Params> }) => {
   const ref = parseSeatSlug((await params).seat);
   if (ref === undefined) notFound();
@@ -83,6 +90,12 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
           Candidates under 1% of the vote are summed into &quot;other candidates&quot;.
         </p>
         <DatasetCredit sources={sourcesOf(results)} />
+        <Link
+          href={`/shifts/${seatRef.office}`}
+          className="w-fit text-sm text-accent underline underline-offset-2"
+        >
+          How every {SHIFTS_NOUN[seatRef.office]} seat shifted, election by election
+        </Link>
       </header>
       {sections.map((section, index) => (
         <SeatSectionView

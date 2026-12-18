@@ -27,6 +27,11 @@ const SECTIONS = [
     body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
   },
   {
+    href: "/shifts/senate",
+    title: "How races shifted",
+    body: "How each Senate, governor and House seat moved since its last election, back to 1982, with the method on the page.",
+  },
+  {
     href: "/sources",
     title: "Where the data comes from",
     body: "Every number on Electa comes from a public source, credited where it appears.",
