@@ -42,6 +42,7 @@ without asking anyone.
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
+| E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 
 ## Acceptance criteria
 
@@ -215,3 +216,10 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   delegation by party, links to every seat's past results, how to vote, results and shifts.
 - Credits the datasets used; a failed history file says so instead of showing a blank.
 - Linked from the home page and every seat history page; `/vote` shares the state grid.
+
+### E-34 Seats that changed party
+
+- Each `/shifts/<office>/<year>` page lists the seats whose winning party differs from the
+  previous regular election, compared the same way as the shifts (D-32): counts by direction,
+  most first, and each seat linked to its history. House districts on new census lines don't
+  count as changing hands.
