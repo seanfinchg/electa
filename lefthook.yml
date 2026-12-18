@@ -25,6 +25,8 @@ commit-msg:
 
 pre-push:
   jobs:
+    - name: remote-hold
+      run: mise exec -- node scripts/check-remote-hold.ts
     - name: content-policy
       run: mise exec -- node scripts/check-content.ts push
       use_stdin: true

@@ -1,0 +1,81 @@
+import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
+import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
+import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
+import { MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
+
+// Every external source Electa reads, as shown on /sources. Keep in step with
+// docs/DATA-SOURCES.md: a source is added here when its adapter ships.
+export type SourceInfo = {
+  id: string;
+  name: string;
+  url: string;
+  provides: string;
+  attribution: string;
+};
+
+export const SOURCES: readonly SourceInfo[] = [
+  {
+    ...CIVICAPI,
+    provides:
+      "Live 2026 Senate and House results and race calls. civicAPI makes calls with its own decision desk and aggregates results from state election offices.",
+    attribution: "Results and calls from civicAPI (civicapi.org).",
+  },
+  {
+    ...VOTEHUB,
+    provides:
+      "Polls for 2026 Senate, governor and House races: pollster, sponsors, fieldwork dates, sample, population, each candidate's share and a link to the original release.",
+    attribution: "Polling data from VoteHub (votehub.com), licensed CC BY 4.0.",
+  },
+  {
+    id: MEDSL_SENATE.id,
+    name: MEDSL_SENATE.publisher,
+    url: MEDSL_SENATE.url,
+    provides: `Past Senate results, 1976–2004, on each seat's history page (${MEDSL_SENATE.title}, version ${MEDSL_SENATE.version}).`,
+    attribution: `${MEDSL_SENATE.publisher}, ${MEDSL_SENATE.title}, Harvard Dataverse (${MEDSL_SENATE.licence}).`,
+  },
+  {
+    id: CKS_CANDIDATES.id,
+    name: `${CKS_CANDIDATES.publisher}, ${CKS_CANDIDATES.title}`,
+    url: CKS_CANDIDATES.url,
+    provides: `Past House, Senate and governor results, 2006–2024, with each race's recorded winner (version ${CKS_CANDIDATES.version}).`,
+    attribution: `Jeremiah Cha, Shiro Kuriwaki and James M. Snyder, Jr., ${CKS_CANDIDATES.title}, Harvard Dataverse (${CKS_CANDIDATES.licence}).`,
+  },
+  {
+    id: "us-atlas",
+    name: "us-atlas (US Census Bureau boundaries)",
+    url: "https://github.com/topojson/us-atlas",
+    provides:
+      "State boundaries for the maps, from the Census Bureau's cartographic boundary files.",
+    attribution: "Map boundaries: US Census Bureau, via us-atlas (ISC licence).",
+  },
+  {
+    id: "state-election-offices",
+    name: "State election offices",
+    url: "https://www.usa.gov/state-election-office",
+    provides:
+      "Links to each state's own election office, voter registration and registration check pages on /vote. Electa links to them and doesn't copy their content.",
+    attribution:
+      "Links go to each state's official site; the date they were checked is shown on each state page.",
+  },
+  {
+    id: "usa-gov",
+    name: "USA.gov",
+    url: "https://www.usa.gov/voting",
+    provides: "Federal guidance on registering, voting by mail and voter ID, linked from /vote.",
+    attribution: "Links to USA.gov (US government).",
+  },
+  {
+    id: "nass-can-i-vote",
+    name: "Can I Vote (National Association of Secretaries of State)",
+    url: "https://www.nass.org/can-I-vote",
+    provides: "Official voter lookups for every state, linked from /vote.",
+    attribution: "Links to NASS Can I Vote.",
+  },
+  {
+    ...GOOGLE_CIVIC,
+    provides:
+      "Polling places, early voting sites and drop-off locations for an address, once the key is connected. Addresses aren't stored.",
+    attribution: "Polling place data from the Google Civic Information API.",
+  },
+];

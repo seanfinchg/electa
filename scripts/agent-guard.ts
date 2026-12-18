@@ -6,12 +6,13 @@
 //   - `gh pr merge` without a PR number or merge method, or on a PR whose base isn't dev
 //     (promotions into stage and prod are merged by Sean, by hand)
 //   - deleting the repo or a release, changing visibility, or editing repo secrets
+//   - while .remote-hold exists: anything that pushes or writes to GitHub
 // Exit 2 blocks the command and shows the reason to the agent. Best effort: a command hidden
 // in a wrapper (`bash -c`, `sudo`) isn't recognised; CI and branch rulesets still stop it.
 // Adapted from KashmirLivingArchive's scripts/agent-guard.ts.
 // Usage (from .claude/settings.json): node scripts/agent-guard.ts
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // What may come before the tool name: a subshell bracket, VAR=value assignments, PowerShell's `&`.
 const PREFIX = String.raw`^\s*\(?\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:&\s*)?`;
@@ -86,8 +87,19 @@ const mergeRefusal = (args: string): string | undefined => {
   return undefined;
 };
 
+// While .remote-hold exists nothing leaves the machine (docs/DECISIONS.md D-5).
+const REMOTE = new RegExp(
+  `${GIT}push\\b|${GH}(?:pr\\s+(?:create|merge|comment|review|edit|close|reopen)|repo\\s+(?:create|fork)|issue\\s+(?:create|edit|comment|close)|release|gist|api\\b.*(?:-X|--method)\\s*(?:POST|PUT|PATCH|DELETE))\\b`,
+  "i",
+);
+const remoteHeld = () =>
+  (process.env["ELECTA_GUARD_REMOTE_HOLD"] ?? (existsSync(".remote-hold") ? "1" : "0")) === "1";
+
 // Returns why a single command is refused, or undefined when it may run.
 const refusal = (part: string): string | undefined => {
+  if (remoteHeld() && REMOTE.test(part)) {
+    return "Blocked: remote hold. Nothing is pushed, created or opened on GitHub while .remote-hold exists; Sean lifts it.";
+  }
   if (FORCE_PUSH.test(part)) {
     return "Blocked: force-pushing is not allowed. Push new commits instead, or ask Sean to do it by hand.";
   }

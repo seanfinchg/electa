@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 
 // Runs the hook the way the editor does: hook JSON on stdin, exit 2 to block. The PR base is
 // faked so the tests never call GitHub.
-const guard = (command: string, prBase = "dev") => {
+const guard = (command: string, prBase = "dev", remoteHold = "0") => {
   const result = spawnSync(process.execPath, ["scripts/agent-guard.ts"], {
     input: JSON.stringify({ tool_input: { command } }),
     encoding: "utf8",
-    env: { ...process.env, ELECTA_GUARD_PR_BASE: prBase },
+    env: { ...process.env, ELECTA_GUARD_PR_BASE: prBase, ELECTA_GUARD_REMOTE_HOLD: remoteHold },
   });
   return { status: result.status, stderr: result.stderr };
 };
@@ -129,5 +129,20 @@ describe("agent-guard", () => {
       ],
       2,
     );
+  });
+
+  it("blocks everything that reaches GitHub while the remote hold is on", () => {
+    for (const command of [
+      "git push -u origin HEAD",
+      "gh pr create --base dev --fill",
+      "gh repo create seanfinchg/electa --private",
+      "gh api -X POST repos/o/r/labels",
+    ]) {
+      const { status, stderr } = guard(command, "dev", "1");
+      expect({ command, status }).toEqual({ command, status: 2 });
+      expect(stderr).toContain("remote hold");
+    }
+    expect(guard("git commit -m x", "dev", "1").status).toBe(0);
+    expect(guard("gh pr list", "dev", "1").status).toBe(0);
   });
 });

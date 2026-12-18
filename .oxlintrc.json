@@ -1,11 +1,19 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y", "nextjs", "vitest"],
   "categories": {
     "correctness": "error",
     "suspicious": "error"
   },
-  "ignorePatterns": ["node_modules/**", ".next/**", "dist/**", "coverage/**"],
+  "ignorePatterns": [
+    "node_modules/**",
+    ".next/**",
+    "dist/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
+    "next-env.d.ts"
+  ],
   "rules": {
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
@@ -24,18 +32,52 @@
     "typescript/prefer-nullish-coalescing": "error",
     "eqeqeq": "error",
     "no-console": "error",
-    "no-warning-comments": ["error", { "terms": ["todo", "fixme", "xxx", "hack"] }],
+    "no-warning-comments": [
+      "error",
+      {
+        "terms": ["todo", "fixme", "xxx", "hack"]
+      }
+    ],
     "max-params": ["error", 4],
     "max-depth": ["error", 3],
     "no-nested-ternary": "error",
-    "func-style": ["warn", "expression"],
+    "func-style": ["error", "expression"],
     "unicorn/prefer-node-protocol": "error",
-    "vitest/expect-expect": ["error", { "assertFunctionNames": ["expect", "expectStatus"] }]
+    "vitest/expect-expect": [
+      "error",
+      {
+        "assertFunctionNames": ["expect", "expectStatus"]
+      }
+    ],
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "server-only"]
+      }
+    ]
   },
   "overrides": [
     {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
-      "rules": { "typescript/no-unsafe-type-assertion": "off" }
+      "rules": {
+        "typescript/no-unsafe-type-assertion": "off"
+      }
+    },
+    {
+      "files": [
+        "src/app/**/page.tsx",
+        "src/app/**/layout.tsx",
+        "src/app/**/not-found.tsx",
+        "src/app/**/error.tsx",
+        "*.config.ts",
+        "*.config.mjs"
+      ],
+      "rules": {
+        "import/no-default-export": "off"
+      }
     }
   ]
 }

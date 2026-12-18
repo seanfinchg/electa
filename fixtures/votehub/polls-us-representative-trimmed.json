@@ -1,0 +1,184 @@
+[
+  {
+    "id": "us-202the4a3fa27d",
+    "poll_type": "us-representative",
+    "sample_size": 610,
+    "population": "lv",
+    "url": "https://www.nytimes.com/interactive/2026/11/01/polls/times-siena-ak-poll-toplines.html",
+    "created_at": "2026-11-02",
+    "start_date": "2026-10-23",
+    "end_date": "2026-10-30",
+    "pollster": "The New York Times/Siena University",
+    "answers": [
+      {
+        "choice": "Nick Begich",
+        "pct": 52
+      },
+      {
+        "choice": "Bill Hill",
+        "pct": 48
+      }
+    ],
+    "seat_name": "AK-01",
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 AK-01"
+  },
+  {
+    "id": "us-202dat9dd2bb5f",
+    "poll_type": "us-representative",
+    "sample_size": 659,
+    "population": "lv",
+    "url": "https://www.dataforprogress.org/blog/2026/10/20/every-statewide-race-in-alaska-is-close-as-7-in-10-voters-worry-about-affording-gas-and-food",
+    "created_at": "2026-10-21",
+    "start_date": "2026-10-08",
+    "end_date": "2026-10-16",
+    "pollster": "Data for Progress",
+    "answers": [
+      {
+        "choice": "Nick Begich",
+        "pct": 51
+      },
+      {
+        "choice": "Bill Hill",
+        "pct": 49
+      }
+    ],
+    "seat_name": "AK-01",
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 AK-01"
+  },
+  {
+    "id": "us-202fab0388654c",
+    "poll_type": "us-representative",
+    "sample_size": 800,
+    "population": "lv",
+    "url": "https://www.aarp.org/pri/topics/voter-research/politics/2026-midterm-election-poll-alaska/",
+    "created_at": "2026-09-17",
+    "start_date": "2026-09-08",
+    "end_date": "2026-09-11",
+    "pollster": "Fabrizio, Lee & Associates/Impact Research",
+    "answers": [
+      {
+        "choice": "Nick Begich",
+        "pct": 57
+      },
+      {
+        "choice": "Bill Hill",
+        "pct": 43
+      }
+    ],
+    "seat_name": "AK-01",
+    "sponsors": ["AARP"],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 AK-01"
+  },
+  {
+    "id": "us-202muhc58c523b",
+    "poll_type": "us-representative",
+    "sample_size": 529,
+    "population": "lv",
+    "url": "https://www.muhlenberg.edu/muhlenberg-now/pa-7th-congressional-survey-october-2026/",
+    "created_at": "2026-10-29",
+    "start_date": "2026-10-06",
+    "end_date": "2026-10-15",
+    "pollster": "Muhlenberg College Institute of Public Opinion",
+    "answers": [
+      {
+        "choice": "Ryan Mackenzie",
+        "pct": 43
+      },
+      {
+        "choice": "Bob Brooks",
+        "pct": 49
+      }
+    ],
+    "seat_name": "PA-07",
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 PA-07"
+  },
+  {
+    "id": "us-202fraa24d50e1",
+    "poll_type": "us-representative",
+    "sample_size": 357,
+    "population": "rv",
+    "url": "https://www.fandmpoll.org/franklin-marshall-college-poll-release-pa-7th-and-10th-congressional-districts-september-2026/?ref=franklin-marshall-college-poll-newsletter",
+    "created_at": "2026-09-24",
+    "start_date": "2026-09-09",
+    "end_date": "2026-09-20",
+    "pollster": "Franklin & Marshall College",
+    "answers": [
+      {
+        "choice": "Ryan Mackenzie",
+        "pct": 40
+      },
+      {
+        "choice": "Bob Brooks",
+        "pct": 45
+      }
+    ],
+    "seat_name": "PA-07",
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 PA-07"
+  },
+  {
+    "id": "us-202unia06f3a9e",
+    "poll_type": "us-representative",
+    "sample_size": 802,
+    "population": "lv",
+    "url": "https://scholars.unh.edu/survey_center_polls/1013/",
+    "created_at": "2026-11-02",
+    "start_date": "2026-10-27",
+    "end_date": "2026-10-31",
+    "pollster": "University of New Hampshire",
+    "answers": [
+      {
+        "choice": "Paul LePage",
+        "pct": 52
+      },
+      {
+        "choice": "Matt Dunlap",
+        "pct": 47
+      }
+    ],
+    "seat_name": "ME-02",
+    "sponsors": [],
+    "internal": false,
+    "partisan": null,
+    "subject": "2026 ME-02"
+  },
+  {
+    "id": "us-202co/80d6fc29",
+    "poll_type": "us-representative",
+    "sample_size": 918,
+    "population": "lv",
+    "url": "https://www.politico.com/news/2026/05/08/gop-polls-show-they-have-a-shot-at-flipping-house-dem-districts-trump-won-00910791",
+    "created_at": "2026-06-19",
+    "start_date": "2026-04-25",
+    "end_date": "2026-04-29",
+    "pollster": "co/efficient",
+    "answers": [
+      {
+        "choice": "Matt Dunlap",
+        "pct": 40
+      },
+      {
+        "choice": "Paul LePage",
+        "pct": 50
+      }
+    ],
+    "seat_name": "ME-02",
+    "sponsors": ["NRCC"],
+    "internal": false,
+    "partisan": "REP",
+    "subject": "2026 ME-02"
+  }
+]

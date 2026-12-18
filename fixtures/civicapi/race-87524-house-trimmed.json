@@ -1,0 +1,512 @@
+{
+  "election_name": "United States House of Representatives",
+  "election_type": "House of Representatives",
+  "election_scope": "General",
+  "election_date": "2026-11-03T05:00:00.000Z",
+  "country": "US",
+  "province": "US",
+  "district": null,
+  "municipality": null,
+  "polls_open": null,
+  "polls_close": null,
+  "is_disputed": false,
+  "has_map": false,
+  "registered_voters": 217223010,
+  "percent_reporting": 73.05,
+  "test_data": false,
+  "last_updated": "2026-11-04T04:46:07.377Z",
+  "round": 1,
+  "candidates": [
+    {
+      "name": "Democrats",
+      "candidate_id": 221370,
+      "party": "Democratic",
+      "incumbent": false,
+      "major_candidate": true,
+      "winner": false,
+      "advanced": false,
+      "color": "#4874a3",
+      "votes": 51913830,
+      "seats": 145,
+      "percent": 55.3
+    },
+    {
+      "name": "Republicans",
+      "candidate_id": 221386,
+      "party": "Republican",
+      "incumbent": false,
+      "major_candidate": true,
+      "winner": false,
+      "advanced": false,
+      "color": "#c6606b",
+      "votes": 40776364,
+      "seats": 100,
+      "percent": 43.44
+    },
+    {
+      "name": "Independent",
+      "candidate_id": 221374,
+      "party": "Independent",
+      "incumbent": false,
+      "major_candidate": true,
+      "winner": false,
+      "advanced": false,
+      "color": "#63c660",
+      "votes": 506393,
+      "seats": 0,
+      "percent": 0.54
+    }
+  ],
+  "region_results": {
+    "ak-al": {
+      "name": "Alaska's At-large Congressional District",
+      "type": "Congressional District",
+      "fill": "#404040",
+      "election_id": 86915,
+      "percent_reporting": 0,
+      "candidates": [
+        {
+          "name": "Nick Begich III",
+          "candidate_id": 219754,
+          "party": "Republican",
+          "votes": 0,
+          "percent": 0,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": true,
+          "major_candidate": false
+        },
+        {
+          "name": "Eric Hafner",
+          "candidate_id": 219755,
+          "party": "Democratic",
+          "votes": 0,
+          "percent": 0,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        },
+        {
+          "name": "Bill Hill",
+          "candidate_id": 219757,
+          "party": "Nonpartisan",
+          "votes": 0,
+          "percent": 0,
+          "color": "#9A36FF",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        },
+        {
+          "name": "James C. \"Jim\" McDermott",
+          "candidate_id": 219756,
+          "party": "Libertarian",
+          "votes": 0,
+          "percent": 0,
+          "color": "#d4c029",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        }
+      ]
+    },
+    "al-01": {
+      "name": "Alabama's 1st Congressional District",
+      "type": "Congressional District",
+      "fill": "#c6606b",
+      "election_id": 86900,
+      "percent_reporting": 69.24,
+      "candidates": [
+        {
+          "name": "Jerry Carl",
+          "candidate_id": 219724,
+          "party": "Republican",
+          "votes": 92668,
+          "percent": 54.47,
+          "color": "#c6606b",
+          "winner": true,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Clyde Jones",
+          "candidate_id": 219725,
+          "party": "Democratic",
+          "votes": 77457,
+          "percent": 45.53,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        }
+      ]
+    },
+    "al-02": {
+      "name": "Alabama's 2nd Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 86901,
+      "percent_reporting": 93.53,
+      "candidates": [
+        {
+          "name": "Shomari Figures",
+          "candidate_id": 219726,
+          "party": "Democratic",
+          "votes": 126055,
+          "percent": 54.46,
+          "color": "#4874a3",
+          "winner": true,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Rhett Marques",
+          "candidate_id": 219727,
+          "party": "Republican",
+          "votes": 105416,
+          "percent": 45.54,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        }
+      ]
+    },
+    "pa-07": {
+      "name": "Pennsylvania's 7th Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 87382,
+      "percent_reporting": 80.67,
+      "candidates": [
+        {
+          "name": "Bob Brooks",
+          "candidate_id": 221027,
+          "party": "Democratic",
+          "votes": 160625,
+          "percent": 55.82,
+          "color": "#4874a3",
+          "winner": true,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Ryan Mackenzie",
+          "candidate_id": 221028,
+          "party": "Republican",
+          "votes": 127117,
+          "percent": 44.18,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        }
+      ]
+    },
+    "pa-08": {
+      "name": "Pennsylvania's 8th Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 87383,
+      "percent_reporting": 78.57,
+      "candidates": [
+        {
+          "name": "Paige Cognetti",
+          "candidate_id": 221029,
+          "party": "Democratic",
+          "votes": 152583,
+          "percent": 54.37,
+          "color": "#4874a3",
+          "winner": true,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Rob Bresnahan",
+          "candidate_id": 221030,
+          "party": "Republican",
+          "votes": 128081,
+          "percent": 45.63,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        }
+      ]
+    },
+    "ny-17": {
+      "name": "New York's 17th Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 87319,
+      "percent_reporting": 99,
+      "candidates": [
+        {
+          "name": "Cait Conley",
+          "candidate_id": 220870,
+          "party": "Democratic",
+          "votes": 251988,
+          "percent": 52.31,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Mike Lawler",
+          "candidate_id": 220871,
+          "party": "Republican",
+          "votes": 229240,
+          "percent": 47.59,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Write-in",
+          "candidate_id": 45131921,
+          "party": "Nonpartisan",
+          "votes": 516,
+          "percent": 0.11,
+          "color": "#9A36FF",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        }
+      ]
+    },
+    "ca-13": {
+      "name": "California's 13th Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 86961,
+      "percent_reporting": 23.48,
+      "candidates": [
+        {
+          "name": "Adam Gray",
+          "candidate_id": 219875,
+          "party": "Democratic",
+          "votes": 35166,
+          "percent": 59.29,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Kevin Lincoln",
+          "candidate_id": 219876,
+          "party": "Republican",
+          "votes": 24144,
+          "percent": 40.71,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        }
+      ]
+    },
+    "az-06": {
+      "name": "Arizona's 6th Congressional District",
+      "type": "Congressional District",
+      "fill": "#4874a3",
+      "election_id": 86922,
+      "percent_reporting": 69.41,
+      "candidates": [
+        {
+          "name": "JoAnna Mendoza",
+          "candidate_id": 219782,
+          "party": "Democratic",
+          "votes": 139304,
+          "percent": 56.68,
+          "color": "#4874a3",
+          "winner": true,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Juan Ciscomani",
+          "candidate_id": 219783,
+          "party": "Republican",
+          "votes": 101521,
+          "percent": 41.3,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Jereme Peters",
+          "candidate_id": 219785,
+          "party": "Libertarian",
+          "votes": 2732,
+          "percent": 1.11,
+          "color": "#d4c029",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        },
+        {
+          "name": "Gary Swing",
+          "candidate_id": 219784,
+          "party": "Green",
+          "votes": 2022,
+          "percent": 0.82,
+          "color": "#09ad00",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        },
+        {
+          "name": "Write-in",
+          "candidate_id": 45123380,
+          "party": "Nonpartisan",
+          "votes": 177,
+          "percent": 0.07,
+          "color": "#9A36FF",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        },
+        {
+          "name": "Michael Dorland",
+          "candidate_id": 219786,
+          "party": "Independent",
+          "votes": 30,
+          "percent": 0.01,
+          "color": "#63c660",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        }
+      ]
+    },
+    "wy-al": {
+      "name": "Wyoming's At-large Congressional District",
+      "type": "Congressional District",
+      "fill": "#c6606b",
+      "election_id": 87495,
+      "percent_reporting": 51.89,
+      "candidates": [
+        {
+          "name": "Chuck Gray",
+          "candidate_id": 221288,
+          "party": "Republican",
+          "votes": 64628,
+          "percent": 57.14,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Lisa F. Kinney",
+          "candidate_id": 221289,
+          "party": "Democratic",
+          "votes": 34480,
+          "percent": 30.48,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Shawn Johnson",
+          "candidate_id": 45344683,
+          "party": "Libertarian",
+          "votes": 8908,
+          "percent": 7.88,
+          "color": "#d4c029",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Jeffrey Haggit",
+          "candidate_id": 45344684,
+          "party": "Constitution",
+          "votes": 5090,
+          "percent": 4.5,
+          "color": "#808080",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        }
+      ]
+    },
+    "me-02": {
+      "name": "Maine's 2nd Congressional District",
+      "type": "Congressional District",
+      "fill": "#c6606b",
+      "election_id": 87187,
+      "percent_reporting": 52.13,
+      "candidates": [
+        {
+          "name": "Paul LePage",
+          "candidate_id": 220469,
+          "party": "Republican",
+          "votes": 96563,
+          "percent": 52.01,
+          "color": "#c6606b",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Matthew Dunlap",
+          "candidate_id": 220468,
+          "party": "Democratic",
+          "votes": 88977,
+          "percent": 47.93,
+          "color": "#4874a3",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": true
+        },
+        {
+          "name": "Write-in",
+          "candidate_id": 22495314,
+          "party": "Nonpartisan",
+          "votes": 105,
+          "percent": 0.06,
+          "color": "#9A36FF",
+          "winner": false,
+          "advanced": false,
+          "incumbent": false,
+          "major_candidate": false
+        }
+      ]
+    }
+  }
+}
