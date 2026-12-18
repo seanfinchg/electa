@@ -4,9 +4,12 @@ import { notFound } from "next/navigation";
 
 import {
   COMPARED_WITH,
+  flipLabel,
+  flipSummary,
   historyLink,
   isShiftOffice,
   medianSentence,
+  orderFlips,
   rowMargins,
   seatName,
   SHIFT_OFFICE_TITLE,
@@ -25,6 +28,7 @@ import type { HistoryOffice } from "@/lib/history/schema.ts";
 import {
   NOT_COMPARED_TEXT,
   officeShifts,
+  partyFlips,
   shiftText,
   shiftYears,
   summarizeShifts,
@@ -82,6 +86,7 @@ const OfficeShifts = async ({ office, year }: { office: HistoryOffice; year: num
   if (!years.includes(year)) notFound();
   const shifts = officeShifts(history.seats, office, year);
   const summary = summarizeShifts(shifts);
+  const flips = partyFlips(shifts);
   const title = `How ${SHIFT_OFFICE_TITLE[office]} races shifted in ${year}`;
   const used = shifts.flatMap((shift) =>
     shift.previous === undefined ? [shift.current] : [shift.current, shift.previous],
@@ -128,6 +133,31 @@ const OfficeShifts = async ({ office, year }: { office: HistoryOffice; year: num
           The middle seat is the median of the compared seats, each counted once, not weighted by
           votes.
         </p>
+      </section>
+
+      <section aria-labelledby="flips-heading" className="flex flex-col gap-2">
+        <h2 id="flips-heading" className="text-xl font-semibold text-ink">
+          Seats that changed party
+        </h2>
+        <p className="text-ink">{flipSummary(flips)}</p>
+        <p className="text-sm text-muted">
+          The winner&apos;s party against the seat&apos;s previous regular election, compared the
+          same way as the shifts. In order of {office === "house" ? "district" : "state"}.
+        </p>
+        {flips.length > 0 && (
+          <ul className="flex flex-col gap-1 text-sm">
+            {orderFlips(flips, office).map((flip) => (
+              <li key={flip.seat}>
+                <Link
+                  href={historyLink(office, flip.seat)}
+                  className="flex min-h-11 items-center text-accent underline underline-offset-2"
+                >
+                  {flipLabel(flip, office)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {office === "house" ? (

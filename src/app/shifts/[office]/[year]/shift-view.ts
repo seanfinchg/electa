@@ -1,8 +1,15 @@
 import { stateByPostal } from "@/lib/geo/states.ts";
 import type { HistoryOffice } from "@/lib/history/schema.ts";
 import { seatSlug, seatTitle } from "@/lib/history/seat.ts";
-import { marginText, NOT_COMPARED_TEXT, shiftText, type SeatShift } from "@/lib/history/shift.ts";
+import {
+  marginText,
+  NOT_COMPARED_TEXT,
+  shiftText,
+  type PartyFlip,
+  type SeatShift,
+} from "@/lib/history/shift.ts";
 import type { LegendItem, ShapeStyle, Tone } from "@/lib/map/style.ts";
+import type { Party } from "@/lib/races/types.ts";
 
 // House first, like the results map; the Senate has the longest history.
 export const SHIFT_OFFICES = [
@@ -142,3 +149,35 @@ export const tableOrder = (shifts: readonly SeatShift[], office: HistoryOffice):
   office === "house"
     ? [...shifts]
     : shifts.toSorted((a, b) => seatName(office, a.seat).localeCompare(seatName(office, b.seat)));
+
+const PARTY_NAME: Readonly<Record<Party, string>> = {
+  democratic: "Democratic",
+  republican: "Republican",
+  independent: "independent",
+  other: "other party",
+};
+
+// "2 seats changed party: 2 from Democratic to Republican." Directions with the most seats first,
+// then alphabetical, so neither party is always listed first.
+export const flipSummary = (flips: readonly PartyFlip[]): string => {
+  if (flips.length === 0) return "No seat changed party.";
+  const counts = new Map<string, number>();
+  for (const flip of flips) {
+    const key = `from ${PARTY_NAME[flip.from]} to ${PARTY_NAME[flip.to]}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const parts = [...counts.entries()]
+    .toSorted(([a, x], [b, y]) => y - x || a.localeCompare(b))
+    .map(([direction, count]) => `${count} ${direction}`);
+  return `${flips.length} ${flips.length === 1 ? "seat" : "seats"} changed party: ${parts.join(", ")}.`;
+};
+
+// "Arizona: Republican to Democratic (previous election 2014)".
+export const flipLabel = (flip: PartyFlip, office: HistoryOffice): string =>
+  `${seatName(office, flip.seat)}: ${PARTY_NAME[flip.from]} to ${PARTY_NAME[flip.to]} (previous election ${flip.previousYear})`;
+
+// Statewide flips by state name; House flips stay in state and district order.
+export const orderFlips = (flips: readonly PartyFlip[], office: HistoryOffice): PartyFlip[] =>
+  office === "house"
+    ? [...flips]
+    : flips.toSorted((a, b) => seatName(office, a.seat).localeCompare(seatName(office, b.seat)));

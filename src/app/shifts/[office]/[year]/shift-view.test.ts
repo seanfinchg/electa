@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  flipLabel,
+  flipSummary,
   historyLink,
   isShiftOffice,
+  orderFlips,
   medianSentence,
   rowMargins,
   seatName,
@@ -149,5 +152,50 @@ describe("tableOrder", () => {
   it("keeps House districts in seat order", () => {
     const order = tableOrder([compared("MO-01", 1), compared("MS-01", 1)], "house");
     expect(order.map((shift) => shift.seat)).toEqual(["MO-01", "MS-01"]);
+  });
+});
+
+describe("flipSummary", () => {
+  it("counts flips by direction, most first", () => {
+    expect(
+      flipSummary([
+        { seat: "AZ", from: "republican", to: "democratic", previousYear: 2014 },
+        { seat: "OH", from: "democratic", to: "republican", previousYear: 2018 },
+        { seat: "MT", from: "democratic", to: "republican", previousYear: 2018 },
+      ]),
+    ).toBe(
+      "3 seats changed party: 2 from Democratic to Republican, 1 from Republican to Democratic.",
+    );
+  });
+
+  it("says when no seat changed party", () => {
+    expect(flipSummary([])).toBe("No seat changed party.");
+  });
+});
+
+describe("flipLabel", () => {
+  it("names the seat, both parties and the previous election", () => {
+    expect(
+      flipLabel(
+        { seat: "AZ", from: "republican", to: "democratic", previousYear: 2014 },
+        "governor",
+      ),
+    ).toBe("Arizona: Republican to Democratic (previous election 2014)");
+  });
+});
+
+const flip = (seat: string) => ({
+  seat,
+  from: "democratic" as const,
+  to: "republican" as const,
+  previousYear: 2018,
+});
+
+describe("orderFlips", () => {
+  it("sorts statewide flips by state name", () => {
+    expect(orderFlips([flip("MO"), flip("MS")], "senate").map((each) => each.seat)).toEqual([
+      "MS",
+      "MO",
+    ]);
   });
 });
