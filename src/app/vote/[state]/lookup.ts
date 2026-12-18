@@ -21,9 +21,16 @@ export type LookupState =
   | { status: "idle" }
   | { status: "invalid" }
   | { status: "found"; address: string; info: VoterInfo; asOf: string; source: SourceMeta }
-  | { status: "unavailable"; address: string; reason: UnavailableReason; source: SourceMeta };
+  | { status: "unavailable"; address: string; reason: UnavailableReason; source: SourceMeta }
+  | { status: "rate-limited"; address: string; retryAfterSeconds: number };
 
 export const IDLE: LookupState = { status: "idle" };
+
+// What a visitor who has looked up too many addresses is told, in whole minutes.
+export const rateLimitText = (retryAfterSeconds: number): string => {
+  const minutes = Math.max(Math.ceil(retryAfterSeconds / 60), 1);
+  return `You've looked up several addresses in a short time. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}, or use the official links above.`;
+};
 
 // The failure detail stays on the server; the visitor sees the source and the reason only.
 export const toLookupState = (address: string, result: SourceResult<VoterInfo>): LookupState =>

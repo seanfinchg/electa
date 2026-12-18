@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseAddress, toLookupState } from "@/app/vote/[state]/lookup.ts";
+import { parseAddress, rateLimitText, toLookupState } from "@/app/vote/[state]/lookup.ts";
 import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 
 describe("parseAddress", () => {
@@ -46,5 +46,12 @@ describe("toLookupState", () => {
       reason: "http",
       source: GOOGLE_CIVIC,
     });
+  });
+});
+
+describe("rateLimitText", () => {
+  it("tells the visitor how many whole minutes to wait", () => {
+    expect(rateLimitText(61)).toContain("Try again in 2 minutes");
+    expect(rateLimitText(5)).toContain("Try again in 1 minute,");
   });
 });
