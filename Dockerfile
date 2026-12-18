@@ -1,6 +1,6 @@
 # Production image for Coolify. Multi-stage: deps → build → minimal runner (Next standalone).
 # Node must match mise.toml (scripts/check-versions.ts enforces it).
-FROM node:24.22.2-trixie-slim AS base
+FROM node:24.24.0-trixie-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
