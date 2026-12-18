@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1360165",
+    "slug": "2027-mississippi-governor-election-winner",
+    "title": "2027 Mississippi Governor Election Winner",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2027-11-03T03:59:00Z",
+    "volume": 16368.063857,
+    "markets": [
+      {
+        "id": "6947989",
+        "question": "Will the Democrats win the Mississippi governor race in 2027?",
+        "slug": "will-the-democrats-win-the-mississippi-governor-race-in-2027",
+        "groupItemTitle": "Democratic Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.385\", \"0.615\"]",
+        "lastTradePrice": 0.39,
+        "bestBid": 0.38,
+        "bestAsk": 0.39,
+        "volume": "8807.620633",
+        "clobTokenIds": "[\"16218585177936098095969013593913975375390560227163967163388392465900697939882\", \"87969542282721310216868950084588307997386103822752370235303743575395740332060\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6947990",
+        "question": "Will the Republicans win the Mississippi governor race in 2027?",
+        "slug": "will-the-republicans-win-the-mississippi-governor-race-in-2027",
+        "groupItemTitle": "Republican Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.605\", \"0.395\"]",
+        "lastTradePrice": 0.6,
+        "bestBid": 0.6,
+        "bestAsk": 0.61,
+        "volume": "7560.443224",
+        "clobTokenIds": "[\"83899587803970351991702910078326600180904843698421349903534096164951261718433\", \"14672766781164862870195655772509678500217165003481826381333775244863333887259\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6947991",
+        "question": "Will Option A win the Mississippi governor race in 2027?",
+        "slug": "will-option-a-win-the-mississippi-governor-race-in-2027",
+        "groupItemTitle": "Option A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"3178097193934795651480250814206323280141403600360043297445974756549145352294\", \"53914904908034720631233745699695661942774451499103696077527541479539079579666\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:44.329332Z"
+      },
+      {
+        "id": "6947992",
+        "question": "Will Option B win the Mississippi governor race in 2027?",
+        "slug": "will-option-b-win-the-mississippi-governor-race-in-2027",
+        "groupItemTitle": "Option B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"53455449677437318419915235032495041536348924317736081759989324030137991481691\", \"103400834352339248684182532830830569277728949207049513153704370487309400197774\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:44.326757Z"
+      }
+    ]
+  }
+]
