@@ -46,9 +46,10 @@ describe("scanText", () => {
 const SCRIPT = fileURLToPath(new URL("check-content.ts", import.meta.url));
 // Inside a git hook, GIT_DIR, GIT_INDEX_FILE and friends point at the real repo; without
 // dropping them the scratch commit lands on the branch being committed or pushed.
-const cleanEnv = Object.fromEntries(
-  Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")),
-);
+const cleanEnv: NodeJS.ProcessEnv = { ...process.env };
+for (const key of Object.keys(cleanEnv)) {
+  if (key.startsWith("GIT_")) Reflect.deleteProperty(cleanEnv, key);
+}
 const scratchRepo = () => {
   const dir = mkdtempSync(join(tmpdir(), "electa-push-"));
   const git = (...args: string[]) =>
