@@ -53,8 +53,10 @@ export const civicRaces = async (
   // The source's own update time, not ours: it's what the "as of" should say.
   const asOf = result.data.last_updated;
   // Every fresh read is kept, so race pages can chart the count and the dashboard can say when
-  // each call first appeared (E-20).
-  await recordResults({ election, office, races, asOf });
+  // each call first appeared (E-20). Not awaited: writing ~435 House snapshots took over two
+  // minutes during a build, past Next.js's limit for a "use cache" prerender, and a page should
+  // never wait on the store. recordResults logs its own failures and never rejects.
+  void recordResults({ election, office, races, asOf });
   return {
     ok: true,
     data: { races, seats: mapSeats(result.data) },
