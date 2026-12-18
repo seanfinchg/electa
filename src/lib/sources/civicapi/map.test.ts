@@ -172,3 +172,34 @@ describe("mapSeats", () => {
     ]);
   });
 });
+
+const withPennsylvania = (pennsylvania: unknown) => ({
+  election_name: "Synthetic",
+  election_date: "2026-11-03",
+  last_updated: "2026-11-04T05:00:00Z",
+  region_results: {
+    oh: { name: "Ohio", candidates: [{ name: "A. Doe", party: "Democratic", votes: 10 }] },
+    pa: pennsylvania,
+  },
+});
+
+describe("CivicRaceSchema with a malformed region", () => {
+  it("skips and names the bad region, and still maps every other race", () => {
+    const parsed = CivicRaceSchema.parse(
+      withPennsylvania({
+        name: "Pennsylvania",
+        candidates: [{ name: "B", party: "Other", percent: 150 }],
+      }),
+    );
+    expect(parsed.skippedRegions).toEqual(["pa"]);
+    const races = mapAggregateRace(parsed, { office: "senate", election: "2026-general" });
+    expect(races.map((race) => race.key.state)).toEqual(["OH"]);
+  });
+
+  it("skips nothing when every region is well formed", () => {
+    const parsed = CivicRaceSchema.parse(
+      withPennsylvania({ name: "Pennsylvania", candidates: [] }),
+    );
+    expect(parsed.skippedRegions).toEqual([]);
+  });
+});
