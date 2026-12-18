@@ -178,7 +178,7 @@ without asking anyone.
 
 - Every election with data, at the finest level available (county, district), with swing and
   trend views. Sources: MEDSL (CC0) first; others only with compatible licences.
-- E-23 shipped (D-31): `/shifts/<office>/<year>` for Senate (1982–2024), governor and House
+- E-23 shipped (D-32): `/shifts/<office>/<year>` for Senate (1982–2024), governor and House
   (2008–2024), from the E-15 files: margin and shift per seat, a state map for Senate and
   governor, a text table, seats-moved counts and the median shift, method on the page. Not
   yet: county-level shifts and turnout trends (need E-21/E-22 data), a past-lines House map.
