@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { NavIcon } from "@/components/shell/NavIcon.tsx";
-import { currentNavHref, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { currentNavHref, FOOTER_LINKS, NAV_ITEMS } from "@/components/shell/nav.ts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle.tsx";
 import { Wordmark } from "@/components/ui/Wordmark.tsx";
 
@@ -75,7 +75,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-col gap-1 text-sm">
-              {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => (
+              {[...NAV_ITEMS.filter((item) => item.href !== "/"), ...FOOTER_LINKS].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
