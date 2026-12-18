@@ -45,6 +45,14 @@ describe("createRateLimiter", () => {
 });
 
 describe("clientKey", () => {
+  it("prefers Netlify's client connection header", () => {
+    expect(
+      clientKey(
+        new Headers({ "x-nf-client-connection-ip": "192.0.2.7", "x-forwarded-for": "203.0.113.9" }),
+      ),
+    ).toBe("192.0.2.7");
+  });
+
   it("uses the address the nearest proxy appended to X-Forwarded-For", () => {
     expect(clientKey(new Headers({ "x-forwarded-for": "6.6.6.6, 203.0.113.9" }))).toBe(
       "203.0.113.9",

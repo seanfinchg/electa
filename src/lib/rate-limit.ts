@@ -61,11 +61,16 @@ export const createRateLimiter = ({
   return (client) => Promise.resolve(check(client));
 };
 
-// The visitor's address as the nearest proxy saw it: the last X-Forwarded-For entry, which that
-// proxy appended (earlier entries are whatever the client sent). With no proxy in front, a client
+// The visitor's address. Netlify's own client header comes first (its staff call it the only
+// client-IP header they stand behind; it isn't in Netlify's docs). Elsewhere, the last
+// X-Forwarded-For entry, which the nearest proxy appended (earlier entries are whatever the
+// client sent). Behind a CDN that last entry can be the CDN's address, which would put visitors
+// in one shared bucket; check the host's header before relying on it. With no proxy in front, a client
 // can set these headers itself, so the limit is a courtesy against casual abuse, not a guarantee.
 // Requests with no address share one bucket, so they are still limited together.
 export const clientKey = (headers: { get: (name: string) => string | null }): string => {
+  const netlify = headers.get("x-nf-client-connection-ip")?.trim();
+  if (netlify !== undefined && netlify !== "") return netlify;
   const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   if (forwarded !== undefined && forwarded !== "") return forwarded;
   const real = headers.get("x-real-ip")?.trim();
