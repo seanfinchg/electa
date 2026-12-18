@@ -32,7 +32,7 @@ without asking anyone.
 | E-21 | ready       | P1       | County-level results and maps (live where sources allow, history)      | E-6       |
 | E-22 | ready       | P1       | Presidential results by state and county, every election with data     | E-15      |
 | E-23 | done        | P1       | Shift views: swing maps, trends per state/county/district, turnout     | E-15      |
-| E-24 | ready       | P2       | Polls over time per race; averages (source or published method)        | E-9       |
+| E-24 | done        | P2       | Polls over time per race; averages (source or published method)        | E-9       |
 | E-25 | idea        | P2       | Forecasts and ratings over time (sources whose terms allow it)         | E-9       |
 | E-26 | ready       | P2       | Poll-closing schedule and races-to-watch on election night             | E-18      |
 | E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
@@ -43,6 +43,10 @@ without asking anyone.
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-40 | ready       | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
+| E-41 | blocked     | P2       | National polls: generic ballot and presidential approval               | E-24      |
+| E-42 | blocked     | P2       | 2028 presidential polls (general and primary, national and by state)   | E-24      |
+| E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
 
 ## Acceptance criteria
 
@@ -122,6 +126,35 @@ without asking anyone.
 
 - Latest polls per race with pollster, dates, sample size, population and MoE; sources credited.
   No average unless the source publishes one (then name it).
+
+### E-24 Polls over time and Electa's average
+
+- Race page: Electa's own average (D-34) with its method on the page, a line on the polls-over-time
+  chart, and filters by population and pollster that change only the marks and the list.
+- Pure functions in `src/lib/polls/average.ts` with tests; no average below the minimum.
+
+### E-40 Polls hub
+
+- `/polls` lists every race with polls across offices, sortable by most recent poll or most
+  polls, each with its latest poll and Electa's average when there is one.
+
+### E-41 National polls
+
+- Generic ballot and presidential approval from VoteHub (`poll_type=generic-ballot`, `approval`,
+  CC BY 4.0), each poll listed with its details, chart and Electa's average. Blocked: VoteHub's API
+  returned database errors on 2026-12-17, so no real fixture could be recorded.
+
+### E-42 2028 presidential polls
+
+- Presidential general (national and by state) and primary polls for 2028. Blocked: needs the
+  2028 election in `src/lib/elections.ts` (2027/2028 election model work) and a VoteHub poll type
+  for president, unconfirmed while the API is down.
+
+### E-43 Published averages
+
+- Show averages other sources publish, credited, only where their terms allow. No usable source
+  found yet: VoteHub's API has no averages endpoint, and RealClearPolling and Silver Bulletin
+  don't permit reuse (DATA-SOURCES). See ATTENTION.
 
 ### E-6 House map (done with the interactive map rework)
 

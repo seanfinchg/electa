@@ -80,4 +80,22 @@ describe("layoutTrend", () => {
     );
     expect(layout.points.map((point) => point.x)).toEqual([300, 300]);
   });
+
+  it("draws the average at the same scale, one line per name in each run", () => {
+    const series = trendSeries(POLLS);
+    if (series === undefined) throw new Error("expected a series");
+    const average = {
+      candidates: series.candidates,
+      segments: [[{ date: "2026-11-01", values: [50, 40], pollIds: ["p3"] }]],
+      latest: undefined,
+    };
+    const layout = layoutTrend(series, frame, average);
+    const lines = layout.averageRuns[0]?.lines ?? [];
+    expect(layout.averageRuns).toHaveLength(1);
+    expect(lines.map((line) => line.map((point) => point.x))).toEqual([[560], [560]]);
+    // 30% to 60% over 220 units from y = 40: 50% at 113.3, 40% at 186.7.
+    expect(lines[0]?.[0]?.y).toBeCloseTo(113.333, 2);
+    expect(lines[1]?.[0]?.y).toBeCloseTo(186.667, 2);
+    expect(layoutTrend(series, frame).averageRuns).toEqual([]);
+  });
 });
