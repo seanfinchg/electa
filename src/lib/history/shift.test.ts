@@ -4,6 +4,7 @@ import { toPastResult, type PastResult } from "@/lib/history/seat.ts";
 import {
   marginText,
   officeShifts,
+  partyFlips,
   partyMargin,
   shiftText,
   shiftYears,
@@ -20,7 +21,8 @@ type Options = {
   runoff?: true;
 };
 
-// A synthetic two-candidate race out of 100 votes (plus any votes neither candidate got).
+// A synthetic two-candidate race out of 100 votes (plus any votes neither candidate got); the
+// candidate with more votes is the winner.
 const result = ({ year, dem, rep, senateClass, special, runoff }: Options): PastResult =>
   toPastResult({
     year,
@@ -35,7 +37,9 @@ const result = ({ year, dem, rep, senateClass, special, runoff }: Options): Past
       ...(rep === undefined
         ? []
         : [{ name: "JOHN ROE", party: "republican" as const, label: "Republican", votes: rep }]),
-    ].toSorted((a, b) => b.votes - a.votes),
+    ]
+      .toSorted((a, b) => b.votes - a.votes)
+      .map((candidate, index) => (index === 0 ? { ...candidate, won: true as const } : candidate)),
     outcome: dem === undefined || rep === undefined ? "unopposed" : "won",
     source: "cks-candidates",
   });
@@ -171,5 +175,24 @@ describe("shiftText", () => {
 
   it("says no change when it rounds to zero", () => {
     expect(shiftText(-0.01)).toBe("No change");
+  });
+});
+
+describe("partyFlips", () => {
+  it("lists seats whose winning party changed, with both parties", () => {
+    const seats = {
+      AZ: [result({ year: 2018, dem: 50, rep: 48 }), result({ year: 2012, dem: 46, rep: 49 })],
+      UT: [result({ year: 2018, dem: 30, rep: 62 }), result({ year: 2012, dem: 30, rep: 65 })],
+    };
+    expect(partyFlips(officeShifts(seats, "governor", 2018))).toEqual([
+      { seat: "AZ", from: "republican", to: "democratic", previousYear: 2012 },
+    ]);
+  });
+
+  it("doesn't count a House district on new lines as changing hands", () => {
+    const seats = {
+      "OH-01": [result({ year: 2022, dem: 52, rep: 48 }), result({ year: 2020, dem: 45, rep: 52 })],
+    };
+    expect(partyFlips(officeShifts(seats, "house", 2022))).toEqual([]);
   });
 });

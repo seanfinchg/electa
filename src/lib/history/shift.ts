@@ -1,6 +1,8 @@
 import { senateClassOf } from "@/lib/history/previous.ts";
 import type { HistoryOffice } from "@/lib/history/schema.ts";
 import { linesCensus, type PastResult } from "@/lib/history/seat.ts";
+import { winnerParty } from "@/lib/history/state-summary.ts";
+import type { Party } from "@/lib/races/types.ts";
 
 // How seats moved from one election to the next (E-23), derived from the E-15 history files.
 // Method (DECISIONS D-20, stated on the page): a seat's margin is the top Democratic candidate's
@@ -182,3 +184,18 @@ export const NOT_COMPARED_TEXT: Readonly<Record<NotComparedReason, string>> = {
   "lines-changed": "District lines were redrawn after a census since the last election",
   "not-two-party": "One of the two elections had no Democrat or no Republican with a vote count",
 };
+
+// A seat whose winning party changed since its previous regular election (E-34). Seats with no
+// earlier election, or House districts on new census lines, can't change hands: they aren't the
+// same seat. Races without a recorded winner are left out.
+export type PartyFlip = { seat: string; from: Party; to: Party; previousYear: number };
+
+export const partyFlips = (shifts: readonly SeatShift[]): PartyFlip[] =>
+  shifts.flatMap(({ seat, current, previous, comparison }) => {
+    if (previous === undefined) return [];
+    if (comparison.kind === "not-compared" && comparison.reason === "lines-changed") return [];
+    const from = winnerParty(previous);
+    const to = winnerParty(current);
+    if (from === undefined || to === undefined || from === to) return [];
+    return [{ seat, from, to, previousYear: previous.year }];
+  });
