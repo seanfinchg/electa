@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { seatSegments } from "@/components/races/seat-bar.ts";
+import { majorityLineX, seatSegments, uniqueKeys } from "@/components/races/seat-bar.ts";
 
 describe("seatSegments", () => {
   it("lays out Democrats, undecided, then Republicans across the bar", () => {
@@ -33,5 +33,44 @@ describe("seatSegments", () => {
       "Republicans",
     ]);
     expect(segments.at(-1)?.x).toBe(500);
+  });
+
+  it("keeps the bar inside its width when the counts exceed the chamber", () => {
+    const segments = seatSegments(
+      [
+        { party: "democratic", label: "Democrats", seats: 60 },
+        { party: "republican", label: "Republicans", seats: 60 },
+      ],
+      100,
+    );
+    const last = segments.at(-1);
+    expect((last?.x ?? 0) + (last?.width ?? 0)).toBeCloseTo(1000);
+  });
+
+  it("gives repeated labels distinct keys", () => {
+    const segments = seatSegments(
+      [
+        { party: "independent", label: "Independent", seats: 1 },
+        { party: "other", label: "Independent", seats: 1 },
+      ],
+      2,
+    );
+    expect(segments.map((segment) => segment.key)).toEqual(["Independent", "Independent-2"]);
+  });
+});
+
+describe("majorityLineX", () => {
+  it("places the majority line on the chamber's scale", () => {
+    expect(majorityLineX([], 100, 51)).toBe(510);
+  });
+
+  it("moves with the bar when the counts exceed the chamber", () => {
+    expect(majorityLineX([{ party: "democratic", label: "D", seats: 200 }], 100, 51)).toBe(255);
+  });
+});
+
+describe("uniqueKeys", () => {
+  it("numbers repeats and leaves first uses alone", () => {
+    expect(uniqueKeys(["A", "B", "A", "A"])).toEqual(["A", "B", "A-2", "A-3"]);
   });
 });
