@@ -50,8 +50,8 @@ const PARTY_ORDER: Readonly<Record<Party, number>> = {
   other: 3,
 };
 
-// `open` is the seats still to be decided: this year's races not yet called. Seats not up this
-// year are already in the source's counts.
+// `open` is the seats still to be decided. Seats not up this year are already in the source's
+// counts.
 export const majorityPath = (seats: number, majority: number, open: number): MajorityPath => {
   if (seats >= majority) return { kind: "reached" };
   if (seats + open < majority) return { kind: "out-of-reach" };
@@ -63,7 +63,11 @@ export const chamberSummary = ({ office, results }: OfficeData): ChamberSummary 
   const { majority } = chamber;
   const tally = tallyCalls(results.races);
   const racesCalled = Object.values(tally.called).reduce((sum, count) => sum + count, 0);
-  const open = results.races.length - racesCalled;
+  // Races not yet called, or the seats the source hasn't assigned if that's more: a race the
+  // adapter had to skip (a malformed region) still counts as open, so no party is ever told it
+  // can't reach a majority on the strength of missing data.
+  const held = results.seats.reduce((sum, row) => sum + row.seats, 0);
+  const open = Math.max(results.races.length - racesCalled, chamber.size - held);
   return {
     office,
     title: CHAMBER_TITLE[office],

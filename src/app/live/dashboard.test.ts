@@ -123,6 +123,23 @@ describe("chamberSummary", () => {
     ]);
   });
 
+  it("counts seats the source hasn't assigned as open, even when no race is listed", () => {
+    const summary = chamberSummary({
+      office: "senate",
+      results: {
+        races: [called(1, "democratic")],
+        seats: [
+          { party: "democratic", label: "Democrats", seats: 49 },
+          { party: "republican", label: "Republicans", seats: 48 },
+        ],
+      },
+    });
+    expect(summary.standings.map((standing) => standing.path)).toEqual([
+      { kind: "needs", seats: 2 },
+      { kind: "needs", seats: 3 },
+    ]);
+  });
+
   it("counts runoffs as seats still open", () => {
     const runoff: Race = {
       ...houseRace(3, []),
