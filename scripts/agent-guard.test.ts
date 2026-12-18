@@ -57,6 +57,10 @@ describe("agent-guard", { timeout: 60_000 }, () => {
         "git commit -a -n",
         'git -c core.hooksPath=/dev/null commit -m "Add x"',
         "git -c core.hooksPath= push -u origin HEAD",
+        'LEFTHOOK=0 git commit -m "Add x"',
+        "LEFTHOOK_EXCLUDE=check git push -u origin HEAD",
+        "export LEFTHOOK=0",
+        "$env:LEFTHOOK = 0",
       ],
       2,
     );

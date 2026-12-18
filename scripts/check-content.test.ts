@@ -1,4 +1,8 @@
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -37,24 +41,36 @@ describe("scanText", () => {
   });
 });
 
-// Runs the pre-push mode the way lefthook does: git's push refs on stdin.
-const prePush = (stdin: string) =>
-  spawnSync(process.execPath, ["scripts/check-content.ts", "push"], {
-    input: stdin,
-    encoding: "utf8",
+// Runs the pre-push mode the way lefthook does (git's push refs on stdin), in a throwaway
+// one-commit repo so the scan doesn't grow with this repo's history.
+const SCRIPT = fileURLToPath(new URL("check-content.ts", import.meta.url));
+const scratchRepo = () => {
+  const dir = mkdtempSync(join(tmpdir(), "electa-push-"));
+  const git = (...args: string[]) =>
+    spawnSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], {
+      cwd: dir,
+      encoding: "utf8",
+    }).stdout.trim();
+  git("init", "-q");
+  writeFileSync(join(dir, "a.txt"), "synthetic\n");
+  git("add", "a.txt");
+  git("commit", "-q", "-m", "Add a file");
+  return { dir, head: git("rev-parse", "HEAD") };
+};
+const prePush = (dir: string, stdin: string) =>
+  spawnSync(process.execPath, [SCRIPT, "push"], { cwd: dir, input: stdin, encoding: "utf8" });
+
+describe("check-content push", { timeout: 30_000 }, () => {
+  const zero = "0".repeat(40);
+
+  it("scans a brand-new branch instead of failing on the range", () => {
+    const { dir, head } = scratchRepo();
+    const result = prePush(dir, `refs/heads/x ${head} refs/heads/x ${zero}\n`);
+    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
   });
 
-describe("check-content push", () => {
-  it("scans a brand-new branch instead of failing on the range", () => {
-    const head = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).stdout.trim();
-    const zero = "0".repeat(40);
-    const result = prePush(`refs/heads/x ${head} refs/heads/x ${zero}\n`);
-    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
-    // It scans every commit not on a remote, one git call per file: slow on Windows.
-  }, 120_000);
-
   it("skips branch deletions", () => {
-    const zero = "0".repeat(40);
-    expect(prePush(`(delete) ${zero} refs/heads/x ${"a".repeat(40)}\n`).status).toBe(0);
+    const { dir } = scratchRepo();
+    expect(prePush(dir, `(delete) ${zero} refs/heads/x ${"a".repeat(40)}\n`).status).toBe(0);
   });
 });
