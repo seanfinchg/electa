@@ -44,7 +44,7 @@ without asking anyone.
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
-| E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
+| E-36 | done        | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
 | E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
 | E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
 | E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
@@ -245,7 +245,7 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-36 2028 electoral-college map
 
-- `/president/2028/map`: every state's electoral votes (2020 apportionment, National Archives),
+- `/elections/2028/electoral-college`: every state's electoral votes (2020 apportionment, National Archives),
   270 to win, Maine and Nebraska's district electors shown separately, on a neutral fill (no
   projection or past-result colouring by default). Text table alternative.
 

@@ -7,6 +7,7 @@ export type ScheduleSourceId =
   | "senate-class-3"
   | "cks-governor-2024"
   | "census-apportionment-2020"
+  | "archives-electoral-allocation"
   | "ky-board-of-elections-2027"
   | "la-ethics-2027"
   | "ms-sos-2026-2027"
@@ -52,6 +53,13 @@ export const SCHEDULE_SOURCES: Readonly<Record<ScheduleSourceId, ScheduleSource>
     name: "U.S. Census Bureau, 2020 Census apportionment results",
     url: "https://www.census.gov/data/tables/2020/dec/2020-apportionment-data.html",
     checked: "2026-12-17",
+    kind: "official",
+  },
+  "archives-electoral-allocation": {
+    id: "archives-electoral-allocation",
+    name: "National Archives, Distribution of Electoral Votes (2024 and 2028 elections)",
+    url: "https://www.archives.gov/electoral-college/allocation",
+    checked: "2026-12-18",
     kind: "official",
   },
   "ky-board-of-elections-2027": {

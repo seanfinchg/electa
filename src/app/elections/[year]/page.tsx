@@ -221,6 +221,14 @@ const ContestCard = ({ contest }: { contest: Contest }) => {
       <h3 className="font-semibold text-ink">{contestTitle(contest)}</h3>
       {note !== undefined && <p className="text-sm text-warn">{note}</p>}
       <DateList contest={contest} />
+      {contest.office === "president" && (
+        <Link
+          href="/elections/2028/electoral-college"
+          className="text-sm text-accent underline underline-offset-2"
+        >
+          Electoral College: 538 electors, 270 to win
+        </Link>
+      )}
       <p className="text-sm text-muted">
         Source: <SourceLink id={contest.basis} />
         {past !== undefined && (
