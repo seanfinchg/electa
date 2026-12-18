@@ -45,7 +45,7 @@ without asking anyone.
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
 | E-36 | done        | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
-| E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
+| E-37 | in-progress | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
 | E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
 | E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
 | E-44 | idea        | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
@@ -254,6 +254,9 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - The 2028 presidential primary and caucus calendar per party as each party and state sets it,
   and the 2027–28 state primary dates, each linked to its official source with a checked date.
   Dates not yet set say so; nothing is filled in from expectations.
+- Shipped: `/elections/<year>/primaries` with the DNC's six early contests and dates, the RNC's
+  Iowa-first decision (no dates published), New Hampshire's law beside its DNC slot, and the 2027
+  state primaries. Still to do: 2028 state primary dates as each election office publishes them.
 
 ### E-39 Full results history (Sean, 2026-12-18)
 

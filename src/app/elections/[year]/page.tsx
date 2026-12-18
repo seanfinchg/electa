@@ -117,6 +117,12 @@ const Upcoming = ({ election }: { election: UpcomingElection }) => {
           ))}
         </ul>
         <p className="text-sm text-muted">{NO_CANDIDATES_TEXT}</p>
+        <Link
+          href={`/elections/${election.year}/primaries`}
+          className="text-accent underline underline-offset-2"
+        >
+          {election.year} primary calendar
+        </Link>
       </section>
       {groups.map((group) => (
         <OfficeSection key={group.office} group={group} />
