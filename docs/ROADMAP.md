@@ -38,7 +38,7 @@ without asking anyone.
 | E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
 | E-28 | idea        | P2       | State legislatures and ballot measures                                 | E-4       |
 | E-29 | idea        | P3       | Officials, campaign finance, news, calendar                            | E-2       |
-| E-30 | idea        | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8       |
+| E-30 | done        | P2       | Link to CivicDuty where relevant                                       | E-8       |
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
@@ -234,3 +234,10 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - Version: the release tag on the commit; an untagged production build gets the number
   `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
   without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+
+### E-30 CivicDuty link
+
+- CivicDuty (https://civicduty.app) covers Georgia legislation, local government and officials'
+  votes, so `/vote/ga` lists it under "Related tools", apart from the official links and
+  labelled as an independent site, not an official election source (D-37).
+- The footer carries one plain "Related" link to it with the same label. No endorsement wording.
