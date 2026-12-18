@@ -23,6 +23,12 @@ const PUBLISHING = new RegExp(
   "i",
 );
 const SKIPS_HOOKS = /\s--no-verify\b/;
+// The other ways to skip hooks: `git commit -n` (short for --no-verify, also bundled as -nm)
+// and pointing core.hooksPath somewhere else for one command.
+const SKIPS_HOOKS_OTHERWISE = new RegExp(
+  `${GIT}commit\\b.*\\s-[a-zA-Z]*n[a-zA-Z]*\\b|${PREFIX}git(?:\\.exe)?\\s(?:.*\\s)?-c\\s+core\\.hooksPath\\b`,
+  "i",
+);
 // A force-push rewrites shared history: --force, --force-with-lease, -f, --mirror or a +refspec.
 const FORCE_PUSH = new RegExp(
   `${GIT}push\\b.*(?:\\s--force(?:-with-lease|-if-includes)?\\b|\\s-[a-zA-Z]*f[a-zA-Z]*\\b|\\s--mirror\\b|\\s\\+\\S)`,
@@ -100,6 +106,9 @@ const refusal = (part: string): string | undefined => {
   if (remoteHeld() && REMOTE.test(part)) {
     return "Blocked: remote hold. Nothing is pushed, created or opened on GitHub while .remote-hold exists; Sean lifts it.";
   }
+  if (SKIPS_HOOKS_OTHERWISE.test(part)) {
+    return "Blocked: that skips the git hooks (`commit -n` or core.hooksPath). Fix the cause instead.";
+  }
   if (FORCE_PUSH.test(part)) {
     return "Blocked: force-pushing is not allowed. Push new commits instead, or ask Sean to do it by hand.";
   }
@@ -132,7 +141,8 @@ try {
   process.exit(0);
 }
 
-const parts = withoutMessages(command).split(/&&|\|\||;|\||\r?\n/);
+// A lone & (background job in sh, call operator in PowerShell) also starts a new command.
+const parts = withoutMessages(command).split(/&&|\|\||;|\||&|\r?\n/);
 for (const part of parts) {
   const reason = refusal(part);
   if (reason !== undefined) block(reason);

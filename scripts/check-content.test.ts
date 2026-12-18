@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+
 import { describe, expect, it } from "vitest";
 
 import { attributionProblem, scanText } from "./check-content.ts";
@@ -32,5 +34,27 @@ describe("scanText", () => {
     expect(scanText("commit message", "Add maps\n\nCo-Authored-By: Claude <a@b>")).toEqual([
       "commit message, line 3: AI attribution",
     ]);
+  });
+});
+
+// Runs the pre-push mode the way lefthook does: git's push refs on stdin.
+const prePush = (stdin: string) =>
+  spawnSync(process.execPath, ["scripts/check-content.ts", "push"], {
+    input: stdin,
+    encoding: "utf8",
+  });
+
+describe("check-content push", () => {
+  it("scans a brand-new branch instead of failing on the range", () => {
+    const head = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).stdout.trim();
+    const zero = "0".repeat(40);
+    const result = prePush(`refs/heads/x ${head} refs/heads/x ${zero}\n`);
+    expect({ status: result.status, stderr: result.stderr }).toEqual({ status: 0, stderr: "" });
+    // It scans every commit not on a remote, one git call per file: slow on Windows.
+  }, 120_000);
+
+  it("skips branch deletions", () => {
+    const zero = "0".repeat(40);
+    expect(prePush(`(delete) ${zero} refs/heads/x ${"a".repeat(40)}\n`).status).toBe(0);
   });
 });
