@@ -17,7 +17,7 @@ export type HubRow = {
   // The latest poll, by its last day of fieldwork (YYYY-MM-DD).
   latestEnd: string;
   latestPollster: string;
-  // Electa's average on the latest poll's day, when the race has one (D-34).
+  // Electa's average on the latest poll's day, when the race has one (D-40).
   average?: { date: string; shares: readonly { name: string; value: number }[] };
 };
 
