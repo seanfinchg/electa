@@ -7,8 +7,8 @@ export type MarketContest = {
   id: string;
   name: string;
   group: MarketContestGroup;
-  // The first day votes are cast and counted for this contest (YYYY-MM-DD, Eastern time). From
-  // this day on its markets are hidden (D-35).
+  // Election Day for this contest (YYYY-MM-DD, Eastern time); for Louisiana, the primary. Early
+  // and mail voting start before it. From this day on its markets are hidden (D-35).
   votingDay: string;
 };
 

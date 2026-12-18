@@ -21,8 +21,9 @@ const MarketsPage = async () => {
         <p className="text-sm text-muted">
           Prices come from Polymarket&apos;s public data. Polymarket&apos;s main exchange, where
           these prices are set, doesn&apos;t accept traders in the US. Kalshi and PredictIt
-          aren&apos;t shown: their terms don&apos;t allow other sites to display their prices.
-          Markets on the same contest appear side by side; Electa doesn&apos;t average or rank them.
+          aren&apos;t shown: their terms don&apos;t clearly permit other sites to display their
+          prices. Markets on the same contest appear side by side; Electa doesn&apos;t average or
+          rank them.
         </p>
       </header>
       {groups.map((group) => (
@@ -57,8 +58,8 @@ const ContestBody = ({ entry }: { entry: ContestMarkets }) => {
   if (entry.kind === "hidden")
     return (
       <p className="rounded-card border border-line bg-surface p-5 text-muted">
-        Voting has begun in this contest, so Electa no longer shows its markets. Results are shown
-        from named sources instead.
+        Election Day for this contest has arrived, so Electa no longer shows its markets. Results
+        are shown from named sources instead.
       </p>
     );
   return entry.markets.length === 0 ? (

@@ -47,7 +47,7 @@ without asking anyone.
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
 | E-48 | done        | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
-| E-49 | ready       | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
+| E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
 
 ## Acceptance criteria
 
@@ -263,7 +263,7 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-49 Markets on race pages and election night
 
-- 2027/2028 race pages show the contest's market section (same component as `/markets`) once
-  those pages exist (election model work, E-22/E-27).
+- Waits for 2027/2028 race pages (none exist yet; E-35 adds year hubs only). Then each race page
+  shows its contest's market section with the same `MarketCard` as `/markets`.
 - D-35 on race pages too (`/markets` applies it since E-47 via `marketsHidden`), and never on
   `/live`.
