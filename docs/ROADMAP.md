@@ -129,7 +129,7 @@ without asking anyone.
 
 ### E-24 Polls over time and Electa's average
 
-- Race page: Electa's own average (D-34) with its method on the page, a line on the polls-over-time
+- Race page: Electa's own average (D-40) with its method on the page, a line on the polls-over-time
   chart, and filters by population and pollster that change only the marks and the list.
 - Pure functions in `src/lib/polls/average.ts` with tests; no average below the minimum.
 
