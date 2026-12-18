@@ -183,7 +183,9 @@ without asking anyone.
   states), a state map and table, and `/president/state/<st>` for each state's history, from
   MEDSL's U.S. President file (CC0). County results not built: MEDSL's county file needs a
   guestbook form (like its House file, D-29). Electoral votes aren't derived (ME/NE districts,
-  faithless electors); the page links the National Archives count.
+  faithless electors); the page links the National Archives count. County presidential
+  results move to E-21, blocked until MEDSL's county file can be read without the guestbook
+  form (or another CC0/public-domain county source is found).
 - E-23 shipped (D-33): `/shifts/<office>/<year>` for Senate (1982–2024), governor and House
   (2008–2024), from the E-15 files: margin and shift per seat, a state map for Senate and
   governor, a text table, seats-moved counts and the median shift, method on the page. Not
