@@ -11,7 +11,7 @@ import {
   type CallItem,
   type Sightings,
 } from "@/app/live/call-feed.ts";
-import { formatClock } from "@/lib/format/as-of.ts";
+import { formatTimestamp } from "@/lib/format/as-of.ts";
 import type { Party } from "@/lib/races/types.ts";
 
 const SWATCH: Readonly<Record<Party, string>> = {
@@ -75,8 +75,8 @@ export const CallFeed = ({ calls }: { calls: readonly CallItem[] }) => {
               <p className="text-xs text-muted">
                 {entry.office} · Called by {entry.caller} ·{" "}
                 {entry.sighting.isNew
-                  ? `first in the ${formatClock(entry.sighting.asOf)} update`
-                  : `already called as of ${formatClock(entry.sighting.asOf)}`}
+                  ? `first in the ${formatTimestamp(entry.sighting.asOf)} update`
+                  : `already called as of ${formatTimestamp(entry.sighting.asOf)}`}
               </p>
             </div>
           </li>

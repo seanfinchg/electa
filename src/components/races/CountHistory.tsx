@@ -7,7 +7,7 @@ import {
   type Sample,
 } from "@/components/races/count-chart.ts";
 import { formatLeadSize } from "@/lib/format/lead.ts";
-import { formatClock } from "@/lib/format/as-of.ts";
+import { formatTimestamp } from "@/lib/format/as-of.ts";
 import { compareNames } from "@/lib/races/candidate-order.ts";
 import type { Party } from "@/lib/races/types.ts";
 import type { CountPoint, LeaderChange } from "@/lib/results-history/series.ts";
@@ -113,8 +113,8 @@ const Plot = ({
         </svg>
       </div>
       <figcaption className="flex justify-between ps-10 text-xs text-muted">
-        <span>{formatClock(first)}</span>
-        <span>{formatClock(last)}</span>
+        <span>{formatTimestamp(first)}</span>
+        <span>{formatTimestamp(last)}</span>
       </figcaption>
     </figure>
   );
@@ -163,8 +163,8 @@ export const CountHistory = ({
     <div className="flex flex-col gap-6">
       <p className="text-sm text-muted">
         {points.length === 1 ? "1 update" : `${points.length} updates`} recorded by Electa from{" "}
-        {source}, from {formatClock(first.asOf)} to {formatClock(last.asOf)}. Each line holds its
-        value until the next update; earlier counts weren&apos;t recorded.
+        {source}, from {formatTimestamp(first.asOf)} to {formatTimestamp(last.asOf)}. Each line
+        holds its value until the next update; earlier counts weren&apos;t recorded.
       </p>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -237,7 +237,7 @@ export const CountHistory = ({
           <ul className="flex flex-col gap-1 text-sm text-ink">
             {changes.map((change) => (
               <li key={change.asOf}>
-                {formatClock(change.asOf)}: {change.to} moved ahead of {change.from}
+                {formatTimestamp(change.asOf)}: {change.to} moved ahead of {change.from}
               </li>
             ))}
           </ul>
@@ -275,7 +275,7 @@ export const CountHistory = ({
             <tbody className="divide-y divide-line tabular-nums text-ink">
               {points.toReversed().map((point) => (
                 <tr key={point.asOf}>
-                  <td className="py-2 pe-4">{formatClock(point.asOf)}</td>
+                  <td className="py-2 pe-4">{formatTimestamp(point.asOf)}</td>
                   <td className="py-2 pe-4 text-end">
                     {point.counted === undefined ? "Not reported" : count.format(point.counted)}
                   </td>

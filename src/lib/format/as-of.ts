@@ -24,15 +24,9 @@ export const formatAsOf = (asOf: string, now: Date): string => {
   return `Updated ${eastern.format(at)}`;
 };
 
-const clock = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/New_York",
-  hour: "numeric",
-  minute: "2-digit",
-  timeZoneName: "short",
-});
-
-// A time of day in Eastern time ("2:39 AM EST"), for live indicators where the date is obvious.
-export const formatClock = (at: string): string => {
+// A date and time in Eastern time ("Nov 24, 12:49 PM EST") for every "as of" stamp. The date is
+// always shown: a page can be cached or left open for days, so "today" isn't safe to assume.
+export const formatTimestamp = (at: string): string => {
   const date = new Date(at);
-  return Number.isNaN(date.getTime()) ? "an unknown time" : clock.format(date);
+  return Number.isNaN(date.getTime()) ? "an unknown time" : eastern.format(date);
 };

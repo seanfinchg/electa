@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 
 import { liveStatus, type LiveFeed, type LiveStatus } from "@/components/ui/live-status.ts";
-import { formatAsOf, formatClock } from "@/lib/format/as-of.ts";
+import { formatAsOf, formatTimestamp } from "@/lib/format/as-of.ts";
 
 // The page's live light: re-reads the server components on an interval while the tab is visible,
 // pulses while a refresh is in flight, and says plainly when the data is stale or a source is
@@ -90,7 +90,7 @@ export const LiveRefresh = ({
       ) : (
         <p className="flex flex-wrap items-baseline gap-x-2 text-ink">
           <span className="text-lg font-semibold tabular-nums">
-            Updated <time dateTime={status.updatedAt}>{formatClock(status.updatedAt)}</time>
+            Updated <time dateTime={status.updatedAt}>{formatTimestamp(status.updatedAt)}</time>
           </span>
           <span className="text-sm text-muted">
             {now === undefined ? "" : `${formatAsOf(status.updatedAt, new Date(now))} · `}

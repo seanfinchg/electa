@@ -22,7 +22,7 @@ import { LiveRefresh } from "@/components/ui/LiveRefresh.tsx";
 import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
-import { formatClock } from "@/lib/format/as-of.ts";
+import { formatTimestamp } from "@/lib/format/as-of.ts";
 import { officeHistory } from "@/lib/history/load.ts";
 import { outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { previousElection, type PreviousElection } from "@/lib/history/previous.ts";
@@ -160,7 +160,7 @@ const CallStatus = ({ race, asOf }: { race: Race; asOf: string }) => {
       </p>
       <p className="text-sm text-muted">
         Calls are made by the civicAPI decision desk, not by Electa. civicAPI doesn&apos;t publish
-        when it called a race; this status is as of its {formatClock(asOf)} update.
+        when it called a race; this status is as of its {formatTimestamp(asOf)} update.
       </p>
     </section>
   );
