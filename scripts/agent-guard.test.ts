@@ -20,7 +20,8 @@ const expectStatus = (commands: readonly string[], status: number, prBase = "dev
   }
 };
 
-describe("agent-guard", () => {
+// Each case spawns node; a dozen of them outrun the default 5 s timeout on Windows.
+describe("agent-guard", { timeout: 60_000 }, () => {
   it("lets ordinary commands run", () => {
     expectStatus(["git status", "pnpm check", "git log --oneline -5", "ls src"], 0);
   });
@@ -48,7 +49,24 @@ describe("agent-guard", () => {
   });
 
   it("blocks skipping the git hooks", () => {
-    expect(guard('git commit --no-verify -m "Add x"').status).toBe(2);
+    expectStatus(
+      [
+        'git commit --no-verify -m "Add x"',
+        'git commit -n -m "Add x"',
+        "git commit -nm wip",
+        "git commit -a -n",
+        'git -c core.hooksPath=/dev/null commit -m "Add x"',
+        "git -c core.hooksPath= push -u origin HEAD",
+      ],
+      2,
+    );
+  });
+
+  it("allows -n where it doesn't skip hooks", () => {
+    expectStatus(
+      ["git log -n 5", "git push -n origin HEAD", 'git commit -m "Drop the -n flag"'],
+      0,
+    );
   });
 
   it("blocks every kind of force-push", () => {
@@ -64,6 +82,7 @@ describe("agent-guard", () => {
       "GIT_TRACE=1 git push --force",
       "(git push -f)",
       "pnpm check && git push -f",
+      "pnpm check & git push -f",
     ]) {
       const { status, stderr } = guard(command);
       expect({ command, status }).toEqual({ command, status: 2 });
