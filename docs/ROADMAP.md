@@ -43,6 +43,12 @@ without asking anyone.
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
+| E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
+| E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
+| E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
+| E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
+| E-44 | idea        | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
 
 ## Acceptance criteria
 
@@ -223,3 +229,48 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-35 2027 and 2028 elections
+
+- `/elections` and `/elections/<year>` (2026, 2027, 2028): every contest on the ballot, grouped
+  by office, with its dates and the source each date and seat list comes from (checked date as
+  the "as of"). 2026 links to its live pages.
+- 2027: Kentucky, Louisiana and Mississippi governors (official state calendars); Minnesota's
+  Senate special as "expected" (news report) until the state publishes it.
+- 2028: president; the 34 class III Senate seats plus Tennessee's special (expected); the 11
+  governors elected in 2024; all 435 House seats by the 2020 apportionment.
+- No candidates are listed: "No candidates yet" until an official list exists (E-38).
+- Seat lists are tested against the history files (class III = 2022's regular Senate races,
+  governors = 2024's), and the apportionment against 435 seats and 538 electors.
+
+### E-36 2028 electoral-college map
+
+- `/president/2028/map`: every state's electoral votes (2020 apportionment, National Archives),
+  270 to win, Maine and Nebraska's district electors shown separately, on a neutral fill (no
+  projection or past-result colouring by default). Text table alternative.
+
+### E-37 Primary calendar
+
+- The 2028 presidential primary and caucus calendar per party as each party and state sets it,
+  and the 2027–28 state primary dates, each linked to its official source with a checked date.
+  Dates not yet set say so; nothing is filled in from expectations.
+
+### E-39 Full results history (Sean, 2026-12-18)
+
+- Every previous US election for president, Senate, House and governor, back as far as a source
+  with a compatible licence goes, by state and by county or district where available; extends
+  E-15 (Senate from 1976, House and governor from 2006) and E-22 (president).
+- Sources to research (terms first, D-29 style): MEDSL president, House and county files (CC0;
+  the House file needs a guestbook form); Clerk of the House "Statistics of the Presidential and
+  Congressional Election" (public domain, 1920 on); FEC "Federal Elections" (public domain, 1982
+  on); ICPSR 0001 historical returns 1824–1968 (check redistribution terms); state canvass
+  reports for governors; Wikipedia only as a credited CC BY-SA fallback.
+
+### E-44 Past polls (Sean, 2026-12-18)
+
+- For each past election with data: the polls published before Election Day, credited per
+  pollster with dates, sample and population, set beside the result (poll error shown only with
+  a published method, D-20).
+- Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
+  after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
+  (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
