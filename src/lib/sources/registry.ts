@@ -2,6 +2,7 @@ import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
 import { MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
 // Every external source Electa reads, as shown on /sources. Keep in step with
@@ -26,6 +27,13 @@ export const SOURCES: readonly SourceInfo[] = [
     provides:
       "Polls for 2026 Senate, governor and House races: pollster, sponsors, fieldwork dates, sample, population, each candidate's share and a link to the original release.",
     attribution: "Polling data from VoteHub (votehub.com), licensed CC BY 4.0.",
+  },
+  {
+    ...POLYMARKET,
+    provides:
+      "Prediction-market prices on /markets for the 2028 presidential election, nominations and control of Congress, and the 2027 governor races. Traders' bets, not polls.",
+    attribution:
+      "Market data from Polymarket (polymarket.com), with a link to each market and its update time.",
   },
   {
     id: MEDSL_SENATE.id,
