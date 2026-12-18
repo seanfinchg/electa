@@ -7,7 +7,6 @@ import {
   electionYear,
   findRace,
   noComparisonText,
-  orderedCandidates,
   parseRaceId,
   raceTitle,
 } from "@/app/races/[id]/race-page.ts";
@@ -87,18 +86,6 @@ describe("raceTitle", () => {
     expect(raceTitle(byId(house, "2026-general-house-WY-AL"))).toBe(
       "Wyoming's At-large Congressional District",
     );
-  });
-});
-
-describe("orderedCandidates", () => {
-  it("lists candidates by votes, most first, then alphabetically on a tie", () => {
-    const ordered = orderedCandidates([
-      candidate("C", 10),
-      candidate("B"),
-      candidate("A", 10),
-      candidate("D", 30),
-    ]);
-    expect(ordered.map((entry) => entry.name)).toEqual(["D", "A", "C", "B"]);
   });
 });
 

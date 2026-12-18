@@ -5,15 +5,14 @@ import { Suspense } from "react";
 
 import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import {
-  CANDIDATE_ORDER,
   callDetail,
   electionYear,
   findRace,
   noComparisonText,
-  orderedCandidates,
   parseRaceId,
   raceTitle,
 } from "@/app/races/[id]/race-page.ts";
+import { CANDIDATE_ORDER, orderedCandidates } from "@/lib/races/candidate-order.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
 import { CountHistory } from "@/components/races/CountHistory.tsx";
 import { ResultsDepthPanel } from "@/components/races/ResultsDepthPanel.tsx";

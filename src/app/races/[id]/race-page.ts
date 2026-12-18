@@ -1,7 +1,7 @@
 import type { PreviousElection } from "@/lib/history/previous.ts";
 import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import { ELECTIONS, type ElectionId } from "@/lib/elections.ts";
-import type { Candidate, Office, Race } from "@/lib/races/types.ts";
+import type { Office, Race } from "@/lib/races/types.ts";
 
 // What the race page needs from a race id and a race: which office's results hold it, its
 // title, the candidates in a stated order, and its call in words.
@@ -34,14 +34,6 @@ export const raceTitle = (race: Race): string => {
     race.key.office === "house" ? race.name : `${race.name} ${OFFICE_TITLE[race.key.office]}`;
   return race.key.special ? `${base} (special)` : base;
 };
-
-export const CANDIDATE_ORDER =
-  "Candidates are listed by votes counted, most first; candidates with the same count are listed alphabetically.";
-
-export const orderedCandidates = (candidates: readonly Candidate[]): Candidate[] =>
-  candidates.toSorted(
-    (a, b) => (b.votes ?? 0) - (a.votes ?? 0) || a.name.localeCompare(b.name, "en-US"),
-  );
 
 // The call in a sentence. The status chip names the caller; civicAPI publishes no call time
 // (DECISIONS D-24), so the page gives the data's update time instead.
