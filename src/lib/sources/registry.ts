@@ -1,7 +1,7 @@
 import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
-import { MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { MEDSL_PRESIDENT, MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
 import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
@@ -41,6 +41,13 @@ export const SOURCES: readonly SourceInfo[] = [
     url: MEDSL_SENATE.url,
     provides: `Past Senate results, 1976–2004, on each seat's history page (${MEDSL_SENATE.title}, version ${MEDSL_SENATE.version}).`,
     attribution: `${MEDSL_SENATE.publisher}, ${MEDSL_SENATE.title}, Harvard Dataverse (${MEDSL_SENATE.licence}).`,
+  },
+  {
+    id: MEDSL_PRESIDENT.id,
+    name: `${MEDSL_PRESIDENT.publisher}, ${MEDSL_PRESIDENT.title}`,
+    url: MEDSL_PRESIDENT.url,
+    provides: `Past presidential results by state, 1976–2024, on /president (version ${MEDSL_PRESIDENT.version}).`,
+    attribution: `${MEDSL_PRESIDENT.publisher}, ${MEDSL_PRESIDENT.title}, Harvard Dataverse (${MEDSL_PRESIDENT.licence}).`,
   },
   {
     id: CKS_CANDIDATES.id,
