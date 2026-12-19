@@ -43,6 +43,7 @@ without asking anyone.
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 
 ## Acceptance criteria
 
@@ -223,3 +224,13 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-50 Build version in the footer
+
+- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
+  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
+- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
+  runtime. `/version.json` serves the same values.
+- Version: the release tag on the commit; an untagged production build gets the number
+  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
+  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
