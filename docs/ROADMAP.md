@@ -273,6 +273,14 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-50 Build version in the footer
 
+- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
+  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
+- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
+  runtime. `/version.json` serves the same values.
+- Version: the release tag on the commit; an untagged production build gets the number
+  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
+  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+
 ### E-35 2027 and 2028 elections
 
 - `/elections` and `/elections/<year>` (2026, 2027, 2028): every contest on the ballot, grouped
@@ -311,17 +319,12 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-44 Past polls (Sean, 2026-12-18)
 
-- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
-  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
-- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
-  runtime. `/version.json` serves the same values.
-- Version: the release tag on the commit; an untagged production build gets the number
-  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
-  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
-- 2027/2028 race pages show the contest's market section (same component as `/markets`) once
-  those pages exist (election model work, E-22/E-27).
-- D-35 applied: no markets on `/live`, and a contest's markets are hidden from its Election Day
-  (Eastern) on.
+- For each past election with data: the polls published before Election Day, credited per
+  pollster with dates, sample and population, set beside the result (poll error shown only with
+  a published method, D-20).
+- Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
+  after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
+  (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
 
 ### E-30 CivicDuty link
 
@@ -330,21 +333,15 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   labelled as an independent site, not an official election source (D-37).
 - The footer carries one plain "Related" link to it with the same label. No endorsement wording.
 
-### E-49 Markets on race pages and election night
+### E-45 Prediction markets: terms
 
-- A small price-over-time chart per market from the source's history endpoint (Polymarket:
-  `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
+- Kalshi, Polymarket and PredictIt each have a `docs/DATA-SOURCES.md` row: endpoints, auth, rate
+  limit, terms quoted with the date read, attribution, and a verdict.
+- A market is integrated only where its terms allow public display (D-34). Markets left out get
+  an ATTENTION item with the route to permission.
+- The election-night rule is recorded (D-35).
 
-### E-48 Market price history
-
-- A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
-  prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
-- Per contest, each market side by side, never averaged or ranked against each other: each
-  outcome's price as reported, the source's update time and Electa's fetch time, volume, a link
-  to the market and a credit. Outcome order and any cut-off are stated on the page.
-- Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
-
-### E-47 /markets hub
+### E-46 Polymarket adapter
 
 - `src/lib/sources/polymarket/`: zod schemas for Gamma `/events` (including the JSON-string
   fields) and mapping to source-agnostic `Market` domain types (`src/lib/markets/`).
@@ -353,13 +350,8 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   never shown. Tests check every mapped id against recorded fixtures.
 - Placeholder and closed outcomes are dropped; prices are read as Polymarket reports them.
 
-### E-46 Polymarket adapter
+### E-47 /markets hub
 
-- Kalshi, Polymarket and PredictIt each have a `docs/DATA-SOURCES.md` row: endpoints, auth, rate
-  limit, terms quoted with the date read, attribution, and a verdict.
-- A market is integrated only where its terms allow public display (D-34). Markets left out get
-  an ATTENTION item with the route to permission.
-- The election-night rule is recorded (D-35).
 - The Gamma fetch through `fetchSource`, with a cache of minutes written next to it.
 - A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
   prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
@@ -368,14 +360,8 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   to the market and a credit. Outcome order and any cut-off are stated on the page.
 - Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
 
-### E-45 Prediction markets: terms
+### E-48 Market price history
 
-- For each past election with data: the polls published before Election Day, credited per
-  pollster with dates, sample and population, set beside the result (poll error shown only with
-  a published method, D-20).
-- Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
-  after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
-  (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
 - A small price-over-time chart per market from the source's history endpoint (Polymarket:
   `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
 
