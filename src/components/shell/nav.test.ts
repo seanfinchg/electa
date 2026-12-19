@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { currentNavHref, isActive, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { currentNavHref, FOOTER_LINKS, isActive, NAV_ITEMS } from "@/components/shell/nav.ts";
 
 describe("isActive", () => {
   it("marks home active only on the home page", () => {
@@ -19,6 +19,11 @@ describe("NAV_ITEMS", () => {
   it("has unique destinations", () => {
     const hrefs = NAV_ITEMS.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
+  });
+
+  it("doesn't repeat a primary destination in the footer-only links", () => {
+    const primary = new Set(NAV_ITEMS.map((item) => item.href));
+    expect(FOOTER_LINKS.filter((link) => primary.has(link.href))).toEqual([]);
   });
 });
 

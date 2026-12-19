@@ -42,6 +42,15 @@ export const SOURCES: readonly SourceInfo[] = [
     attribution: `Jeremiah Cha, Shiro Kuriwaki and James M. Snyder, Jr., ${CKS_CANDIDATES.title}, Harvard Dataverse (${CKS_CANDIDATES.licence}).`,
   },
   {
+    id: "election-calendars",
+    name: "Official election calendars",
+    url: "https://www.senate.gov/senators/Class_III.htm",
+    provides:
+      "The 2027 and 2028 contests and their dates on /elections: state election offices' calendars (Kentucky, Louisiana, Mississippi), the Senate's class III list, the Census apportionment and federal law for Election Day. Specials not yet published by a state are marked expected and link the news report.",
+    attribution:
+      "Each contest names its source with the date Electa last checked it; the official source is the authority.",
+  },
+  {
     id: "us-atlas",
     name: "us-atlas (US Census Bureau boundaries)",
     url: "https://github.com/topojson/us-atlas",
