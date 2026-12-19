@@ -210,9 +210,8 @@ const toElection = (contest: CiftciContest, source: DatasetId): PastElection => 
     ...listCandidates(marked, noCount ? 0 : uncounted, totalVotes),
     outcome,
     source,
-    ...(source === "ciftci-wikipedia" && contest.source.url !== null
-      ? { sourceUrl: contest.source.url }
-      : {}),
+    sourceName: contest.source.publisher ?? "Elections Archive",
+    sourceUrl: contest.source.url ?? `https://electionsarchive.com/${contest.path}`,
   };
 };
 

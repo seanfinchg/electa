@@ -4,7 +4,7 @@ import type {
   PastCandidate as StoredCandidate,
   PastElection as StoredElection,
 } from "@/lib/history/schema.ts";
-import { titleCase } from "@/lib/history/names.ts";
+import { displayName } from "@/lib/history/names.ts";
 import { stateByPostal } from "@/lib/geo/states.ts";
 import type { Party, RaceKey } from "@/lib/races/types.ts";
 
@@ -45,6 +45,7 @@ export type PastResult = {
   candidates: readonly PastCandidate[];
   outcome: PastOutcome;
   source: DatasetId;
+  sourceName?: string;
   sourceUrl?: string;
 };
 
@@ -101,7 +102,7 @@ export const seatTitle = (ref: SeatRef): string => {
 };
 
 const toCandidate = (stored: StoredCandidate, totalVotes: number | undefined): PastCandidate => ({
-  name: titleCase(stored.name),
+  name: displayName(stored.name),
   party: stored.party,
   partyLabel: stored.label,
   winner: stored.won === true,
@@ -151,6 +152,7 @@ export const toPastResult = (stored: StoredElection): PastResult => {
     candidates,
     outcome: outcomeOf(stored.outcome, candidates, stored.totalVotes),
     source: stored.source,
+    ...(stored.sourceName === undefined ? {} : { sourceName: stored.sourceName }),
     ...(stored.sourceUrl === undefined ? {} : { sourceUrl: stored.sourceUrl }),
   };
 };

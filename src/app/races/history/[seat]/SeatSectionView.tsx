@@ -42,6 +42,19 @@ const PastResultCard = ({ result, polls }: { result: PastResult; polls: readonly
         (CC BY-SA 4.0), via the Elections Archive.
       </p>
     )}
+    {result.source === "ciftci" && result.sourceUrl !== undefined && (
+      <p className="text-xs text-muted">
+        Figures from{" "}
+        <a
+          href={result.sourceUrl}
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2"
+        >
+          {result.sourceName ?? "the source"}
+        </a>
+        , via the Elections Archive.
+      </p>
+    )}
     {polls.map((poll) => (
       <Link
         key={poll.href}

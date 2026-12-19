@@ -55,6 +55,27 @@ describe("ciftciGovernors", () => {
     ]);
   });
 
+  it("credits each race's own source, falling back to the archive's page", () => {
+    const [named] = build([
+      contest({
+        source: {
+          publisher: "State Election Board",
+          title: "Results",
+          url: "https://example.org/results",
+          licence: "Public record",
+        },
+      }),
+    ]).elections;
+    expect(named?.election).toMatchObject({
+      sourceName: "State Election Board",
+      sourceUrl: "https://example.org/results",
+    });
+    const [unlinked] = build([contest({})]).elections;
+    expect(unlinked?.election.sourceUrl).toBe(
+      "https://electionsarchive.com/us/ok/1990-11-06-general/governor",
+    );
+  });
+
   it("stops before the year the newer dataset takes over", () => {
     expect(build([contest({ date: "2006-11-07" })]).elections).toEqual([]);
   });

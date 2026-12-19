@@ -56,8 +56,9 @@ const PastElectionSchema = z.object({
   candidates: z.array(PastCandidateSchema),
   outcome: OutcomeSchema,
   source: DatasetIdSchema,
-  // The page the figures were read from, when the dataset passes one on for each race
-  // (Wikipedia articles via the Elections Archive, whose licence asks for a link).
+  // Who published the figures and the page they were read from, when the dataset passes them on
+  // for each race (the Elections Archive, whose licence asks to credit each source and link it).
+  sourceName: z.string().min(1).optional(),
   sourceUrl: z.url().optional(),
 });
 export type PastElection = z.infer<typeof PastElectionSchema>;

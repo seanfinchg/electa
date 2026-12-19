@@ -125,7 +125,9 @@
           { "name": "Diane E. Benson", "party": "other", "label": "Green", "votes": 2926 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Alaska Division of Elections",
+        "sourceUrl": "https://www.elections.alaska.gov/election-results/"
       },
       {
         "year": 1998,
@@ -167,6 +169,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       },
       {
@@ -192,6 +195,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       },
       {
@@ -217,6 +221,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       },
       {
@@ -246,6 +251,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       },
       {
@@ -271,6 +277,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       },
       {
@@ -301,6 +308,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/2014_Alaska_gubernatorial_election"
       }
     ],
@@ -415,7 +423,9 @@
           { "name": "Don Siegelman", "party": "democratic", "label": "Democratic", "votes": 669091 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Harvard Election Data Archive",
+        "sourceUrl": "https://doi.org/10.7910/DVN/YN4TLR"
       },
       {
         "year": 1998,
@@ -437,6 +447,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1998_Alabama_gubernatorial_election"
       },
       {
@@ -459,6 +470,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_Alabama_gubernatorial_election"
       },
       {
@@ -481,6 +493,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Alabama_gubernatorial_election"
       },
       {
@@ -498,6 +511,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Alabama_gubernatorial_election"
       },
       {
@@ -522,6 +536,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Alabama_gubernatorial_election"
       },
       {
@@ -541,6 +556,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Alabama_gubernatorial_election"
       }
     ],
@@ -677,7 +693,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Arkansas Secretary of State",
+        "sourceUrl": "https://sos.arkansas.gov/elections/research/election-results"
       },
       {
         "year": 1998,
@@ -699,7 +717,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Arkansas Secretary of State",
+        "sourceUrl": "https://sos.arkansas.gov/elections/research/election-results"
       },
       {
         "year": 1994,
@@ -720,7 +740,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Arkansas Secretary of State",
+        "sourceUrl": "https://sos.arkansas.gov/elections/research/election-results"
       },
       {
         "year": 1990,
@@ -742,6 +764,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Arkansas_gubernatorial_election"
       },
       {
@@ -764,6 +787,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Arkansas_gubernatorial_election"
       },
       {
@@ -781,6 +805,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_Arkansas_gubernatorial_election"
       },
       {
@@ -803,6 +828,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Arkansas_gubernatorial_election"
       },
       {
@@ -820,6 +846,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Arkansas_gubernatorial_election"
       },
       {
@@ -837,6 +864,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Arkansas_gubernatorial_election"
       },
       {
@@ -855,6 +883,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Arkansas_gubernatorial_election"
       }
     ],
@@ -982,7 +1011,9 @@
           { "name": "Barry Hess", "party": "other", "label": "None given", "votes": 20356 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-az"
       },
       {
         "year": 1998,
@@ -999,7 +1030,9 @@
           { "name": "Paul Johnson", "party": "democratic", "label": "Democratic", "votes": 361552 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Arizona Secretary of State",
+        "sourceUrl": "https://azsos.gov/elections/results-data/election-archive"
       },
       {
         "year": 1994,
@@ -1016,7 +1049,9 @@
           { "name": "Eddie Basha", "party": "democratic", "label": "Democratic", "votes": 500702 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Arizona Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706952_0155"
       },
       {
         "year": 1986,
@@ -1039,6 +1074,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Arizona_gubernatorial_election"
       },
       {
@@ -1063,6 +1099,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Arizona_gubernatorial_election"
       },
       {
@@ -1087,6 +1124,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Arizona_gubernatorial_election"
       }
     ],
@@ -1214,7 +1252,9 @@
           { "name": "Dan Hamburg", "party": "other", "label": "Green", "votes": 104179 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "California Secretary of State",
+        "sourceUrl": "https://elections.cdn.sos.ca.gov/sov/1994-primary/us-senator.pdf"
       },
       {
         "year": 1994,
@@ -1249,6 +1289,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_California_gubernatorial_election"
       },
       {
@@ -1285,6 +1326,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_California_gubernatorial_election"
       },
       {
@@ -1303,6 +1345,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_California_gubernatorial_election"
       },
       {
@@ -1327,6 +1370,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_California_gubernatorial_election"
       },
       {
@@ -1352,6 +1396,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_California_gubernatorial_election"
       }
     ],
@@ -1499,7 +1544,9 @@
           { "name": "Ralph Shnelvar", "party": "other", "label": "Libertarian", "votes": 20547 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1998,
@@ -1522,7 +1569,9 @@
           { "name": "Sandra D. Johnson", "party": "other", "label": "Libertarian", "votes": 22150 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1994,
@@ -1546,7 +1595,9 @@
           { "name": "Philip Hufford", "party": "other", "label": "Green", "votes": 16956 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1990,
@@ -1564,7 +1615,9 @@
           { "name": "David Aitken", "party": "other", "label": "Libertarian", "votes": 18930 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1986,
@@ -1586,7 +1639,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1982,
@@ -1604,7 +1659,9 @@
           { "name": "Paul K. Grant", "party": "other", "label": "Libertarian", "votes": 19349 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       },
       {
         "year": 1978,
@@ -1632,7 +1689,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Colorado Secretary of State",
+        "sourceUrl": "https://historicalelectiondata.coloradosos.gov"
       }
     ],
     "CT": [
@@ -1776,7 +1835,9 @@
           { "name": "Bill Curry", "party": "democratic", "label": "Democratic", "votes": 448984 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-ct"
       },
       {
         "year": 1998,
@@ -1799,6 +1860,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1998_Connecticut_gubernatorial_election"
       },
       {
@@ -1823,7 +1885,9 @@
           { "name": "Tom Scott", "party": "independent", "label": "Independent", "votes": 130109 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Connecticut Secretary of the State",
+        "sourceUrl": "https://electionhistory.ct.gov"
       },
       {
         "year": 1990,
@@ -1856,7 +1920,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Connecticut Secretary of the State",
+        "sourceUrl": "https://electionhistory.ct.gov"
       },
       {
         "year": 1986,
@@ -1878,7 +1944,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Connecticut Secretary of the State",
+        "sourceUrl": "https://electionhistory.ct.gov"
       },
       {
         "year": 1982,
@@ -1895,7 +1963,9 @@
           { "name": "Lewis B. Rome", "party": "republican", "label": "Republican", "votes": 497773 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Connecticut Secretary of the State",
+        "sourceUrl": "https://electionhistory.ct.gov"
       },
       {
         "year": 1978,
@@ -1916,7 +1986,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Connecticut Secretary of the State",
+        "sourceUrl": "https://electionhistory.ct.gov"
       }
     ],
     "DE": [
@@ -2057,7 +2129,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-de"
       },
       {
         "year": 2000,
@@ -2079,7 +2153,9 @@
           { "name": "McDowell F", "party": "other", "label": "None given", "votes": 3271 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-de"
       },
       {
         "year": 1996,
@@ -2100,7 +2176,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Delaware Department of Elections",
+        "sourceUrl": "https://elections.delaware.gov/elections/resultsarchive/#Presidential_General_1996.pdf"
       },
       {
         "year": 1992,
@@ -2124,6 +2202,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1992_Delaware_gubernatorial_election"
       },
       {
@@ -2146,6 +2225,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1988_Delaware_gubernatorial_election"
       },
       {
@@ -2168,6 +2248,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_Delaware_gubernatorial_election"
       },
       {
@@ -2191,6 +2272,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Delaware_gubernatorial_election"
       },
       {
@@ -2214,6 +2296,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Delaware_gubernatorial_election"
       }
     ],
@@ -2346,7 +2429,9 @@
           { "name": "Bill McBride", "party": "democratic", "label": "Democratic", "votes": 2201427 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1998,
@@ -2368,7 +2453,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1994,
@@ -2385,7 +2472,9 @@
           { "name": "Jeb Bush", "party": "republican", "label": "Republican", "votes": 2071068 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1990,
@@ -2402,7 +2491,9 @@
           { "name": "Bob Martinez", "party": "republican", "label": "Republican", "votes": 1535068 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1986,
@@ -2419,7 +2510,9 @@
           { "name": "Steve Pajcic", "party": "democratic", "label": "Democratic", "votes": 1538620 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1982,
@@ -2435,7 +2528,9 @@
           { "name": "L. A. Bafalis", "party": "republican", "label": "Republican", "votes": 949013 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       },
       {
         "year": 1978,
@@ -2456,7 +2551,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Florida Division of Elections",
+        "sourceUrl": "https://results.elections.myflorida.com/"
       }
     ],
     "GA": [
@@ -2585,7 +2682,9 @@
           { "name": "Roy E. Barnes", "party": "democratic", "label": "Democratic", "votes": 937062 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-ga"
       },
       {
         "year": 1998,
@@ -2603,6 +2702,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1998_Georgia_gubernatorial_election"
       },
       {
@@ -2620,7 +2720,9 @@
           { "name": "Guy Millner", "party": "republican", "label": "Republican", "votes": 756371 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Georgia Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706952_0290"
       },
       {
         "year": 1990,
@@ -2643,6 +2745,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Georgia_gubernatorial_election"
       },
       {
@@ -2660,6 +2763,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Georgia_gubernatorial_election"
       },
       {
@@ -2682,6 +2786,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Georgia_gubernatorial_election"
       },
       {
@@ -2704,6 +2809,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Georgia_gubernatorial_election"
       }
     ],
@@ -2835,7 +2941,9 @@
           { "name": "Mazie Hirono", "party": "democratic", "label": "Democratic", "votes": 179647 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Hawaii Office of Elections",
+        "sourceUrl": "https://elections.hawaii.gov/election-results/"
       },
       {
         "year": 1998,
@@ -2852,7 +2960,9 @@
           { "name": "George Peabody", "party": "other", "label": "Libertarian", "votes": 4398 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Hawaii Office of Elections",
+        "sourceUrl": "https://elections.hawaii.gov/election-results/"
       },
       {
         "year": 1994,
@@ -2881,6 +2991,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_Hawaii_gubernatorial_election"
       },
       {
@@ -2899,6 +3010,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Hawaii_gubernatorial_election"
       },
       {
@@ -2921,6 +3033,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Hawaii_gubernatorial_election"
       },
       {
@@ -2944,6 +3057,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Hawaii_gubernatorial_election"
       },
       {
@@ -2962,6 +3076,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Hawaii_gubernatorial_election"
       }
     ],
@@ -3092,7 +3207,9 @@
           { "name": "Campagna", "party": "other", "label": "None given", "votes": 13098 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Iowa Secretary of State",
+        "sourceUrl": "https://sos.iowa.gov/elections/results/"
       },
       {
         "year": 1998,
@@ -3115,6 +3232,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1998_Iowa_gubernatorial_election"
       },
       {
@@ -3137,7 +3255,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Iowa Secretary of State",
+        "sourceUrl": "https://sos.iowa.gov/elections/results/"
       },
       {
         "year": 1990,
@@ -3159,7 +3279,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Iowa Secretary of State",
+        "sourceUrl": "https://sos.iowa.gov/elections/results/"
       },
       {
         "year": 1986,
@@ -3180,7 +3302,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Iowa Secretary of State",
+        "sourceUrl": "https://sos.iowa.gov/elections/results/"
       },
       {
         "year": 1982,
@@ -3201,7 +3325,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Iowa Secretary of State",
+        "sourceUrl": "https://sos.iowa.gov/elections/results/"
       },
       {
         "year": 1978,
@@ -3224,6 +3350,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Iowa_gubernatorial_election"
       }
     ],
@@ -3383,7 +3510,9 @@
           { "name": "Daniel L. J. Adams", "party": "other", "label": "Libertarian", "votes": 8187 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Idaho Secretary of State",
+        "sourceUrl": "https://idaho.electionstats.com"
       },
       {
         "year": 1998,
@@ -3410,7 +3539,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Idaho Secretary of State",
+        "sourceUrl": "https://idaho.electionstats.com"
       },
       {
         "year": 1994,
@@ -3438,7 +3569,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Idaho Secretary of State",
+        "sourceUrl": "https://idaho.electionstats.com"
       },
       {
         "year": 1990,
@@ -3459,7 +3592,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Idaho Secretary of State",
+        "sourceUrl": "https://idaho.electionstats.com"
       },
       {
         "year": 1986,
@@ -3482,6 +3617,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Idaho_gubernatorial_election"
       },
       {
@@ -3499,6 +3635,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Idaho_gubernatorial_election"
       },
       {
@@ -3517,6 +3654,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Idaho_gubernatorial_election"
       }
     ],
@@ -3661,7 +3799,9 @@
           { "name": "Cal Skinner", "party": "other", "label": "None given", "votes": 73794 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Illinois State Board of Elections",
+        "sourceUrl": "https://archive.org/download/officialvoteof2002illi/officialvoteof2002illi.pdf"
       },
       {
         "year": 1998,
@@ -3682,7 +3822,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Illinois State Board of Elections",
+        "sourceUrl": "https://archive.org/download/officialvoteof1998illi/officialvoteof1998illi.pdf"
       },
       {
         "year": 1994,
@@ -3705,6 +3847,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_Illinois_gubernatorial_election"
       },
       {
@@ -3726,7 +3869,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Illinois State Board of Elections",
+        "sourceUrl": "https://archive.org/download/officialvote90illi/officialvote90illi.pdf"
       },
       {
         "year": 1986,
@@ -3749,7 +3894,9 @@
           { "name": "No Candidate", "party": "other", "label": "None given", "votes": 208830 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Illinois State Board of Elections",
+        "sourceUrl": "https://archive.org/download/officialvote1986illi/officialvote1986illi.pdf"
       },
       {
         "year": 1982,
@@ -3772,6 +3919,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Illinois_gubernatorial_election"
       },
       {
@@ -3795,6 +3943,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Illinois_gubernatorial_election"
       },
       {
@@ -3818,6 +3967,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Illinois_gubernatorial_election"
       }
     ],
@@ -3958,7 +4108,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-in"
       },
       {
         "year": 2000,
@@ -3980,7 +4132,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Indiana Secretary of State",
+        "sourceUrl": "http://www.state.in.us/serv/sos_ge2000v"
       },
       {
         "year": 1996,
@@ -4008,6 +4162,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1996_Indiana_gubernatorial_election"
       },
       {
@@ -4036,6 +4191,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1992_Indiana_gubernatorial_election"
       },
       {
@@ -4053,6 +4209,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1988_Indiana_gubernatorial_election"
       },
       {
@@ -4076,6 +4233,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_Indiana_gubernatorial_election"
       },
       {
@@ -4099,6 +4257,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Indiana_gubernatorial_election"
       },
       {
@@ -4122,6 +4281,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Indiana_gubernatorial_election"
       }
     ],
@@ -4267,7 +4427,9 @@
           { "name": "Pettibone, Ted", "party": "other", "label": "None given", "votes": 8907 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://sos.ks.gov/elections/election-results.html"
       },
       {
         "year": 1998,
@@ -4295,7 +4457,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://www.sos.ks.gov/elections/election-results.html"
       },
       {
         "year": 1994,
@@ -4311,7 +4475,9 @@
           { "name": "Jim Slattery", "party": "democratic", "label": "Democratic", "votes": 294733 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://www.sos.ks.gov/elections/election-results.html"
       },
       {
         "year": 1990,
@@ -4328,7 +4494,9 @@
           { "name": "Mike Hayden", "party": "republican", "label": "Republican", "votes": 333589 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://www.sos.ks.gov/elections/election-results.html"
       },
       {
         "year": 1986,
@@ -4349,7 +4517,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll129/id/70/download"
       },
       {
         "year": 1982,
@@ -4366,7 +4536,9 @@
           { "name": "Sam Hardage", "party": "republican", "label": "Republican", "votes": 339356 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll129/id/68/download"
       },
       {
         "year": 1978,
@@ -4389,7 +4561,9 @@
           { "name": "Frank W. Shelton Jr.", "party": "other", "label": "American", "votes": 17053 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kansas Secretary of State",
+        "sourceUrl": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll129/id/66/download"
       }
     ],
     "KY": [
@@ -4493,7 +4667,9 @@
           { "name": "Ben Chandler", "party": "democratic", "label": "Democratic", "votes": 487159 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kentucky State Board of Elections",
+        "sourceUrl": "https://elect.ky.gov/results/"
       },
       {
         "year": 1999,
@@ -4518,6 +4694,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1999_Kentucky_gubernatorial_election"
       },
       {
@@ -4535,7 +4712,9 @@
           { "name": "John Harper", "party": "republican", "label": "Republican", "votes": 273141 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kentucky State Board of Elections",
+        "sourceUrl": "https://elect.ky.gov/results/"
       },
       {
         "year": 1983,
@@ -4557,7 +4736,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kentucky State Board of Elections",
+        "sourceUrl": "https://elect.ky.gov/results/"
       },
       {
         "year": 1979,
@@ -4573,7 +4754,9 @@
           { "name": "Louie B. Nunn", "party": "republican", "label": "Republican", "votes": 380085 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Kentucky State Board of Elections",
+        "sourceUrl": "https://elect.ky.gov/results/"
       }
     ],
     "LA": [
@@ -4704,7 +4887,9 @@
           }
         ],
         "outcome": "runoff-not-included",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1999,
@@ -4733,7 +4918,9 @@
           { "name": "\"Phil\" Preis", "party": "democratic", "label": "Democratic", "votes": 23445 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1995,
@@ -4780,7 +4967,9 @@
           }
         ],
         "outcome": "runoff-not-included",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1991,
@@ -4808,7 +4997,9 @@
           }
         ],
         "outcome": "runoff-not-included",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1987,
@@ -4848,7 +5039,9 @@
           { "name": "Speedy O. Long", "party": "democratic", "label": "Democratic", "votes": 18736 }
         ],
         "outcome": "runoff-not-included",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1983,
@@ -4870,7 +5063,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://voterportal.sos.la.gov/"
       },
       {
         "year": 1979,
@@ -4905,7 +5100,9 @@
           }
         ],
         "outcome": "runoff-not-included",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Louisiana Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706905_0363"
       }
     ],
     "MA": [
@@ -5051,7 +5248,9 @@
           { "name": "Carla A. Howell", "party": "other", "label": "Libertarian", "votes": 23044 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1998,
@@ -5074,7 +5273,9 @@
           { "name": "Cook", "party": "other", "label": "Libertarian", "votes": 32184 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1994,
@@ -5091,7 +5292,9 @@
           { "name": "Mark Roosevelt", "party": "other", "label": "None given", "votes": 611650 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1990,
@@ -5109,7 +5312,9 @@
           { "name": "Umina", "party": "other", "label": "None given", "votes": 62650 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1986,
@@ -5131,7 +5336,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1982,
@@ -5154,7 +5361,9 @@
           { "name": "Rich", "party": "other", "label": "None given", "votes": 63068 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       },
       {
         "year": 1978,
@@ -5176,7 +5385,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Massachusetts Secretary of the Commonwealth",
+        "sourceUrl": "https://electionstats.state.ma.us"
       }
     ],
     "MD": [
@@ -5301,7 +5512,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maryland Secretary of State",
+        "sourceUrl": "https://elections.maryland.gov/elections/archive/2002/results/"
       },
       {
         "year": 1998,
@@ -5323,7 +5536,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maryland State Board of Elections",
+        "sourceUrl": "https://elections.maryland.gov/elections/archive/index.html"
       },
       {
         "year": 1994,
@@ -5345,7 +5560,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maryland State Board of Elections",
+        "sourceUrl": "https://elections.maryland.gov/elections/archive/index.html"
       },
       {
         "year": 1990,
@@ -5367,7 +5584,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maryland State Board of Elections",
+        "sourceUrl": "https://elections.maryland.gov/elections/archive/index.html"
       },
       {
         "year": 1986,
@@ -5389,6 +5608,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Maryland_gubernatorial_election"
       },
       {
@@ -5411,6 +5631,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Maryland_gubernatorial_election"
       },
       {
@@ -5433,6 +5654,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Maryland_gubernatorial_election"
       }
     ],
@@ -5607,7 +5829,9 @@
           { "name": "Michael, John M.", "party": "other", "label": "None given", "votes": 10612 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maine Secretary of State",
+        "sourceUrl": "https://www.maine.gov/sos/cec/elec/results/index.html"
       },
       {
         "year": 1998,
@@ -5646,7 +5870,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maine Secretary of State",
+        "sourceUrl": "https://www.maine.gov/sos/cec/elec/results/"
       },
       {
         "year": 1994,
@@ -5680,7 +5906,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maine Secretary of State",
+        "sourceUrl": "https://www.maine.gov/sos/cec/elec/results/"
       },
       {
         "year": 1990,
@@ -5703,7 +5931,9 @@
           { "name": "Andrew Adam", "party": "independent", "label": "Independent", "votes": 48377 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Maine Secretary of State",
+        "sourceUrl": "https://www.maine.gov/sos/cec/elec/results/"
       },
       {
         "year": 1986,
@@ -5732,6 +5962,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Maine_gubernatorial_election"
       },
       {
@@ -5754,6 +5985,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Maine_gubernatorial_election"
       },
       {
@@ -5782,6 +6014,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Maine_gubernatorial_election"
       }
     ],
@@ -5910,7 +6143,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-mi"
       },
       {
         "year": 1998,
@@ -5931,7 +6166,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Michigan Department of State",
+        "sourceUrl": "https://miboecfr.nictusa.com/election/results/"
       },
       {
         "year": 1994,
@@ -5949,6 +6186,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_Michigan_gubernatorial_election"
       },
       {
@@ -5978,6 +6216,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Michigan_gubernatorial_election"
       },
       {
@@ -5996,6 +6235,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Michigan_gubernatorial_election"
       },
       {
@@ -6025,6 +6265,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Michigan_gubernatorial_election"
       },
       {
@@ -6048,6 +6289,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Michigan_gubernatorial_election"
       }
     ],
@@ -6177,7 +6419,9 @@
           { "name": "Ken Pentel", "party": "other", "label": "Green", "votes": 50589 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.sos.state.mn.us/elections-voting/election-results/"
       },
       {
         "year": 1998,
@@ -6195,7 +6439,9 @@
           { "name": "Hubert H. Humphrey III", "party": "other", "label": "DFL", "votes": 587060 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       },
       {
         "year": 1994,
@@ -6213,7 +6459,9 @@
           { "name": "Will Shetterly", "party": "other", "label": "Grassroots", "votes": 20785 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       },
       {
         "year": 1990,
@@ -6236,7 +6484,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       },
       {
         "year": 1986,
@@ -6258,7 +6508,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       },
       {
         "year": 1982,
@@ -6280,7 +6532,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       },
       {
         "year": 1978,
@@ -6298,7 +6552,9 @@
           { "name": "Richard Pedersen", "party": "other", "label": "American", "votes": 21058 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Minnesota Secretary of State",
+        "sourceUrl": "https://www.lrl.mn.gov/mngov/electionresults"
       }
     ],
     "MO": [
@@ -6448,7 +6704,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://www.sos.mo.gov/elections/results"
       },
       {
         "year": 2000,
@@ -6471,7 +6729,9 @@
           { "name": "Larry Rice", "party": "other", "label": "None given", "votes": 34430 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-mo"
       },
       {
         "year": 1996,
@@ -6494,7 +6754,9 @@
           { "name": "J. Mark Oglesby", "party": "other", "label": "Libertarian", "votes": 51432 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://www.sos.mo.gov/elections/resultsandstats"
       },
       {
         "year": 1992,
@@ -6515,7 +6777,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://mdh.contentdm.oclc.org/digital/collection/bluebook"
       },
       {
         "year": 1988,
@@ -6537,7 +6801,9 @@
           { "name": "Mike Roberts", "party": "other", "label": "Libertarian", "votes": 21467 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://mdh.contentdm.oclc.org/digital/collection/bluebook"
       },
       {
         "year": 1984,
@@ -6558,7 +6824,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://mdh.contentdm.oclc.org/digital/collection/bluebook"
       },
       {
         "year": 1980,
@@ -6580,7 +6848,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://mdh.contentdm.oclc.org/digital/collection/bluebook"
       },
       {
         "year": 1976,
@@ -6597,7 +6867,9 @@
           { "name": "Kit Bond", "party": "republican", "label": "Republican", "votes": 958140 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Missouri Secretary of State",
+        "sourceUrl": "https://mdh.contentdm.oclc.org/digital/collection/bluebook"
       }
     ],
     "MS": [
@@ -6696,7 +6968,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Mississippi Secretary of State",
+        "sourceUrl": "https://www.sos.ms.gov/elections-voting/election-results"
       },
       {
         "year": 1999,
@@ -6715,6 +6989,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1999_Mississippi_gubernatorial_election"
       },
       {
@@ -6732,6 +7007,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1995_Mississippi_gubernatorial_election"
       },
       {
@@ -6749,7 +7025,9 @@
           { "name": "Shawn O'Hara", "party": "independent", "label": "Independent", "votes": 11253 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Mississippi Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706949_0143"
       },
       {
         "year": 1987,
@@ -6765,7 +7043,9 @@
           { "name": "Jack R. Reed", "party": "republican", "label": "Republican", "votes": 336276 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Mississippi Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706932_0204"
       },
       {
         "year": 1983,
@@ -6799,7 +7079,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Mississippi Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706919_0183"
       },
       {
         "year": 1979,
@@ -6820,7 +7102,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Mississippi Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706905_0434"
       }
     ],
     "MT": [
@@ -6939,7 +7223,9 @@
           { "name": "Jones", "party": "other", "label": "None given", "votes": 7424 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Montana Secretary of State",
+        "sourceUrl": "https://sosmt.gov/elections/results/"
       },
       {
         "year": 2000,
@@ -6956,7 +7242,9 @@
           { "name": "Mark O'Keefe", "party": "democratic", "label": "Democratic", "votes": 193131 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-mt"
       },
       {
         "year": 1996,
@@ -6972,7 +7260,9 @@
           { "name": "Judy Jacobson", "party": "democratic", "label": "Democratic", "votes": 84407 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Montana Secretary of State",
+        "sourceUrl": "https://sosmt.gov/elections/"
       },
       {
         "year": 1992,
@@ -6993,7 +7283,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Montana Secretary of State",
+        "sourceUrl": "https://sosmt.gov/elections/"
       },
       {
         "year": 1988,
@@ -7016,6 +7308,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1988_Montana_gubernatorial_election"
       },
       {
@@ -7039,6 +7332,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_Montana_gubernatorial_election"
       },
       {
@@ -7056,6 +7350,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Montana_gubernatorial_election"
       },
       {
@@ -7079,6 +7374,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Montana_gubernatorial_election"
       }
     ],
@@ -7208,7 +7504,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Harvard Election Data Archive",
+        "sourceUrl": "https://doi.org/10.7910/DVN/YN4TLR"
       },
       {
         "year": 2000,
@@ -7231,7 +7529,9 @@
           { "name": "Howe", "party": "other", "label": "None given", "votes": 42674 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://www.ncsbe.gov/results-data"
       },
       {
         "year": 1996,
@@ -7248,7 +7548,9 @@
           { "name": "Robert Hayes", "party": "republican", "label": "Republican", "votes": 1097053 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://web.archive.org/web/20081126222630/www.app.sboe.state.nc.us/NCSBE/Elec/Results/PastElect/"
       },
       {
         "year": 1992,
@@ -7270,7 +7572,9 @@
           { "name": "Scott McLaughlin", "party": "other", "label": "Libertarian", "votes": 104983 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://digital.ncdcr.gov/Documents/Detail/4199403"
       },
       {
         "year": 1988,
@@ -7291,7 +7595,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://digital.ncdcr.gov/Documents/Detail/4199398"
       },
       {
         "year": 1984,
@@ -7313,7 +7619,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://archive.org/details/micro_IA40706919_0294"
       },
       {
         "year": 1980,
@@ -7335,7 +7643,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Carolina State Board of Elections",
+        "sourceUrl": "https://archive.org/details/micro_IA40706906_0089"
       },
       {
         "year": 1976,
@@ -7358,6 +7668,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_North_Carolina_gubernatorial_election"
       }
     ],
@@ -7493,7 +7804,9 @@
           { "name": "Joe Satrom", "party": "democratic", "label": "Democratic", "votes": 84868 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-nd"
       },
       {
         "year": 2000,
@@ -7514,7 +7827,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-nd"
       },
       {
         "year": 1996,
@@ -7530,7 +7845,9 @@
           { "name": "Lee Kaldor", "party": "democratic", "label": "Democratic", "votes": 89349 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Dakota Secretary of State",
+        "sourceUrl": "https://www.sos.nd.gov/elections/election-results"
       },
       {
         "year": 1992,
@@ -7552,7 +7869,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "North Dakota Secretary of State",
+        "sourceUrl": "https://www.sos.nd.gov/elections/election-results"
       },
       {
         "year": 1988,
@@ -7574,6 +7893,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1988_North_Dakota_gubernatorial_election"
       },
       {
@@ -7596,6 +7916,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_North_Dakota_gubernatorial_election"
       },
       {
@@ -7618,6 +7939,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_North_Dakota_gubernatorial_election"
       },
       {
@@ -7641,6 +7963,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_North_Dakota_gubernatorial_election"
       }
     ],
@@ -7754,7 +8077,9 @@
           { "name": "Stormy Dean", "party": "democratic", "label": "Democratic", "votes": 132348 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nebraska Secretary of State",
+        "sourceUrl": "https://sos.nebraska.gov/sites/default/files/doc/2002%20General.pdf"
       },
       {
         "year": 1998,
@@ -7771,7 +8096,9 @@
           { "name": "Bill Hoppner", "party": "democratic", "label": "Democratic", "votes": 250678 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nebraska Secretary of State",
+        "sourceUrl": "https://govdocs.nebraska.gov/epubs/S1200/S001.html"
       },
       {
         "year": 1994,
@@ -7788,7 +8115,9 @@
           { "name": "Gene Spence", "party": "republican", "label": "Republican", "votes": 148230 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nebraska Secretary of State",
+        "sourceUrl": "https://govdocs.nebraska.gov/epubs/S1200/S001.html"
       },
       {
         "year": 1990,
@@ -7805,7 +8134,9 @@
           { "name": "Kay Orr", "party": "republican", "label": "Republican", "votes": 288741 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nebraska Secretary of State",
+        "sourceUrl": "https://govdocs.nebraska.gov/epubs/S1200/S001.html"
       },
       {
         "year": 1986,
@@ -7828,6 +8159,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Nebraska_gubernatorial_election"
       },
       {
@@ -7846,6 +8178,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Nebraska_gubernatorial_election"
       },
       {
@@ -7869,6 +8202,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Nebraska_gubernatorial_election"
       }
     ],
@@ -8088,7 +8422,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Harvard Election Data Archive",
+        "sourceUrl": "https://doi.org/10.7910/DVN/YN4TLR"
       },
       {
         "year": 2002,
@@ -8104,7 +8440,9 @@
           { "name": "Mark Fernald", "party": "democratic", "label": "Democratic", "votes": 169277 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Harvard Election Data Archive",
+        "sourceUrl": "https://doi.org/10.7910/DVN/YN4TLR"
       },
       {
         "year": 2000,
@@ -8125,7 +8463,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Harvard Election Data Archive",
+        "sourceUrl": "https://doi.org/10.7910/DVN/YN4TLR"
       },
       {
         "year": 1998,
@@ -8142,7 +8482,9 @@
           { "name": "Ken Blevens", "party": "other", "label": "Libertarian", "votes": 8655 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral56newh"
       },
       {
         "year": 1996,
@@ -8170,7 +8512,9 @@
           { "name": "Robert P. Kingsbury", "party": "other", "label": "Libertarian", "votes": 5974 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral55newh"
       },
       {
         "year": 1994,
@@ -8187,7 +8531,9 @@
           { "name": "Steve Winter", "party": "other", "label": "Libertarian", "votes": 13709 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral54newh"
       },
       {
         "year": 1992,
@@ -8209,7 +8555,9 @@
           { "name": "Miriam F. Luce", "party": "other", "label": "Libertarian", "votes": 20663 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral53newh"
       },
       {
         "year": 1990,
@@ -8232,6 +8580,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_New_Hampshire_gubernatorial_election"
       },
       {
@@ -8254,7 +8603,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral51newh"
       },
       {
         "year": 1986,
@@ -8275,7 +8626,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral50newh"
       },
       {
         "year": 1984,
@@ -8291,7 +8644,9 @@
           { "name": "Chris Spirou", "party": "democratic", "label": "Democratic", "votes": 127156 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral49newh"
       },
       {
         "year": 1982,
@@ -8319,6 +8674,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_New_Hampshire_gubernatorial_election"
       },
       {
@@ -8341,7 +8697,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral47newh"
       },
       {
         "year": 1978,
@@ -8369,7 +8727,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral46newh"
       },
       {
         "year": 1976,
@@ -8386,7 +8746,9 @@
           { "name": "Harry Spanos", "party": "democratic", "label": "Democratic", "votes": 145015 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Hampshire Secretary of State",
+        "sourceUrl": "https://archive.org/details/manualforgeneral45newh"
       }
     ],
     "NJ": [
@@ -8487,7 +8849,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Jersey Division of Elections",
+        "sourceUrl": "https://www.nj.gov/state/elections/election-information-results.shtml"
       },
       {
         "year": 2001,
@@ -8515,7 +8879,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Jersey Division of Elections",
+        "sourceUrl": "https://www.nj.gov/state/elections/election-information-results.shtml"
       },
       {
         "year": 1997,
@@ -8537,7 +8903,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Jersey Division of Elections",
+        "sourceUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/1997/1997-general-election-results-governor.pdf"
       },
       {
         "year": 1993,
@@ -8560,6 +8928,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1993_New_Jersey_gubernatorial_election"
       },
       {
@@ -8583,6 +8952,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1989_New_Jersey_gubernatorial_election"
       },
       {
@@ -8601,6 +8971,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1985_New_Jersey_gubernatorial_election"
       },
       {
@@ -8624,6 +8995,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1981_New_Jersey_gubernatorial_election"
       },
       {
@@ -8646,7 +9018,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New Jersey Division of Elections",
+        "sourceUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/1920-1970/1977-general-election.pdf"
       }
     ],
     "NM": [
@@ -8771,7 +9145,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-nm"
       },
       {
         "year": 1998,
@@ -8793,6 +9169,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1998_New_Mexico_gubernatorial_election"
       },
       {
@@ -8811,6 +9188,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_New_Mexico_gubernatorial_election"
       },
       {
@@ -8829,6 +9207,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_New_Mexico_gubernatorial_election"
       },
       {
@@ -8846,6 +9225,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_New_Mexico_gubernatorial_election"
       },
       {
@@ -8863,6 +9243,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_New_Mexico_gubernatorial_election"
       },
       {
@@ -8885,6 +9266,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_New_Mexico_gubernatorial_election"
       }
     ],
@@ -9039,7 +9421,9 @@
           { "name": "Norton, Jerry L", "party": "other", "label": "None given", "votes": 5519 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-nv"
       },
       {
         "year": 1998,
@@ -9061,7 +9445,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nevada Secretary of State",
+        "sourceUrl": "https://www.nvsos.gov/sos/elections/election-information/election-results"
       },
       {
         "year": 1994,
@@ -9077,7 +9463,9 @@
           { "name": "Jim Gibbons", "party": "republican", "label": "Republican", "votes": 156875 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Nevada Secretary of State",
+        "sourceUrl": "https://nvsos.gov/MF-397/NV-1994-primary-and-general.pdf"
       },
       {
         "year": 1990,
@@ -9096,6 +9484,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Nevada_gubernatorial_election"
       },
       {
@@ -9119,6 +9508,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Nevada_gubernatorial_election"
       },
       {
@@ -9143,6 +9533,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Nevada_gubernatorial_election"
       },
       {
@@ -9172,6 +9563,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Nevada_gubernatorial_election"
       }
     ],
@@ -9306,7 +9698,9 @@
           { "name": "Golisano Donohue", "party": "other", "label": "None given", "votes": 654016 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New York State Board of Elections",
+        "sourceUrl": "https://www.elections.ny.gov/NYSBOE/elections/"
       },
       {
         "year": 1998,
@@ -9342,7 +9736,9 @@
           { "name": "Al Lewis", "party": "other", "label": "Green", "votes": 52533 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New York State Board of Elections",
+        "sourceUrl": "http://www.elections.state.ny.us/elections/election.htm"
       },
       {
         "year": 1994,
@@ -9371,7 +9767,9 @@
           { "name": "Robert L. Walsh", "party": "other", "label": "Right To Life", "votes": 67750 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New York State Board of Elections",
+        "sourceUrl": "http://www.elections.state.ny.us/elections/election.htm"
       },
       {
         "year": 1990,
@@ -9395,7 +9793,9 @@
           { "name": "Wein", "party": "other", "label": "Right To Life", "votes": 137804 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New York State Board of Elections",
+        "sourceUrl": "https://archive.org/details/micro_IA40706939_0195"
       },
       {
         "year": 1986,
@@ -9418,7 +9818,9 @@
           { "name": "Denis Dillon", "party": "other", "label": "Right To Life", "votes": 130802 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "New York State Board of Elections",
+        "sourceUrl": "https://archive.org/details/micro_IA40706926_0008"
       },
       {
         "year": 1982,
@@ -9436,6 +9838,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_New_York_gubernatorial_election"
       },
       {
@@ -9460,6 +9863,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_New_York_gubernatorial_election"
       }
     ],
@@ -9602,7 +10006,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-oh"
       },
       {
         "year": 1998,
@@ -9619,7 +10025,9 @@
           { "name": "Lee Fisher", "party": "democratic", "label": "Democratic", "votes": 1498956 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Ohio Secretary of State",
+        "sourceUrl": "https://www.ohiosos.gov/elections/election-results-and-data/"
       },
       {
         "year": 1994,
@@ -9641,7 +10049,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Ohio Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706953_0173"
       },
       {
         "year": 1990,
@@ -9663,7 +10073,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Ohio Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706942_0388"
       },
       {
         "year": 1986,
@@ -9685,7 +10097,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Ohio Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706926_0051"
       },
       {
         "year": 1982,
@@ -9707,7 +10121,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Ohio Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706919_0320"
       },
       {
         "year": 1978,
@@ -9737,6 +10153,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Ohio_gubernatorial_election"
       }
     ],
@@ -9881,7 +10298,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oklahoma State Election Board",
+        "sourceUrl": "https://oklahoma.gov/elections/elections-results.html"
       },
       {
         "year": 1998,
@@ -9898,7 +10317,9 @@
           { "name": "Laura Boyd", "party": "democratic", "label": "Democratic", "votes": 357552 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oklahoma State Election Board",
+        "sourceUrl": "https://oklahoma.gov/elections/elections-results/election-results/1998-election-results/98gshell.html"
       },
       {
         "year": 1994,
@@ -9915,7 +10336,9 @@
           { "name": "Wes Watkins", "party": "independent", "label": "Independent", "votes": 233336 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oklahoma State Election Board",
+        "sourceUrl": "https://oklahoma.gov/elections/elections-results.html"
       },
       {
         "year": 1990,
@@ -9931,7 +10354,9 @@
           { "name": "Bill Price", "party": "republican", "label": "Republican", "votes": 297584 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oklahoma State Election Board",
+        "sourceUrl": "https://digitalprairie.ok.gov/digital/collection/stgovpub/id/9947"
       },
       {
         "year": 1986,
@@ -9960,6 +10385,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Oklahoma_gubernatorial_election"
       },
       {
@@ -9978,6 +10404,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Oklahoma_gubernatorial_election"
       },
       {
@@ -9996,6 +10423,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Oklahoma_gubernatorial_election"
       }
     ],
@@ -10165,7 +10593,9 @@
           { "name": "Cox", "party": "other", "label": "None given", "votes": 57760 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://sos.oregon.gov/elections/pages/historical-data.aspx"
       },
       {
         "year": 1998,
@@ -10182,7 +10612,9 @@
           { "name": "Bill Sizemore", "party": "republican", "label": "Republican", "votes": 334001 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://records.sos.state.or.us/ORSOSWebDrawer/Record/6920722/File/document"
       },
       {
         "year": 1994,
@@ -10207,6 +10639,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1994_Oregon_gubernatorial_election"
       },
       {
@@ -10230,7 +10663,9 @@
           { "name": "Fred Oerther", "party": "other", "label": "Libertarian", "votes": 14583 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706939_0266"
       },
       {
         "year": 1986,
@@ -10247,7 +10682,9 @@
           { "name": "Norma Paulus", "party": "republican", "label": "Republican", "votes": 506986 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706926_0078"
       },
       {
         "year": 1982,
@@ -10270,7 +10707,9 @@
           { "name": "Paul Cleveland", "party": "other", "label": "Libertarian", "votes": 27394 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706913_0253"
       },
       {
         "year": 1978,
@@ -10292,7 +10731,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Oregon Secretary of State",
+        "sourceUrl": "https://records.sos.state.or.us/ORSOSWebDrawer/Record/8411046/File/document"
       }
     ],
     "PA": [
@@ -10410,7 +10851,9 @@
           { "name": "Michael Morrill", "party": "other", "label": "None given", "votes": 38378 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-pa"
       },
       {
         "year": 1998,
@@ -10428,7 +10871,9 @@
           { "name": "Ken V. Krawchuk", "party": "other", "label": "None given", "votes": 33591 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Pennsylvania Department of State",
+        "sourceUrl": "https://www.pa.gov/agencies/dos/resources/voting-and-elections-resources/voting-and-election-statistics/election-data"
       },
       {
         "year": 1994,
@@ -10451,7 +10896,9 @@
           { "name": "Peg Luksik", "party": "other", "label": "None given", "votes": 459735 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Pennsylvania Department of State",
+        "sourceUrl": "https://www.pa.gov/agencies/dos/resources/voting-and-elections-resources/voting-and-election-statistics/election-data"
       },
       {
         "year": 1990,
@@ -10468,6 +10915,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Pennsylvania_gubernatorial_election"
       },
       {
@@ -10491,6 +10939,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Pennsylvania_gubernatorial_election"
       },
       {
@@ -10520,6 +10969,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Pennsylvania_gubernatorial_election"
       }
     ],
@@ -10619,7 +11069,9 @@
           { "name": "Myrth York", "party": "democratic", "label": "Democratic", "votes": 150229 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://www.ri.gov/election/results/"
       },
       {
         "year": 1998,
@@ -10636,7 +11088,9 @@
           { "name": "Myrth York", "party": "democratic", "label": "Democratic", "votes": 129105 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/election-publications"
       },
       {
         "year": 1994,
@@ -10653,7 +11107,9 @@
           { "name": "Myrth York", "party": "democratic", "label": "Democratic", "votes": 157361 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/election-publications"
       },
       {
         "year": 1992,
@@ -10675,7 +11131,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/election-publications"
       },
       {
         "year": 1990,
@@ -10691,7 +11149,9 @@
           { "name": "Edward Diprete", "party": "republican", "label": "Republican", "votes": 92177 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1990%20Count%20Book.pdf"
       },
       {
         "year": 1988,
@@ -10712,7 +11172,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1988%20Count%20Book.pdf"
       },
       {
         "year": 1986,
@@ -10740,7 +11202,9 @@
           { "name": "Tony Affigne", "party": "independent", "label": "Independent", "votes": 3481 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1986%20Count%20Book.pdf"
       },
       {
         "year": 1984,
@@ -10761,7 +11225,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1984%20Count%20Book.pdf"
       },
       {
         "year": 1982,
@@ -10789,7 +11255,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1982%20Count%20Book.pdf"
       },
       {
         "year": 1980,
@@ -10805,7 +11273,9 @@
           { "name": "Buddy Cianci", "party": "republican", "label": "Republican", "votes": 106729 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1980%20Count%20Book.pdf"
       },
       {
         "year": 1978,
@@ -10832,7 +11302,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1978%20Count%20Book.pdf"
       },
       {
         "year": 1976,
@@ -10849,7 +11321,9 @@
           { "name": "James L. Taft", "party": "republican", "label": "Republican", "votes": 178254 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Rhode Island Board of Elections",
+        "sourceUrl": "https://elections.ri.gov/publications/Election_Publications/Countbooks/1976%20Count%20Book.pdf"
       }
     ],
     "SC": [
@@ -10982,7 +11456,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Carolina State Election Commission",
+        "sourceUrl": "https://scvotes.gov/election-results/"
       },
       {
         "year": 1998,
@@ -10999,7 +11475,9 @@
           { "name": "David Beasley", "party": "republican", "label": "Republican", "votes": 484088 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Carolina State Election Commission",
+        "sourceUrl": "https://scvotes.gov/election-results/"
       },
       {
         "year": 1994,
@@ -11021,7 +11499,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Carolina State Election Commission",
+        "sourceUrl": "https://scvotes.gov/election-results/"
       },
       {
         "year": 1990,
@@ -11050,6 +11530,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_South_Carolina_gubernatorial_election"
       },
       {
@@ -11068,6 +11549,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_South_Carolina_gubernatorial_election"
       },
       {
@@ -11089,7 +11571,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Carolina State Election Commission",
+        "sourceUrl": "https://scvotes.gov/wp-content/uploads/2022/08/Election_Report_1982-1983.pdf"
       },
       {
         "year": 1978,
@@ -11112,6 +11596,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_South_Carolina_gubernatorial_election"
       }
     ],
@@ -11225,7 +11710,9 @@
           { "name": "Jim Abbott", "party": "democratic", "label": "Democratic", "votes": 140263 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Dakota Secretary of State",
+        "sourceUrl": "https://sdsos.gov/elections-voting/election-resources/election-history/election-history-search.aspx"
       },
       {
         "year": 1998,
@@ -11248,7 +11735,9 @@
           { "name": "Ronald Wieczorek", "party": "other", "label": "I Party", "votes": 3704 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Dakota Secretary of State",
+        "sourceUrl": "https://sdsos.gov/elections-voting/election-resources/election-history/election-history-search.aspx"
       },
       {
         "year": 1994,
@@ -11265,7 +11754,9 @@
           { "name": "Jim Beddow", "party": "democratic", "label": "Democratic", "votes": 126273 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Dakota Secretary of State",
+        "sourceUrl": "https://sdsos.gov/elections-voting/election-resources/election-history/election-history-search.aspx"
       },
       {
         "year": 1990,
@@ -11286,7 +11777,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Dakota Secretary of State",
+        "sourceUrl": "https://sdsos.gov/elections-voting/election-resources/election-history/election-history-search.aspx"
       },
       {
         "year": 1986,
@@ -11307,7 +11800,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "South Dakota Secretary of State",
+        "sourceUrl": "https://sdsos.gov/elections-voting/assets/historicalelectiondata/1986G.pdf"
       },
       {
         "year": 1982,
@@ -11329,6 +11824,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_South_Dakota_gubernatorial_election"
       },
       {
@@ -11351,6 +11847,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_South_Dakota_gubernatorial_election"
       }
     ],
@@ -11478,7 +11975,9 @@
           { "name": "Van Hilleary", "party": "republican", "label": "Republican", "votes": 786803 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-tn"
       },
       {
         "year": 1998,
@@ -11499,7 +11998,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Tennessee Secretary of State",
+        "sourceUrl": "https://sos.tn.gov/elections/results#1998-governor.pdf"
       },
       {
         "year": 1994,
@@ -11516,7 +12017,9 @@
           { "name": "Phil Bredesen", "party": "democratic", "label": "Democratic", "votes": 664252 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Tennessee Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706953_0275"
       },
       {
         "year": 1990,
@@ -11545,7 +12048,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Tennessee Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706939_0340"
       },
       {
         "year": 1986,
@@ -11562,6 +12067,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Tennessee_gubernatorial_election"
       },
       {
@@ -11579,6 +12085,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Tennessee_gubernatorial_election"
       },
       {
@@ -11596,6 +12103,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Tennessee_gubernatorial_election"
       }
     ],
@@ -11736,7 +12244,9 @@
           { "name": "Jeff Daiell", "party": "other", "label": "Libertarian", "votes": 66720 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://elections.sos.state.tx.us/"
       },
       {
         "year": 1998,
@@ -11753,7 +12263,9 @@
           { "name": "Garry Mauro", "party": "democratic", "label": "Democratic", "votes": 1165592 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://elections.sos.state.tx.us/"
       },
       {
         "year": 1994,
@@ -11770,7 +12282,9 @@
           { "name": "Ann Richards", "party": "democratic", "label": "Democratic", "votes": 2016928 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://elections.sos.state.tx.us/"
       },
       {
         "year": 1990,
@@ -11792,7 +12306,9 @@
           { "name": "Jeff Daiell", "party": "other", "label": "Libertarian", "votes": 129128 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706943_0094"
       },
       {
         "year": 1986,
@@ -11810,7 +12326,9 @@
           { "name": "Theresa S. Doyle", "party": "other", "label": "Libertarian", "votes": 41977 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706926_0170"
       },
       {
         "year": 1982,
@@ -11832,7 +12350,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Texas Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706913_0346"
       },
       {
         "year": 1978,
@@ -11850,6 +12370,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Texas_gubernatorial_election"
       }
     ],
@@ -12032,7 +12553,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Utah Lieutenant Governor's Office of Elections",
+        "sourceUrl": "https://vote.utah.gov/historical-election-results/"
       },
       {
         "year": 2000,
@@ -12054,7 +12577,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Utah Lieutenant Governor's Office of Elections",
+        "sourceUrl": "https://vote.utah.gov/historical-election-results/"
       },
       {
         "year": 1996,
@@ -12070,7 +12595,9 @@
           { "name": "Jim Bradley", "party": "democratic", "label": "Democratic", "votes": 156616 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Utah Lieutenant Governor's Office",
+        "sourceUrl": "https://vote.utah.gov/wp-content/uploads/2023/09/1996Gen.pdf"
       },
       {
         "year": 1992,
@@ -12091,7 +12618,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Utah Lieutenant Governor's Office",
+        "sourceUrl": "https://vote.utah.gov/wp-content/uploads/2023/09/1992Gen.pdf"
       },
       {
         "year": 1988,
@@ -12115,6 +12644,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1988_Utah_gubernatorial_election"
       },
       {
@@ -12133,6 +12663,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1984_Utah_gubernatorial_election"
       },
       {
@@ -12151,6 +12682,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Utah_gubernatorial_election"
       },
       {
@@ -12175,6 +12707,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Utah_gubernatorial_election"
       }
     ],
@@ -12290,7 +12823,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 2001,
@@ -12307,7 +12842,9 @@
           { "name": "M. L. Earley", "party": "republican", "label": "Republican", "votes": 887234 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1997,
@@ -12330,7 +12867,9 @@
           { "name": "Sue Harris DeBauche", "party": "other", "label": "Reform", "votes": 25955 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1993,
@@ -12352,7 +12891,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1989,
@@ -12374,7 +12915,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1985,
@@ -12396,7 +12939,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1981,
@@ -12418,7 +12963,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       },
       {
         "year": 1977,
@@ -12435,7 +12982,9 @@
           { "name": "Henry Howell", "party": "democratic", "label": "Democratic", "votes": 541319 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Virginia Department of Elections",
+        "sourceUrl": "https://historical.elections.virginia.gov"
       }
     ],
     "VT": [
@@ -12687,7 +13236,9 @@
           { "name": "Cris Ericson", "party": "other", "label": "Marijuana", "votes": 4221 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 2002,
@@ -12710,7 +13261,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 2000,
@@ -12733,7 +13286,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1998,
@@ -12756,7 +13311,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1996,
@@ -12788,7 +13345,9 @@
           { "name": "Neil Randall", "party": "other", "label": "Libertarian", "votes": 2916 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1994,
@@ -12816,7 +13375,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1992,
@@ -12844,7 +13405,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1990,
@@ -12862,7 +13425,9 @@
           { "name": "David Atkinson", "party": "other", "label": "Libertarian", "votes": 2777 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1988,
@@ -12890,7 +13455,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1986,
@@ -12913,7 +13480,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1984,
@@ -12935,7 +13504,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1982,
@@ -12957,7 +13528,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1980,
@@ -12986,7 +13559,9 @@
           { "name": "Bruce Cullen", "party": "independent", "label": "Independent", "votes": 2263 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1978,
@@ -13013,7 +13588,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       },
       {
         "year": 1976,
@@ -13040,7 +13617,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Vermont Secretary of State",
+        "sourceUrl": "https://electionarchive.vermont.gov"
       }
     ],
     "WA": [
@@ -13145,7 +13724,9 @@
           { "name": "Dino Rossi", "party": "republican", "label": "Republican", "votes": 1373232 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-wa"
       },
       {
         "year": 2000,
@@ -13162,7 +13743,9 @@
           { "name": "John Carlson", "party": "republican", "label": "Republican", "votes": 980060 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-wa"
       },
       {
         "year": 1996,
@@ -13183,7 +13766,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Washington Secretary of State",
+        "sourceUrl": "https://www.sos.wa.gov/elections/results_report.aspx"
       },
       {
         "year": 1992,
@@ -13204,7 +13789,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Washington Secretary of State",
+        "sourceUrl": "https://www.sos.wa.gov/elections/results_report.aspx"
       },
       {
         "year": 1988,
@@ -13220,7 +13807,9 @@
           { "name": "Bob Williams", "party": "republican", "label": "Republican", "votes": 708481 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Washington Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706933_0132"
       },
       {
         "year": 1984,
@@ -13241,7 +13830,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Washington Secretary of State",
+        "sourceUrl": "https://archive.org/details/micro_IA40706920_0022"
       },
       {
         "year": 1980,
@@ -13263,6 +13854,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1980_Washington_gubernatorial_election"
       },
       {
@@ -13286,6 +13878,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_Washington_gubernatorial_election"
       }
     ],
@@ -13417,7 +14010,9 @@
           { "name": "Jim Young", "party": "other", "label": "None given", "votes": 44111 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-wi"
       },
       {
         "year": 1998,
@@ -13433,7 +14028,9 @@
           { "name": "Ed Garvey", "party": "democratic", "label": "Democratic", "votes": 679553 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Elections Board",
+        "sourceUrl": "https://search.library.wisc.edu/digital/A4K4QRBLSRUNJE8R"
       },
       {
         "year": 1994,
@@ -13449,7 +14046,9 @@
           { "name": "Chuck Chvala", "party": "democratic", "label": "Democratic", "votes": 482850 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Elections Board",
+        "sourceUrl": "https://search.library.wisc.edu/digital/AYPHDP7TNI56WH8E"
       },
       {
         "year": 1990,
@@ -13465,7 +14064,9 @@
           { "name": "Thomas Loftus", "party": "democratic", "label": "Democratic", "votes": 576280 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Legislative Reference Bureau",
+        "sourceUrl": "https://archive.org/details/micro_IA40706939_0451"
       },
       {
         "year": 1986,
@@ -13487,7 +14088,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Legislative Reference Bureau",
+        "sourceUrl": "https://archive.org/details/micro_IA40706929_0409"
       },
       {
         "year": 1982,
@@ -13509,7 +14112,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Legislative Reference Bureau",
+        "sourceUrl": "https://archive.org/details/micro_IA40706917_0074"
       },
       {
         "year": 1978,
@@ -13531,7 +14136,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wisconsin Legislative Reference Bureau",
+        "sourceUrl": "https://archive.org/details/micro_IA40706910_0093"
       }
     ],
     "WV": [
@@ -13689,7 +14296,9 @@
           { "name": "Monty Warner", "party": "republican", "label": "Republican", "votes": 253131 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Secretary of State",
+        "sourceUrl": "https://sos.wv.gov/elections/election-data/historical-election-results-and-turnout"
       },
       {
         "year": 2000,
@@ -13712,7 +14321,9 @@
           { "name": "Denise Giardina", "party": "other", "label": "None given", "votes": 10416 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "OpenElections",
+        "sourceUrl": "https://github.com/openelections/openelections-data-wv"
       },
       {
         "year": 1996,
@@ -13734,7 +14345,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Secretary of State",
+        "sourceUrl": "https://archive.org/details/1996GeneralElectionOfficialElectionReturns"
       },
       {
         "year": 1992,
@@ -13756,7 +14369,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Secretary of State",
+        "sourceUrl": "https://archive.org/details/1996GeneralElectionOfficialElectionReturns"
       },
       {
         "year": 1988,
@@ -13777,7 +14392,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Legislature",
+        "sourceUrl": "https://www.wvlegislature.gov/legisdocs/publications/bluebook/WVS_Bluebook_1989.pdf"
       },
       {
         "year": 1984,
@@ -13793,7 +14410,9 @@
           { "name": "Clyde M. See", "party": "democratic", "label": "Democratic", "votes": 346565 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Legislature",
+        "sourceUrl": "https://www.wvlegislature.gov/legisdocs/publications/bluebook/WVS_Bluebook_1985.pdf"
       },
       {
         "year": 1980,
@@ -13815,7 +14434,9 @@
           }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "West Virginia Legislature",
+        "sourceUrl": "https://www.wvlegislature.gov/legisdocs/publications/bluebook/WVS_Bluebook_1981.pdf"
       },
       {
         "year": 1976,
@@ -13838,6 +14459,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1976_West_Virginia_gubernatorial_election"
       }
     ],
@@ -13963,7 +14585,9 @@
           { "name": "Eli Bebout", "party": "republican", "label": "Republican", "votes": 88873 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wyoming Secretary of State",
+        "sourceUrl": "https://sos.wyo.gov/Elections/State/ElectionResults.aspx"
       },
       {
         "year": 1998,
@@ -13985,7 +14609,9 @@
           { "name": "Dave Dawson", "party": "other", "label": "Libertarian", "votes": 6899 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wyoming Secretary of State",
+        "sourceUrl": "https://sos.wyo.gov/Elections/State/ElectionResults.aspx"
       },
       {
         "year": 1994,
@@ -14002,7 +14628,9 @@
           { "name": "Kathy Karpan", "party": "democratic", "label": "Democratic", "votes": 80747 }
         ],
         "outcome": "won",
-        "source": "ciftci"
+        "source": "ciftci",
+        "sourceName": "Wyoming State Archives",
+        "sourceUrl": "https://wyoarchives.wyo.gov/"
       },
       {
         "year": 1990,
@@ -14019,6 +14647,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1990_Wyoming_gubernatorial_election"
       },
       {
@@ -14036,6 +14665,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1986_Wyoming_gubernatorial_election"
       },
       {
@@ -14058,6 +14688,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1982_Wyoming_gubernatorial_election"
       },
       {
@@ -14080,6 +14711,7 @@
         ],
         "outcome": "won",
         "source": "ciftci-wikipedia",
+        "sourceName": "Wikipedia",
         "sourceUrl": "https://en.wikipedia.org/wiki/1978_Wyoming_gubernatorial_election"
       }
     ]
