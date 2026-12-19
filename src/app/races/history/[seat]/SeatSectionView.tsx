@@ -1,4 +1,5 @@
 import Chip from "@mui/material/Chip";
+import Link from "next/link";
 
 import { barCandidates, outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
@@ -6,7 +7,11 @@ import type { PastResult, SeatSection } from "@/lib/history/seat.ts";
 
 const votes = new Intl.NumberFormat("en-US");
 
-const PastResultCard = ({ result }: { result: PastResult }) => (
+// A link to the polls published before one election (E-44), on the card for that election only,
+// so it never suggests the polls belong to a district drawn on other lines.
+export type PollLink = { href: string; label: string };
+
+const PastResultCard = ({ result, polls }: { result: PastResult; polls: readonly PollLink[] }) => (
   <article
     aria-label={resultHeading(result)}
     className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4"
@@ -24,6 +29,41 @@ const PastResultCard = ({ result }: { result: PastResult }) => (
         ? "Total votes not reported."
         : `Total: ${votes.format(result.totalVotes)} votes.`}
     </p>
+    {result.source === "ciftci-wikipedia" && result.sourceUrl !== undefined && (
+      <p className="text-xs text-muted">
+        Result per{" "}
+        <a
+          href={result.sourceUrl}
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2"
+        >
+          Wikipedia
+        </a>{" "}
+        (CC BY-SA 4.0), via the Elections Archive.
+      </p>
+    )}
+    {result.source === "ciftci" && result.sourceUrl !== undefined && (
+      <p className="text-xs text-muted">
+        Figures from{" "}
+        <a
+          href={result.sourceUrl}
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2"
+        >
+          {result.sourceName ?? "the source"}
+        </a>
+        , via the Elections Archive.
+      </p>
+    )}
+    {polls.map((poll) => (
+      <Link
+        key={poll.href}
+        href={poll.href}
+        className="w-fit text-sm text-accent underline underline-offset-2"
+      >
+        {poll.label}
+      </Link>
+    ))}
   </article>
 );
 
@@ -31,8 +71,10 @@ const PastResultCard = ({ result }: { result: PastResult }) => (
 export const SeatSectionView = ({
   section,
   breakLabel,
+  pollsFor,
 }: {
   section: SeatSection;
+  pollsFor: (result: PastResult) => readonly PollLink[];
   // Shown above the section when it starts a new set of district lines.
   breakLabel?: string;
 }) => (
@@ -60,7 +102,7 @@ export const SeatSectionView = ({
         <li
           key={`${result.year}-${result.special}-${result.runoff}-${result.candidates[0]?.name ?? ""}`}
         >
-          <PastResultCard result={result} />
+          <PastResultCard result={result} polls={pollsFor(result)} />
         </li>
       ))}
     </ul>

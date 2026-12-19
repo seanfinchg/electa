@@ -53,7 +53,7 @@ without asking anyone.
 | E-36 | done        | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
 | E-37 | in-progress | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
 | E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
-| E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
+| E-39 | in-progress | P2       | Full results history: every past US election, all four offices         | E-15      |
 | E-44 | in-progress | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
 | E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
@@ -194,7 +194,8 @@ without asking anyone.
 ### E-15 Race history
 
 - `/races/<seat>` history: past winners and margins for every House seat, Senate class and
-  governorship, from MIT Election Data + Science Lab (CC0), with the source on screen.
+  governorship, from MIT Election Data + Science Lab (CC0), with the source on screen. House
+  reaches back to 1976 since E-39 (D-44).
 - Note: district lines change; history is shown per district number with the plan year.
 - Shipped at `/races/history/<seat>` (`/races/[id]` is E-7's): Senate 1976–2024 (MEDSL to 2004,
   then Cha–Kuriwaki–Snyder, CC0), House and governor 2006–2024 (Cha–Kuriwaki–Snyder; MEDSL's
@@ -326,6 +327,15 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   Congressional Election" (public domain, 1920 on); FEC "Federal Elections" (public domain, 1982
   on); ICPSR 0001 historical returns 1824–1968 (check redistribution terms); state canvass
   reports for governors; Wikipedia only as a credited CC BY-SA fallback.
+- House 1976–2004 shipped (D-44, D-45): MEDSL's House file (v12, CC0) via TidyTuesday's pinned
+  copy, so every House seat's history now runs 1976–2024 and `/shifts/house` from 1978. Louisiana
+  members elected in the open primary show "won in the primary" with no count.
+- Governors 1976–2005 shipped (D-46): Ciftci's Elections Archive (CC BY 4.0), read from its
+  API; 381 races, 130 of them Wikipedia-read and credited as such. Gaps: AZ 1990,
+  KY 1991 and 1995, PA 1978, CA 2002 (permission pending), Louisiana runoffs.
+- Still to do: governors before 2006 (no clean licensed source found; DATA-SOURCES lists what
+  was checked), House specials before 2006, Louisiana Senate placeholders (shown as unopposed),
+  county results (E-21).
 
 ### E-44 Past polls (Sean, 2026-12-18)
 
@@ -341,7 +351,7 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   last poll, 538's result shares, and a link to the race's result page (E-15, E-22).
 - Still to do: 2024 polls (VoteHub history, if its terms and API allow); full fieldwork dates and
   populations (538's archived per-cycle poll files, if licensed); primaries and the generic
-  ballot; a link from each seat history and presidential page to its past polls.
+  ballot. Done with E-39: each seat-history card and presidential page links to its past polls.
 
 ### E-30 CivicDuty link
 

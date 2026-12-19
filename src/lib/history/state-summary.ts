@@ -44,7 +44,11 @@ const latestSenate = (results: readonly PastResult[], state: string): LatestSeat
 
 export const winnerParty = (result: PastResult): Party | undefined => {
   const { outcome } = result;
-  return outcome.kind === "won" || outcome.kind === "unopposed" ? outcome.winner.party : undefined;
+  return outcome.kind === "won" ||
+    outcome.kind === "unopposed" ||
+    outcome.kind === "primary-not-included"
+    ? outcome.winner.party
+    : undefined;
 };
 
 const delegationOf = (house: readonly LatestSeat[]): DelegationCount[] => {
