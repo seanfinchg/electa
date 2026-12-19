@@ -41,3 +41,10 @@ export type Poll = {
   // The pollster's or sponsor's own release (http or https only).
   sourceUrl?: string;
 };
+
+// What Electa's average and trend chart read from a poll. Past polls from other datasets map into
+// this shape without being tied to a current election or race key.
+export type AverageInput = Pick<
+  Poll,
+  "id" | "pollster" | "startDate" | "endDate" | "population" | "internal" | "answers"
+>;

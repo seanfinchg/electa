@@ -7,6 +7,7 @@
 // Sources (docs/DATA-SOURCES.md):
 //   - MIT Election Data and Science Lab: Senate 1976–2004.
 //   - Cha, Kuriwaki and Snyder: Senate, House and governor 2006–2024 (records winners and runoffs).
+//   - MIT Election Data and Science Lab: president by state 1976–2024 (public/history/president.json).
 // Downloads are cached in .local/history. The output keeps the leading candidates of each race
 // and sums the rest (scripts/history/common.ts), so the files stay small enough to commit.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -18,11 +19,13 @@ import {
   type PastElection,
 } from "../src/lib/history/schema.ts";
 import { CKS_CANDIDATES } from "../src/lib/sources/cks/source.ts";
-import { MEDSL_SENATE } from "../src/lib/sources/medsl/source.ts";
+import { PresidentFileSchema } from "../src/lib/history/president-schema.ts";
+import { MEDSL_PRESIDENT, MEDSL_SENATE } from "../src/lib/sources/medsl/source.ts";
 import { cksElections } from "./history/cks.ts";
 import { byNewest, withSenateClasses, type SeatElection } from "./history/common.ts";
 import { parseDelimited } from "./history/delimited.ts";
 import { medslSenate } from "./history/medsl.ts";
+import { medslPresident } from "./history/medsl-president.ts";
 
 const CACHE = ".local/history";
 const OUT = "public/history";
@@ -77,6 +80,16 @@ const main = async () => {
   );
   write("house", cksElections(cksRows, "H"));
   write("governor", cksElections(cksRows, "G"));
+
+  const president = PresidentFileSchema.parse(
+    medslPresident(parseDelimited(await download(MEDSL_PRESIDENT), ",")),
+  );
+  const json = JSON.stringify(president);
+  writeFileSync(`${OUT}/president.json`, `${json}\n`);
+  const years = Object.keys(president.years);
+  process.stdout.write(
+    `president: ${years.length} elections, ${years[0]}–${years.at(-1)}, ${Math.round(json.length / 1024)} KB\n`,
+  );
 };
 
 await main();
