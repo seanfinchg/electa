@@ -13,6 +13,8 @@ const DatasetIdSchema = z.enum([
   "medsl-house",
   "cks-candidates",
   "medsl-president",
+  "ciftci",
+  "ciftci-wikipedia",
 ]);
 export type DatasetId = z.infer<typeof DatasetIdSchema>;
 
@@ -54,6 +56,9 @@ const PastElectionSchema = z.object({
   candidates: z.array(PastCandidateSchema),
   outcome: OutcomeSchema,
   source: DatasetIdSchema,
+  // The page the figures were read from, when the dataset passes one on for each race
+  // (Wikipedia articles via the Elections Archive, whose licence asks for a link).
+  sourceUrl: z.url().optional(),
 });
 export type PastElection = z.infer<typeof PastElectionSchema>;
 
@@ -78,8 +83,9 @@ export type DatasetSource = {
   url: string;
   // Dataverse file id of the file the build reads, pinned to that version, and the form it is
   // read in: the uploaded CSV, or Dataverse's tab-separated export (when the upload is Stata).
-  fileId: number;
-  format: "csv" | "tab";
+  // Absent for a dataset the build reads from a snapshot committed to the repo (data/).
+  fileId?: number;
+  format?: "csv" | "tab";
   // Where the build fetches the file instead, when Dataverse gates it behind a guestbook form: a
   // CC0 copy of the same version, pinned to a commit and checked against its SHA-256.
   mirror?: { url: string; sha256: string; note: string };

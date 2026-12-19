@@ -8,6 +8,9 @@
 //   - MIT Election Data and Science Lab: Senate 1976–2004, and House 1976–2004 (its House file is
 //     read from TidyTuesday's pinned CC0 copy, since Dataverse gates it behind a guestbook form).
 //   - Cha, Kuriwaki and Snyder: Senate, House and governor 2006–2024 (records winners and runoffs).
+//   - Firat Ciftci's Elections Archive: governor 1976–2005, read from the snapshot that
+//     scripts/fetch-ciftci-governors.ts records in .local/history (run it first; the build itself
+//     never calls the archive's API).
 //   - MIT Election Data and Science Lab: president by state 1976–2024 (public/history/president.json).
 // Downloads are cached in .local/history. The output keeps the leading candidates of each race
 // and sums the rest (scripts/history/common.ts), so the files stay small enough to commit.
@@ -23,6 +26,7 @@ import {
 import { CKS_CANDIDATES } from "../src/lib/sources/cks/source.ts";
 import { PresidentFileSchema } from "../src/lib/history/president-schema.ts";
 import { MEDSL_HOUSE, MEDSL_PRESIDENT, MEDSL_SENATE } from "../src/lib/sources/medsl/source.ts";
+import { ciftciGovernors } from "./history/ciftci-governor.ts";
 import { cksElections } from "./history/cks.ts";
 import { byNewest, withSenateClasses, type SeatElection } from "./history/common.ts";
 import { parseDelimited } from "./history/delimited.ts";
@@ -31,6 +35,7 @@ import { medslHouse } from "./history/medsl-house.ts";
 import { medslPresident } from "./history/medsl-president.ts";
 
 const CACHE = ".local/history";
+const CIFTCI_SNAPSHOT = `${CACHE}/ciftci-governors-1976-2005.json`;
 const OUT = "public/history";
 // The first year taken from the Cha–Kuriwaki–Snyder file for the Senate and the House: from then
 // on it is the only source used, so the two datasets never overlap (DECISIONS D-44).
@@ -39,6 +44,8 @@ const CKS_FROM = 2006;
 const download = async (source: DatasetSource): Promise<string> => {
   const file = `${CACHE}/${source.id}-${source.version}.txt`;
   if (!existsSync(file)) {
+    if (source.fileId === undefined && source.mirror === undefined)
+      throw new Error(`${source.id}: no file to download`);
     mkdirSync(CACHE, { recursive: true });
     const query = source.format === "csv" ? "?format=original" : "";
     const url =
@@ -92,7 +99,12 @@ const main = async () => {
     ...medslHouse(parseDelimited(await download(MEDSL_HOUSE), ","), CKS_FROM),
     ...cksElections(cksRows, "H"),
   ]);
-  write("governor", cksElections(cksRows, "G"));
+  if (!existsSync(CIFTCI_SNAPSHOT))
+    throw new Error(`${CIFTCI_SNAPSHOT} missing: run node scripts/fetch-ciftci-governors.ts first`);
+  const ciftci = ciftciGovernors(JSON.parse(readFileSync(CIFTCI_SNAPSHOT, "utf8")), CKS_FROM);
+  for (const { path, reason } of ciftci.skipped)
+    process.stdout.write(`governor: left out ${path}: ${reason}\n`);
+  write("governor", [...ciftci.elections, ...cksElections(cksRows, "G")]);
 
   const president = PresidentFileSchema.parse(
     medslPresident(parseDelimited(await download(MEDSL_PRESIDENT), ",")),

@@ -45,6 +45,7 @@ export type PastResult = {
   candidates: readonly PastCandidate[];
   outcome: PastOutcome;
   source: DatasetId;
+  sourceUrl?: string;
 };
 
 export type SeatRef = {
@@ -150,6 +151,7 @@ export const toPastResult = (stored: StoredElection): PastResult => {
     candidates,
     outcome: outcomeOf(stored.outcome, candidates, stored.totalVotes),
     source: stored.source,
+    ...(stored.sourceUrl === undefined ? {} : { sourceUrl: stored.sourceUrl }),
   };
 };
 

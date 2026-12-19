@@ -330,6 +330,9 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - House 1976–2004 shipped (D-44, D-45): MEDSL's House file (v12, CC0) via TidyTuesday's pinned
   copy, so every House seat's history now runs 1976–2024 and `/shifts/house` from 1978. Louisiana
   members elected in the open primary show "won in the primary" with no count.
+- Governors 1976–2005 shipped (D-46): Ciftci's Elections Archive (CC BY 4.0), read from its
+  API; 381 races, 130 of them Wikipedia-read and credited as such. Gaps: AZ 1990,
+  KY 1991 and 1995, PA 1978, CA 2002 (permission pending), Louisiana runoffs.
 - Still to do: governors before 2006 (no clean licensed source found; DATA-SOURCES lists what
   was checked), House specials before 2006, Louisiana Senate placeholders (shown as unopposed),
   county results (E-21).

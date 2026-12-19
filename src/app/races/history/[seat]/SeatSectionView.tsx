@@ -29,6 +29,19 @@ const PastResultCard = ({ result, polls }: { result: PastResult; polls: readonly
         ? "Total votes not reported."
         : `Total: ${votes.format(result.totalVotes)} votes.`}
     </p>
+    {result.source === "ciftci-wikipedia" && result.sourceUrl !== undefined && (
+      <p className="text-xs text-muted">
+        Result per{" "}
+        <a
+          href={result.sourceUrl}
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2"
+        >
+          Wikipedia
+        </a>{" "}
+        (CC BY-SA 4.0), via the Elections Archive.
+      </p>
+    )}
     {polls.map((poll) => (
       <Link
         key={poll.href}

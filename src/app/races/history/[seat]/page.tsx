@@ -97,9 +97,11 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
         <p className="text-muted">{INTRO[seatRef.office]}</p>
         <p className="text-sm text-muted">
           General elections, specials and runoffs. Winners come from the source; for Senate and
-          House races before 2006 they are the candidate with the most votes in the source&apos;s
-          count, and House specials before 2006 aren&apos;t in the source. Candidates under 1% of
-          the vote are summed into &quot;other candidates&quot;.
+          House races before 2006, and New Hampshire&apos;s governor races of 2000 and 2002, they
+          are the candidate with the most votes in the source&apos;s count. House specials before
+          2006 aren&apos;t in the source, and Louisiana&apos;s governor runoffs before 2006
+          aren&apos;t either. Candidates under 1% of the vote are summed into &quot;other
+          candidates&quot;.
         </p>
         <DatasetCredit sources={sourcesOf(results)} />
         <Link
