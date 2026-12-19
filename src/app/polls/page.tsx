@@ -30,6 +30,9 @@ const PollsPage = async () => {
   );
   const failed = results.flatMap(({ result }) => (result.ok ? [] : [result]));
   const asOf = oldestAsOf(results.map(({ result }) => result));
+  // If any office is a saved copy (the live read failed), the credit says so.
+  const savedSource = results.find(({ result }) => result.ok && result.source.savedCopy)?.result
+    .source;
 
   return (
     <div className="flex flex-col gap-6">
@@ -57,7 +60,9 @@ const PollsPage = async () => {
             Past polls
           </Link>
         </nav>
-        {asOf !== undefined && <PollAttribution asOf={asOf} />}
+        {asOf !== undefined && (
+          <PollAttribution asOf={asOf} {...(savedSource && { source: savedSource })} />
+        )}
       </header>
 
       {failed.length > 0 && failed[0] !== undefined && (

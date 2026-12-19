@@ -17,6 +17,7 @@ import { ELECTIONS } from "@/lib/elections.ts";
 import { pollAverage } from "@/lib/polls/average.ts";
 import { groupByRace, type PollRace } from "@/lib/polls/group.ts";
 import { trendSeries } from "@/lib/polls/trend.ts";
+import type { SourceMeta } from "@/lib/sources/fetch-source.ts";
 import { votehubPolls } from "@/lib/sources/votehub/polls.ts";
 
 type Params = { office: string; seat: string };
@@ -68,7 +69,7 @@ const RacePollsPage = async ({ params }: { params: Promise<Params> }) => {
         All {OFFICE_TITLE[office]} polls
       </Link>
       {result.ok ? (
-        <RacePolls office={office} race={race} asOf={result.asOf} />
+        <RacePolls office={office} race={race} asOf={result.asOf} source={result.source} />
       ) : (
         <SourceUnavailable source={result.source} reason={result.reason} />
       )}
@@ -80,10 +81,12 @@ const RacePolls = ({
   office,
   race,
   asOf,
+  source,
 }: {
   office: MapOffice;
   race: PollRace | undefined;
   asOf: string;
+  source: SourceMeta;
 }) => {
   if (race === undefined) notFound();
   const series = trendSeries(race.polls);
@@ -102,7 +105,7 @@ const RacePolls = ({
             ? ""
             : " The source doesn't publish margins of error; each poll's release may give one."}
         </p>
-        <PollAttribution asOf={asOf} />
+        <PollAttribution asOf={asOf} source={source} />
       </header>
 
       <PollAverageSummary average={average} candidates={series?.candidates ?? []} />

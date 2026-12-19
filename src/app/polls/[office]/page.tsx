@@ -61,7 +61,7 @@ const OfficePolls = async ({ office }: { office: MapOffice }) => {
 
       {result.ok ? (
         <>
-          <PollAttribution asOf={result.asOf} />
+          <PollAttribution asOf={result.asOf} source={result.source} />
           <RaceCards office={office} polls={result.data} />
         </>
       ) : (

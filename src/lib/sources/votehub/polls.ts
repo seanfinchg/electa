@@ -8,9 +8,13 @@ import { logger } from "@/lib/logger.ts";
 import type { Poll } from "@/lib/polls/types.ts";
 import type { Office } from "@/lib/races/types.ts";
 import type { SourceResult } from "@/lib/sources/fetch-source.ts";
+import { lastGoodStore } from "@/lib/sources/last-good.ts";
 import { mapPolls, POLL_TYPE } from "@/lib/sources/votehub/map.ts";
 import { fetchAllPolls } from "@/lib/sources/votehub/pages.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
+
+// Last good copies of these reads (src/lib/sources/last-good.ts).
+const lastGood = lastGoodStore<readonly Poll[]>(logger);
 
 // Every general-election poll VoteHub lists for one office.
 export const votehubPolls = async (
@@ -30,8 +34,10 @@ export const votehubPolls = async (
       reason: result.reason,
       detail: result.detail,
     });
-    return result;
+    // The last good copy this server read, if it has one (memory only for now: DATA-SOURCES).
+    return lastGood.serve(`${VOTEHUB.id}:${election}:${office}`, result);
   }
   // VoteHub publishes no feed-wide update time, so "as of" is when Electa fetched the list.
-  return { ...result, data: mapPolls(result.data, { election, office }) };
+  const polls = mapPolls(result.data, { election, office });
+  return lastGood.serve(`${VOTEHUB.id}:${election}:${office}`, { ...result, data: polls });
 };

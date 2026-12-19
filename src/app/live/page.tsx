@@ -27,11 +27,13 @@ const LivePage = async () => {
     MAP_OFFICES.map(async (office) => ({ office, result: await civicRaces(election.id, office) })),
   );
   const answered = results.flatMap(({ office, result }) =>
-    result.ok ? [{ office, results: result.data, asOf: result.asOf }] : [],
+    result.ok ? [{ office, results: result.data, asOf: result.asOf, source: result.source }] : [],
   );
   const missing = results.flatMap(({ office, result }) => (result.ok ? [] : [office]));
   // Lists that mix offices show the oldest of their update times: all of it is at least that fresh.
   const oldestAsOf = answered.map((entry) => entry.asOf).toSorted()[0];
+  // If any office is a saved copy (the live read failed), the mixed lists say so.
+  const listSource = answered.find((entry) => entry.source.savedCopy)?.source ?? CIVICAPI;
   const closest = closestRaces(answered, CLOSEST_SHOWN);
   const uncounted = uncountedRaces(answered);
 
@@ -87,7 +89,7 @@ const LivePage = async () => {
             governor, House) and then by race name.
           </p>
           <CallFeed calls={callItems(answered)} />
-          {oldestAsOf !== undefined && <SourceBadge source={CIVICAPI} asOf={oldestAsOf} />}
+          {oldestAsOf !== undefined && <SourceBadge source={listSource} asOf={oldestAsOf} />}
         </section>
 
         <section aria-labelledby="closest-heading" className="flex flex-col gap-3">
@@ -99,7 +101,7 @@ const LivePage = async () => {
             {uncounted > 0 && ` ${uncounted} uncalled races have no votes counted yet.`}
           </p>
           <ClosestRaces races={closest} />
-          {oldestAsOf !== undefined && <SourceBadge source={CIVICAPI} asOf={oldestAsOf} />}
+          {oldestAsOf !== undefined && <SourceBadge source={listSource} asOf={oldestAsOf} />}
         </section>
       </div>
 

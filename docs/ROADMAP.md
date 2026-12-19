@@ -45,6 +45,7 @@ without asking anyone.
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 | E-52 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page   | E-9       |
+| E-53 | done        | P1       | Last good copy of each live source, shown with its date when it fails  | E-52      |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -279,6 +280,14 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-53 Last good copies
+
+- Each live read (VoteHub, civicAPI, Polymarket) keeps its last good copy in memory; when the
+  source fails, the section shows that copy and its own date, marked as a saved copy.
+- Memory only for now. A committed VoteHub copy (CC BY 4.0 allows it) waits on Sean: some
+  release links are personal social accounts, which the personal-data gate blocks.
+- Google Civic lookups are never copied.
 
 ### E-52 VoteHub's new API host
 
