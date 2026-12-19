@@ -119,6 +119,34 @@ jobs:
           fi
           echo "OK: $HEAD -> $BASE"
 
+  # The content policy on its own, under the check name every repo's ruleset uses.
+  content:
+    name: content
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Content policy on new commits
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            range="origin/$BASE_REF..HEAD"
+          elif [ -z "$BEFORE" ] || echo "$BEFORE" | grep -qE '^0+$'; then
+            range="$AFTER^!"
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          node scripts/check-content.ts range "$range"
+
   # Every commit in the history, so a secret removed later still fails the check.
   secrets:
     name: secrets (gitleaks)
