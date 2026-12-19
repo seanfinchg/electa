@@ -38,11 +38,17 @@ without asking anyone.
 | E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
 | E-28 | idea        | P2       | State legislatures and ballot measures                                 | E-4       |
 | E-29 | idea        | P3       | Officials, campaign finance, news, calendar                            | E-2       |
-| E-30 | idea        | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8       |
+| E-30 | done        | P2       | Link to CivicDuty where relevant                                       | E-8       |
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
+| E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
+| E-46 | ready       | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
+| E-47 | ready       | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
+| E-48 | ready       | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
+| E-49 | ready       | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
 | E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
 | E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
 | E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
@@ -230,6 +236,8 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
 
+### E-50 Build version in the footer
+
 ### E-35 2027 and 2028 elections
 
 - `/elections` and `/elections/<year>` (2026, 2027, 2028): every contest on the ballot, grouped
@@ -267,6 +275,59 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   reports for governors; Wikipedia only as a credited CC BY-SA fallback.
 
 ### E-44 Past polls (Sean, 2026-12-18)
+
+- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
+  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
+- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
+  runtime. `/version.json` serves the same values.
+- Version: the release tag on the commit; an untagged production build gets the number
+  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
+  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+- 2027/2028 race pages show the contest's market section (same component as `/markets`) once
+  those pages exist (election model work, E-22/E-27).
+- D-35 applied: no markets on `/live`, and a contest's markets are hidden from its Election Day
+  (Eastern) on.
+
+### E-30 CivicDuty link
+
+- CivicDuty (https://civicduty.app) covers Georgia legislation, local government and officials'
+  votes, so `/vote/ga` lists it under "Related tools", apart from the official links and
+  labelled as an independent site, not an official election source (D-37).
+- The footer carries one plain "Related" link to it with the same label. No endorsement wording.
+
+### E-49 Markets on race pages and election night
+
+- A small price-over-time chart per market from the source's history endpoint (Polymarket:
+  `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
+
+### E-48 Market price history
+
+- A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
+  prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
+- Per contest, each market side by side, never averaged or ranked against each other: each
+  outcome's price as reported, the source's update time and Electa's fetch time, volume, a link
+  to the market and a credit. Outcome order and any cut-off are stated on the page.
+- Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
+
+### E-47 /markets hub
+
+- `src/lib/sources/polymarket/`: Gamma `/events?id=` fetch through `fetchSource`, zod schemas
+  (including the JSON-string fields), mapping to source-agnostic `Market` domain types, a cache
+  of minutes written next to the fetch.
+- A reviewed mapping table (event id and slug → Electa contest key) for 2027 governors and 2028
+  president, nominees and chamber control. Nothing is matched by name; unmapped events are
+  never shown. Tests check every mapped id against recorded fixtures.
+- Placeholder and closed outcomes are dropped; prices are read as Polymarket reports them.
+
+### E-46 Polymarket adapter
+
+- Kalshi, Polymarket and PredictIt each have a `docs/DATA-SOURCES.md` row: endpoints, auth, rate
+  limit, terms quoted with the date read, attribution, and a verdict.
+- A market is integrated only where its terms allow public display (D-34). Markets left out get
+  an ATTENTION item with the route to permission.
+- The election-night rule is recorded (D-35).
+
+### E-45 Prediction markets: terms
 
 - For each past election with data: the polls published before Election Day, credited per
   pollster with dates, sample and population, set beside the result (poll error shown only with
