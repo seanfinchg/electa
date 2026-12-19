@@ -28,11 +28,6 @@ is in `docs/memory/topics/data-sources-research.md`.
 | Kalshi Trade API v2 (`api.elections.kalshi.com/trade-api/v2`)                                | Prediction-market prices, volume, price history (public reads need no key)                                                                                                                                   | None for reads               | Forbids public display without written consent      | Unpublished for keyless reads                       | n/a                                                   | n/a                                                                                                                 | blocked (terms; notes below, D-34)                    |
 | PredictIt market data API (`predictit.org/api/marketdata/all/`)                              | Prediction-market prices (last trade, best offers); no history                                                                                                                                               | None                         | Data use limited to trading on PredictIt            | 5/min all markets, 20/min one market                | n/a                                                   | n/a                                                                                                                 | blocked (terms; notes below, D-34)                    |
 
-| Election calendars: KY, LA, MS election offices; senate.gov; Census; U.S. Code | 2027–28 contests and dates on `/elections/<year>` (governors, Senate class III, House seats, Election Day), copied by hand into `src/lib/schedule/` with a checked date | None | Public records / US government works | n/a (read by hand) | Re-checked by hand; date per source | Source link and checked date beside each contest and in the page's source list | approved (E-35) |
-| News reports for expected specials (MPR News, Roll Call) | Specials a state hasn't published yet: Minnesota Senate 2027, Tennessee Senate 2028 | None | Facts only; article linked, no text copied | n/a (read by hand) | Until the state publishes the election | "Expected, as reported by <outlet>" with the article linked | approved (E-35) |
-
-## Prediction-market terms (read 2026-12-17/18)
-
 - **Polymarket** ([terms](https://polymarket.com/tos), effective 2026-08-11). The data clause
   bars use of the site's data "directly or through an API" only by "Capital Market Clients" and
   "market data distributors". People in restricted places (the US included) may use the "Content
@@ -54,3 +49,8 @@ is in `docs/memory/topics/data-sources-research.md`.
   (the API is named as its material). The older "non-commercial use, attribute PredictIt" API
   grant survives only in a 2025 web archive of a help article that is no longer public.
   | FiveThirtyEight data archive (`github.com/fivethirtyeight/data`, CC BY 4.0, frozen 2025-02) | Historical polls: `pollster-ratings/<year>/raw-polls.csv` (last 21 days of races, 1998–2022); 538 averages (president 1968–2016, primaries 1980–2016). Live 538 CSVs redirect to ABC News (2026-12-18) | None | CC BY 4.0 (repo LICENSE) | GitHub, one download per build | Fixed archive | "Data from FiveThirtyEight, CC BY 4.0" + licence link; averages named as 538's | candidate (history; E-43) |
+
+## Prediction-market terms (read 2026-12-17/18)
+
+| Election calendars: KY, LA, MS offices; senate.gov; Census; Archives; U.S. Code | 2027–28 contests and dates on `/elections/<year>` (governors, Senate class III, House seats, Election Day), copied by hand into `src/lib/schedule/` with a checked date | None | Public records / US government works | n/a (read by hand) | Re-checked by hand; date per source | Source link and checked date beside each contest and in the page's source list | approved (E-35) |
+| News reports for expected specials (MPR News, Roll Call) | Specials a state hasn't published yet: Minnesota Senate 2027, Tennessee Senate 2028 | None | Facts only; article linked, no text copied | n/a (read by hand) | Until the state publishes the election | "Expected, as reported by <outlet>" with the article linked | approved (E-35) |

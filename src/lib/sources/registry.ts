@@ -54,7 +54,7 @@ export const SOURCES: readonly SourceInfo[] = [
     name: "Official election calendars",
     url: "https://www.senate.gov/senators/Class_III.htm",
     provides:
-      "The 2027 and 2028 contests and their dates on /elections: state election offices' calendars (Kentucky, Louisiana, Mississippi), the Senate's class III list, the Census apportionment and federal law for Election Day. Specials not yet published by a state are marked expected and link the news report.",
+      "The 2027 and 2028 contests and their dates on /elections: state election offices' calendars (Kentucky, Louisiana, Mississippi), the Senate's class III list, the Census apportionment, the National Archives electoral vote allocation and federal law for Election Day. Specials not yet published by a state are marked expected and link the news report.",
     attribution:
       "Each contest names its source with the date Electa last checked it; the official source is the authority.",
   },
