@@ -38,7 +38,9 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const year = parseElectionYear((await params).year);
-  return year === undefined ? {} : { title: `${year} elections` };
+  return year === undefined
+    ? {}
+    : { title: `${year} elections`, alternates: { canonical: `/elections/${year}` } };
 };
 
 const TABS = ELECTION_YEARS.map((year) => ({ href: `/elections/${year}`, label: String(year) }));

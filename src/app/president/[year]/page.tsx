@@ -46,7 +46,12 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const { year } = await params;
-  return /^\d{4}$/.test(year) ? { title: `${year} presidential results by state` } : {};
+  return /^\d{4}$/.test(year)
+    ? {
+        title: `${year} presidential results by state`,
+        alternates: { canonical: `/president/${year}` },
+      }
+    : {};
 };
 
 const STATE_SHAPES = stateShapes();

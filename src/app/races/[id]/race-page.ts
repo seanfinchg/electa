@@ -1,6 +1,7 @@
 import type { PreviousElection } from "@/lib/history/previous.ts";
 import { OFFICE_TITLE } from "@/app/map/[office]/map-view.ts";
 import { ELECTIONS, type ElectionId } from "@/lib/elections.ts";
+import { stateByPostal } from "@/lib/geo/states.ts";
 import type { Office, Race } from "@/lib/races/types.ts";
 
 // What the race page needs from a race id and a race: which office's results hold it, its
@@ -22,6 +23,27 @@ export const parseRaceId = (id: string): { election: ElectionId; office: Office 
     if (isElectionId(election)) return { election, office };
   }
   return undefined;
+};
+
+// " district 7" or " at-large" for a House seat; nothing for a statewide race.
+const houseSeat = (office: Office, district: string | undefined): string => {
+  if (office !== "house" || district === undefined || district === "special") return "";
+  return district === "AL" ? " at-large" : ` district ${String(Number(district))}`;
+};
+
+// The share-card heading, read from the id alone so the image needs no source fetch and states
+// no fact: "2026-general-senate-GA-special" → "Georgia Senate (special)", House seats with their
+// district. Undefined for an id that isn't a race.
+export const raceCardTitle = (id: string): string | undefined => {
+  const parsed = parseRaceId(id);
+  if (parsed === undefined) return undefined;
+  const [postal = "", district, ...rest] = id
+    .slice(parsed.election.length + parsed.office.length + 2)
+    .split("-");
+  const state = stateByPostal(postal);
+  if (state === undefined) return undefined;
+  const special = district === "special" || rest.includes("special");
+  return `${state.name} ${OFFICE_TITLE[parsed.office]}${houseSeat(parsed.office, district)}${special ? " (special)" : ""}`;
 };
 
 export const findRace = (races: readonly Race[], id: string): Race | undefined =>

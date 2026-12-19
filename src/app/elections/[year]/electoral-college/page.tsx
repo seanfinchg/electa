@@ -21,7 +21,10 @@ type Params = { year: string };
 
 export const generateStaticParams = (): Params[] => [{ year: MAP_YEAR }];
 
-export const metadata: Metadata = { title: "2028 Electoral College map" };
+export const metadata: Metadata = {
+  title: "2028 Electoral College map",
+  alternates: { canonical: `/elections/${MAP_YEAR}/electoral-college` },
+};
 
 const ALLOCATIONS = electorAllocation();
 const SHAPES = electorShapes(stateShapes(), ALLOCATIONS);

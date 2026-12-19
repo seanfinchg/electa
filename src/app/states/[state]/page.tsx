@@ -24,7 +24,12 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const info = stateFromSlug((await params).state);
-  return info === undefined ? {} : { title: `${info.name}: seats, results and voting` };
+  return info === undefined
+    ? {}
+    : {
+        title: `${info.name}: seats, results and voting`,
+        alternates: { canonical: `/states/${info.postal.toLowerCase()}` },
+      };
 };
 
 const StatePage = async ({ params }: { params: Promise<Params> }) => {
