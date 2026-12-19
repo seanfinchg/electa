@@ -17,6 +17,11 @@ const SECTIONS = [
     body: "Senate results by state as they come in, with every called race and who called it.",
   },
   {
+    href: "/elections/2028",
+    title: "2027 and 2028 elections",
+    body: "Every race on the ballot in 2027 and 2028, from the presidency to each House seat, with dates from official sources.",
+  },
+  {
     href: "/vote",
     title: "How to vote",
     body: "Pick your state for official links to register, check your registration, vote by mail and find your polling place.",
@@ -25,6 +30,11 @@ const SECTIONS = [
     href: "/polls/senate",
     title: "Polls",
     body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
+  },
+  {
+    href: "/markets",
+    title: "Prediction markets",
+    body: "What traders are paying on the 2027 and 2028 elections, labelled as markets, not polls, with each market credited.",
   },
   {
     href: "/states",

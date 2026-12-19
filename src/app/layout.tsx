@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import "@/app/globals.css";
 import { AppShell } from "@/components/shell/AppShell.tsx";
+import { buildLabel } from "@/components/shell/build-label.ts";
+import { buildInfo } from "@/env.ts";
 import { FONT_VARIABLES } from "@/theme/fonts.ts";
 import { ThemeRegistry } from "@/theme/ThemeRegistry.tsx";
 import { THEME_COLOR } from "@/theme/theme-color.ts";
@@ -29,7 +31,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
       {/* Sets the light/dark class before paint, so there is no flash of the wrong theme. */}
       <InitColorSchemeScript attribute="class" defaultMode="system" />
       <ThemeRegistry>
-        <AppShell>{children}</AppShell>
+        <AppShell build={buildLabel(buildInfo)}>{children}</AppShell>
       </ThemeRegistry>
     </body>
   </html>
