@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { AuthorityNote } from "@/app/vote/AuthorityNote.tsx";
 import { PollingLookup } from "@/app/vote/[state]/PollingLookup.tsx";
-import { civicDutyLink } from "@/lib/vote/civicduty.ts";
+import { relatedToolsFor } from "@/lib/vote/civicduty.ts";
 import {
   linkCheckFor,
   stateFromSlug,
@@ -46,7 +46,7 @@ const VoteStatePage = async ({ params }: { params: Promise<Params> }) => {
   const topics = voteTopics(state, links);
   const linkCheck = linkCheckFor(links);
   const unconfirmedCount = linkCheck.unconfirmed.size;
-  const civicDuty = civicDutyLink();
+  const relatedTools = relatedToolsFor(state.postal);
 
   return (
     <div className="flex max-w-3xl flex-col gap-6">
@@ -134,16 +134,29 @@ const VoteStatePage = async ({ params }: { params: Promise<Params> }) => {
         <PollingLookup />
       </Suspense>
 
-      {civicDuty !== undefined && (
-        <p>
-          <a
-            href={civicDuty.url}
-            rel="noopener noreferrer"
-            className="text-accent underline underline-offset-2"
-          >
-            {civicDuty.label}
-          </a>
-        </p>
+      {relatedTools.length > 0 && (
+        <section aria-labelledby="related-heading" className="flex flex-col gap-2">
+          <h2 id="related-heading" className="text-xl font-semibold text-ink">
+            Related tools
+          </h2>
+          <p className="text-sm text-muted">
+            Independent sites, not official election sources. Electa doesn&apos;t run them.
+          </p>
+          <ul className="flex flex-col gap-2">
+            {relatedTools.map((tool) => (
+              <li key={tool.url} className="rounded-card border border-line bg-surface p-4">
+                <a
+                  href={tool.url}
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center font-semibold text-accent underline underline-offset-2"
+                >
+                  {tool.name}
+                </a>
+                <p className="text-sm text-muted">{tool.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

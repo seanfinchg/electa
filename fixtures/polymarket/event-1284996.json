@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1284996",
+    "slug": "which-party-will-win-the-senate-in-2028",
+    "title": "Which party will win the Senate in 2028?",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2028-11-08T04:59:00Z",
+    "volume": 13420.734578,
+    "markets": [
+      {
+        "id": "6433949",
+        "question": "Will the Democratic Party control the Senate after the 2028 elections?",
+        "slug": "will-the-democratic-party-control-the-senate-after-the-2028-elections",
+        "groupItemTitle": "Democratic Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.885\", \"0.115\"]",
+        "lastTradePrice": 0.88,
+        "bestBid": 0.88,
+        "bestAsk": 0.89,
+        "volume": "9342.188814",
+        "clobTokenIds": "[\"107686499877485449924367999469398399830763342800088287876210949278091737240101\", \"114012078996991367597434890315274874941108406760040672992967564785397880520639\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6433967",
+        "question": "Will the Republican Party control the Senate after the 2028 elections?",
+        "slug": "will-the-republican-party-control-the-senate-after-the-2028-elections",
+        "groupItemTitle": "Republican Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.115\", \"0.885\"]",
+        "lastTradePrice": 0.11,
+        "bestBid": 0.11,
+        "bestAsk": 0.12,
+        "volume": "4078.545764",
+        "clobTokenIds": "[\"67935155172700797706939215354293529257254123223040304067557680409640258331424\", \"9609690492410050581111823108952503511009577645664572092757664306897319456087\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6433983",
+        "question": "Will Party A control the Senate after the 2028 elections?",
+        "slug": "will-party-a-control-the-senate-after-the-2028-elections-137",
+        "groupItemTitle": "Party A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"58647932621200865794106689927994190704589112917879025479059177288285598057304\", \"33792370829723127360369440334789285118362092351461729497463760813180881203475\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:04.44258Z"
+      },
+      {
+        "id": "6433992",
+        "question": "Will Party B control the Senate after the 2028 elections?",
+        "slug": "will-party-b-control-the-senate-after-the-2028-elections-293",
+        "groupItemTitle": "Party B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"82897111668329368596096457664663529447988993127458337224856552385657160041872\", \"115308176106109066270955508389319829753279246556431703656547880232410675190383\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:04.411305Z"
+      }
+    ]
+  }
+]

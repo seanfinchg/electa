@@ -89,7 +89,7 @@ export const stateFromSlug = (slug: string): StateInfo | undefined =>
   stateByPostal(slug.toUpperCase());
 
 // `note` says when a link stands in for a more specific page Electa doesn't have.
-export type OfficialLink = { label: string; url: string; official: string; note?: string };
+type OfficialLink = { label: string; url: string; official: string; note?: string };
 
 export type VoteTopic = {
   id: "office" | "register" | "check" | "mail" | "polling" | "id";

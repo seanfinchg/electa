@@ -32,6 +32,11 @@ const SECTIONS = [
     body: "The latest polls for each Senate, governor and House race, credited to each pollster, and how they changed over time.",
   },
   {
+    href: "/markets",
+    title: "Prediction markets",
+    body: "What traders are paying on the 2027 and 2028 elections, labelled as markets, not polls, with each market credited.",
+  },
+  {
     href: "/states",
     title: "States",
     body: "Each state's Senate seats, governor and House delegation, with every past result and how to vote there.",

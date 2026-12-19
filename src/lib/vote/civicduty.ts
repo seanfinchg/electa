@@ -1,5 +1,20 @@
-import type { OfficialLink } from "@/lib/vote/vote-info.ts";
+// CivicDuty (A-6, D-37) is an independent site, not an official election source, so it is shown
+// apart from the official links and labelled as a related tool. It covers Georgia only, so the
+// vote pages link it for Georgia alone. The description follows the site's own summary.
+export type RelatedTool = {
+  name: string;
+  url: string;
+  description: string;
+  states: readonly string[];
+};
 
-// E-30 hook: the vote section shows a CivicDuty link once Sean supplies its address (ATTENTION
-// A-6). Until then this returns nothing and no link is shown; the address is never guessed.
-export const civicDutyLink = (): OfficialLink | undefined => undefined;
+export const CIVIC_DUTY: RelatedTool = {
+  name: "CivicDuty",
+  url: "https://civicduty.app",
+  description:
+    "Follow Georgia legislative bills, local government decisions and how elected officials vote.",
+  states: ["GA"],
+};
+
+export const relatedToolsFor = (postal: string): readonly RelatedTool[] =>
+  [CIVIC_DUTY].filter((tool) => tool.states.includes(postal));

@@ -77,11 +77,11 @@ describe("UPCOMING_ELECTIONS 2027", () => {
     expect(statesOf(contests, "governor", false)).toEqual(["KY", "LA", "MS"]);
   });
 
-  it("gives Louisiana its own dates, set by the state", () => {
+  it("gives Louisiana its own dates, the general only if no one wins a majority", () => {
     const louisiana = contests.find((contest) => contest.state === "LA");
     expect(louisiana?.dates.map((d) => [d.kind, d.date])).toEqual([
       ["primary", "2027-10-09"],
-      ["general", "2027-11-20"],
+      ["general-if-no-majority", "2027-11-20"],
     ]);
   });
 
