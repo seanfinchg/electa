@@ -1,8 +1,9 @@
 import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
+import { CIFTCI_GOVERNOR, CIFTCI_WIKIPEDIA } from "@/lib/sources/ciftci/source.ts";
 import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
 import { FTE_RAW_POLLS } from "@/lib/sources/fivethirtyeight/source.ts";
-import { MEDSL_PRESIDENT, MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { MEDSL_HOUSE, MEDSL_PRESIDENT, MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
 import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
@@ -44,6 +45,13 @@ export const SOURCES: readonly SourceInfo[] = [
     attribution: `${MEDSL_SENATE.publisher}, ${MEDSL_SENATE.title}, Harvard Dataverse (${MEDSL_SENATE.licence}).`,
   },
   {
+    id: MEDSL_HOUSE.id,
+    name: `${MEDSL_HOUSE.publisher}, ${MEDSL_HOUSE.title}`,
+    url: MEDSL_HOUSE.url,
+    provides: `Past House results, 1976–2004, on each seat's history page (version ${MEDSL_HOUSE.version}). Read from TidyTuesday's CC0 copy of the same file, because Harvard Dataverse asks for a guestbook form before download.`,
+    attribution: `${MEDSL_HOUSE.publisher}, ${MEDSL_HOUSE.title}, Harvard Dataverse (${MEDSL_HOUSE.licence}).`,
+  },
+  {
     id: MEDSL_PRESIDENT.id,
     name: `${MEDSL_PRESIDENT.publisher}, ${MEDSL_PRESIDENT.title}`,
     url: MEDSL_PRESIDENT.url,
@@ -64,6 +72,13 @@ export const SOURCES: readonly SourceInfo[] = [
     url: CKS_CANDIDATES.url,
     provides: `Past House, Senate and governor results, 2006–2024, with each race's recorded winner (version ${CKS_CANDIDATES.version}).`,
     attribution: `Jeremiah Cha, Shiro Kuriwaki and James M. Snyder, Jr., ${CKS_CANDIDATES.title}, Harvard Dataverse (${CKS_CANDIDATES.licence}).`,
+  },
+  {
+    id: CIFTCI_GOVERNOR.id,
+    name: "Elections Archive (Firat Ciftci)",
+    url: CIFTCI_GOVERNOR.url,
+    provides: `Past governor results, 1976–2005, on each governorship's history page (release ${CIFTCI_GOVERNOR.version}). Each race's figures come from the source the archive names for it: state canvasses and other public records, or English Wikipedia articles.`,
+    attribution: `Firat Ciftci, Elections Archive (electionsarchive.com), release ${CIFTCI_GOVERNOR.version}, ${CIFTCI_GOVERNOR.licence}; races the archive read from Wikipedia are credited to Wikipedia (${CIFTCI_WIKIPEDIA.licence}) with a link to the article.`,
   },
   {
     id: "election-calendars",

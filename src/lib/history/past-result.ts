@@ -21,6 +21,8 @@ export const outcomeText = (result: PastResult): string => {
   if (outcome.kind === "no-winner") return "The source records no winner for this race";
   const who = `${outcome.winner.name} (${outcome.winner.partyLabel})`;
   if (outcome.kind === "unopposed") return `Won by ${who}, with no opponent listed`;
+  if (outcome.kind === "primary-not-included")
+    return `Won by ${who} in Louisiana's open primary, which this dataset doesn't include, so there is no vote count`;
   return outcome.marginPoints === undefined
     ? `Won by ${who}`
     : `Won by ${who}, ${pointsText(outcome.marginPoints)} ahead of ${outcome.runnerUp.name}`;

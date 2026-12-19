@@ -4,6 +4,11 @@
 
 const ROMAN = /^(?:ii|iii|iv)[.,]?$/;
 
+// A name a source already prints in mixed case ("Pierre S. du Pont IV") is kept as spelled; only
+// all-capital names are title-cased.
+export const displayName = (name: string): string =>
+  /[a-z]/.test(name) ? name.trim().replaceAll(/\s+/g, " ") : titleCase(name);
+
 export const titleCase = (name: string): string =>
   name
     .trim()

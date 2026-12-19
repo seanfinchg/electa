@@ -46,6 +46,22 @@ describe("outcomeText", () => {
   });
 });
 
+describe("a Louisiana member elected in the open primary", () => {
+  const primary = toPastResult({
+    year: 1990,
+    candidates: [{ name: "JANE DOE", party: "republican", label: "Republican", won: true }],
+    outcome: "primary-not-included",
+    source: "medsl-house",
+  });
+
+  it("is a win with no count, never called unopposed", () => {
+    expect(primary.outcome.kind).toBe("primary-not-included");
+    expect(outcomeText(primary)).toBe(
+      "Won by Jane Doe (Republican) in Louisiana's open primary, which this dataset doesn't include, so there is no vote count",
+    );
+  });
+});
+
 describe("barCandidates", () => {
   it("passes shares through as bar percentages", () => {
     expect(barCandidates(past)[0]).toMatchObject({ name: "Jane Doe", percent: 51.2, winner: true });
