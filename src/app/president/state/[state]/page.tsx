@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 
 import { PresidentUnavailable } from "@/app/president/PresidentUnavailable.tsx";
@@ -16,6 +17,8 @@ import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { STATES, stateByPostal } from "@/lib/geo/states.ts";
 import { presidentHistory } from "@/lib/history/load.ts";
 import { stateResults } from "@/lib/history/president.ts";
+import { pastPolls } from "@/lib/past-polls/load.ts";
+import { pastRaceHref, racesForElection, racesWithResultAt } from "@/lib/past-polls/view.ts";
 import { MEDSL_PRESIDENT } from "@/lib/sources/medsl/source.ts";
 
 type Params = { state: string };
@@ -32,6 +35,13 @@ export const generateMetadata = async ({
   return info === undefined ? {} : { title: `Presidential results in ${info.name}` };
 };
 
+const PollsLink = ({ href, children }: { href: string | undefined; children: ReactNode }) =>
+  href === undefined ? undefined : (
+    <Link href={href} className="w-fit text-sm text-accent underline underline-offset-2">
+      {children}
+    </Link>
+  );
+
 const PresidentStatePage = async ({ params }: { params: Promise<Params> }) => {
   const { state: slug } = await params;
   const info = stateByPostal(slug.toUpperCase());
@@ -40,6 +50,12 @@ const PresidentStatePage = async ({ params }: { params: Promise<Params> }) => {
   const history = await presidentHistory();
   if (!history.ok) return <PresidentUnavailable reason={history.reason} />;
   const rows = stateResults(history.years, state);
+  const polls = await pastPolls();
+  const stateRaces = polls.ok ? racesWithResultAt(polls.races, `/president/state/${slug}`) : [];
+  const pollsHref = (year: number): string | undefined => {
+    const [race] = racesForElection(stateRaces, { year, special: false, runoff: false });
+    return race === undefined ? undefined : pastRaceHref(race);
+  };
   return (
     <div className="flex max-w-4xl flex-col gap-6">
       <header className="flex flex-col gap-3">
@@ -86,6 +102,9 @@ const PresidentStatePage = async ({ params }: { params: Promise<Params> }) => {
                 cast
                 {result.otherVotes > 0 ? ` · ${formatVotes(result.otherVotes)} for others` : ""}
               </p>
+              <PollsLink href={pollsHref(year)}>
+                Polls in {stateName(state)} before the {year} election
+              </PollsLink>
             </li>
           ))}
         </ol>

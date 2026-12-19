@@ -27,6 +27,8 @@ type PastCandidate = {
 type PastOutcome =
   | { kind: "won"; winner: PastCandidate; runnerUp: PastCandidate; marginPoints?: number }
   | { kind: "unopposed"; winner: PastCandidate }
+  // Elected outright in an open primary the dataset doesn't carry, so there is no count.
+  | { kind: "primary-not-included"; winner: PastCandidate }
   // A first round whose runoff the dataset doesn't carry.
   | { kind: "runoff-not-included" }
   // The source records no winner (a result that was never certified, for example).
@@ -127,6 +129,7 @@ const outcomeOf = (
   const winner = candidates.find((candidate) => candidate.winner);
   if (stored === "runoff-not-included") return { kind: "runoff-not-included" };
   if (winner === undefined || stored === "no-winner") return { kind: "no-winner" };
+  if (stored === "primary-not-included") return { kind: "primary-not-included", winner };
   const runnerUp = candidates.find((candidate) => !candidate.winner);
   if (stored === "unopposed" || runnerUp === undefined) return { kind: "unopposed", winner };
   const marginPoints = marginOf(winner, runnerUp, totalVotes);

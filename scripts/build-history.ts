@@ -5,11 +5,13 @@
 //   pnpm history:build        (node scripts/build-history.ts)
 //
 // Sources (docs/DATA-SOURCES.md):
-//   - MIT Election Data and Science Lab: Senate 1976–2004.
+//   - MIT Election Data and Science Lab: Senate 1976–2004, and House 1976–2004 (its House file is
+//     read from TidyTuesday's pinned CC0 copy, since Dataverse gates it behind a guestbook form).
 //   - Cha, Kuriwaki and Snyder: Senate, House and governor 2006–2024 (records winners and runoffs).
 //   - MIT Election Data and Science Lab: president by state 1976–2024 (public/history/president.json).
 // Downloads are cached in .local/history. The output keeps the leading candidates of each race
 // and sums the rest (scripts/history/common.ts), so the files stay small enough to commit.
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import {
@@ -20,16 +22,18 @@ import {
 } from "../src/lib/history/schema.ts";
 import { CKS_CANDIDATES } from "../src/lib/sources/cks/source.ts";
 import { PresidentFileSchema } from "../src/lib/history/president-schema.ts";
-import { MEDSL_PRESIDENT, MEDSL_SENATE } from "../src/lib/sources/medsl/source.ts";
+import { MEDSL_HOUSE, MEDSL_PRESIDENT, MEDSL_SENATE } from "../src/lib/sources/medsl/source.ts";
 import { cksElections } from "./history/cks.ts";
 import { byNewest, withSenateClasses, type SeatElection } from "./history/common.ts";
 import { parseDelimited } from "./history/delimited.ts";
 import { medslSenate } from "./history/medsl.ts";
+import { medslHouse } from "./history/medsl-house.ts";
 import { medslPresident } from "./history/medsl-president.ts";
 
 const CACHE = ".local/history";
 const OUT = "public/history";
-// The first year taken from the Cha–Kuriwaki–Snyder file for the Senate.
+// The first year taken from the Cha–Kuriwaki–Snyder file for the Senate and the House: from then
+// on it is the only source used, so the two datasets never overlap (DECISIONS D-44).
 const CKS_FROM = 2006;
 
 const download = async (source: DatasetSource): Promise<string> => {
@@ -37,12 +41,18 @@ const download = async (source: DatasetSource): Promise<string> => {
   if (!existsSync(file)) {
     mkdirSync(CACHE, { recursive: true });
     const query = source.format === "csv" ? "?format=original" : "";
-    const url = `https://dataverse.harvard.edu/api/access/datafile/${source.fileId}${query}`;
+    const url =
+      source.mirror?.url ??
+      `https://dataverse.harvard.edu/api/access/datafile/${source.fileId}${query}`;
     const response = await fetch(url, {
       headers: { "User-Agent": "Electa history build (+https://electa.seanfinch.com)" },
     });
     if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-    writeFileSync(file, Buffer.from(await response.arrayBuffer()));
+    const body = Buffer.from(await response.arrayBuffer());
+    const sha256 = createHash("sha256").update(body).digest("hex");
+    if (source.mirror !== undefined && sha256 !== source.mirror.sha256)
+      throw new Error(`${url}: SHA-256 ${sha256}, expected ${source.mirror.sha256}`);
+    writeFileSync(file, body);
   }
   return readFileSync(file, "utf8");
 };
@@ -78,7 +88,10 @@ const main = async () => {
       ...cksElections(cksRows, "S"),
     ]),
   );
-  write("house", cksElections(cksRows, "H"));
+  write("house", [
+    ...medslHouse(parseDelimited(await download(MEDSL_HOUSE), ","), CKS_FROM),
+    ...cksElections(cksRows, "H"),
+  ]);
   write("governor", cksElections(cksRows, "G"));
 
   const president = PresidentFileSchema.parse(

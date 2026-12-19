@@ -2,7 +2,7 @@ import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
 import { FTE_RAW_POLLS } from "@/lib/sources/fivethirtyeight/source.ts";
-import { MEDSL_PRESIDENT, MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { MEDSL_HOUSE, MEDSL_PRESIDENT, MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
 import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
@@ -42,6 +42,13 @@ export const SOURCES: readonly SourceInfo[] = [
     url: MEDSL_SENATE.url,
     provides: `Past Senate results, 1976–2004, on each seat's history page (${MEDSL_SENATE.title}, version ${MEDSL_SENATE.version}).`,
     attribution: `${MEDSL_SENATE.publisher}, ${MEDSL_SENATE.title}, Harvard Dataverse (${MEDSL_SENATE.licence}).`,
+  },
+  {
+    id: MEDSL_HOUSE.id,
+    name: `${MEDSL_HOUSE.publisher}, ${MEDSL_HOUSE.title}`,
+    url: MEDSL_HOUSE.url,
+    provides: `Past House results, 1976–2004, on each seat's history page (version ${MEDSL_HOUSE.version}). Read from TidyTuesday's CC0 copy of the same file, because Harvard Dataverse asks for a guestbook form before download.`,
+    attribution: `${MEDSL_HOUSE.publisher}, ${MEDSL_HOUSE.title}, Harvard Dataverse (${MEDSL_HOUSE.licence}).`,
   },
   {
     id: MEDSL_PRESIDENT.id,

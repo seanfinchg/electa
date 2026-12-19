@@ -8,6 +8,8 @@ import {
   parsePastPolls,
   raceTitle,
   racesByOffice,
+  racesForElection,
+  racesWithResultAt,
   resultHref,
 } from "@/lib/past-polls/view.ts";
 
@@ -50,9 +52,49 @@ describe("raceTitle", () => {
   });
 });
 
+describe("racesWithResultAt and racesForElection", () => {
+  const races = [
+    race({ office: "senate", location: "GA", cycle: 2020, electionDate: "2020-11-03" }),
+    race({
+      office: "senate",
+      location: "GA",
+      cycle: 2020,
+      electionDate: "2021-01-05",
+      kind: "special-runoff",
+      slug: "2020-sen-sr-ga",
+    }),
+    race({
+      office: "senate",
+      location: "AL",
+      cycle: 2018,
+      electionDate: "2017-12-12",
+      kind: "special",
+    }),
+  ];
+
+  it("finds the races whose result page is the given one", () => {
+    expect(racesWithResultAt(races, "/races/history/senate-GA")).toHaveLength(2);
+    expect(racesWithResultAt(races, "/races/history/senate-PA")).toHaveLength(0);
+  });
+
+  it("matches the year and the kind of contest, never a different race for the seat", () => {
+    const ga = racesWithResultAt(races, "/races/history/senate-GA");
+    const regular = racesForElection(ga, { year: 2020, special: false, runoff: false });
+    expect(regular.map((each) => each.kind)).toEqual(["general"]);
+    const runoff = racesForElection(ga, { year: 2020, special: true, runoff: true });
+    expect(runoff.map((each) => each.slug)).toEqual(["2020-sen-sr-ga"]);
+    expect(racesForElection(ga, { year: 2018, special: false, runoff: false })).toEqual([]);
+  });
+
+  it("matches a special by its election day's year when 538 files it under the next cycle", () => {
+    const al = racesWithResultAt(races, "/races/history/senate-AL");
+    expect(racesForElection(al, { year: 2017, special: true, runoff: false })).toHaveLength(1);
+  });
+});
+
 describe("resultHref", () => {
   it("links each race to the result page Electa has for it", () => {
-    expect(resultHref(race({}))).toBe("/president/state/PA");
+    expect(resultHref(race({}))).toBe("/president/state/pa");
     expect(resultHref(race({ location: "US" }))).toBe("/president/2016");
     expect(resultHref(race({ office: "senate", location: "GA" }))).toBe("/races/history/senate-GA");
     expect(resultHref(race({ office: "house", location: "PA-7" }))).toBe(
@@ -60,6 +102,15 @@ describe("resultHref", () => {
     );
     expect(resultHref(race({ office: "house", location: "WY-1" }))).toBe(
       "/races/history/house-WY-AL",
+    );
+  });
+
+  it("numbers Montana's seat as the history files do in each cycle", () => {
+    expect(resultHref(race({ office: "house", location: "MT-1", cycle: 2018 }))).toBe(
+      "/races/history/house-MT-AL",
+    );
+    expect(resultHref(race({ office: "house", location: "MT-1", cycle: 2022 }))).toBe(
+      "/races/history/house-MT-01",
     );
   });
 

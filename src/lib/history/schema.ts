@@ -8,7 +8,12 @@ export const HISTORY_OFFICES = ["senate", "house", "governor"] as const;
 const HistoryOfficeSchema = z.enum(HISTORY_OFFICES);
 export type HistoryOffice = z.infer<typeof HistoryOfficeSchema>;
 
-const DatasetIdSchema = z.enum(["medsl-senate", "cks-candidates", "medsl-president"]);
+const DatasetIdSchema = z.enum([
+  "medsl-senate",
+  "medsl-house",
+  "cks-candidates",
+  "medsl-president",
+]);
 export type DatasetId = z.infer<typeof DatasetIdSchema>;
 
 const PastCandidateSchema = z.object({
@@ -25,7 +30,15 @@ export type PastCandidate = z.infer<typeof PastCandidateSchema>;
 
 // How the source records the result. "runoff-not-included": the general went to a runoff the
 // dataset doesn't carry, so no winner is shown. "no-winner": the source names none.
-const OutcomeSchema = z.enum(["won", "unopposed", "runoff-not-included", "no-winner"]);
+// "primary-not-included": the winner was elected outright in an open primary the dataset doesn't
+// carry (Louisiana), so the source names the winner but has no count.
+const OutcomeSchema = z.enum([
+  "won",
+  "unopposed",
+  "runoff-not-included",
+  "primary-not-included",
+  "no-winner",
+]);
 
 const PastElectionSchema = z.object({
   year: z.number().int().min(1900).max(2100),
@@ -67,4 +80,7 @@ export type DatasetSource = {
   // read in: the uploaded CSV, or Dataverse's tab-separated export (when the upload is Stata).
   fileId: number;
   format: "csv" | "tab";
+  // Where the build fetches the file instead, when Dataverse gates it behind a guestbook form: a
+  // CC0 copy of the same version, pinned to a commit and checked against its SHA-256.
+  mirror?: { url: string; sha256: string; note: string };
 };

@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { SeatSectionView } from "@/app/races/history/[seat]/SeatSectionView.tsx";
+import { SeatSectionView, type PollLink } from "@/app/races/history/[seat]/SeatSectionView.tsx";
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { stateByPostal } from "@/lib/geo/states.ts";
 import { officeHistory } from "@/lib/history/load.ts";
+import { resultHeading } from "@/lib/history/past-result.ts";
 import { HISTORY_OFFICES } from "@/lib/history/schema.ts";
 import {
   parseSeatSlug,
   seatSections,
+  type PastResult,
   seatSlug,
   seatTitle,
   type SeatRef,
 } from "@/lib/history/seat.ts";
-import { HISTORY_SOURCES, sourcesOf } from "@/lib/history/sources.ts";
+import { OLDEST_SOURCE, sourcesOf } from "@/lib/history/sources.ts";
+import { pastPolls } from "@/lib/past-polls/load.ts";
+import { pastRaceHref, racesForElection, racesWithResultAt } from "@/lib/past-polls/view.ts";
 
 type Params = { seat: string };
 
@@ -62,10 +66,7 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
   const history = await officeHistory(seatRef.office);
   const title = seatTitle(seatRef);
   if (!history.ok) {
-    const source =
-      seatRef.office === "senate"
-        ? HISTORY_SOURCES["medsl-senate"]
-        : HISTORY_SOURCES["cks-candidates"];
+    const source = OLDEST_SOURCE[seatRef.office];
     return (
       <div className="flex flex-col gap-6">
         <h1 className="text-3xl font-bold tracking-tight text-ink">{title}</h1>
@@ -79,6 +80,15 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
   const results = history.seats[seatRef.seat];
   if (results === undefined || results.length === 0) notFound();
   const sections = seatSections(seatRef.office, results);
+  const polls = await pastPolls();
+  const seatRaces = polls.ok
+    ? racesWithResultAt(polls.races, `/races/history/${seatSlug(seatRef.office, seatRef.seat)}`)
+    : [];
+  const pollsFor = (result: PastResult): readonly PollLink[] =>
+    racesForElection(seatRaces, result).map((race) => ({
+      href: pastRaceHref(race),
+      label: `Polls before the ${resultHeading(result)} election`,
+    }));
   return (
     <div className="flex flex-col gap-6">
       <header className="flex max-w-3xl flex-col gap-2">
@@ -86,9 +96,10 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
         <h1 className="text-3xl font-bold tracking-tight text-ink">{title}</h1>
         <p className="text-muted">{INTRO[seatRef.office]}</p>
         <p className="text-sm text-muted">
-          General elections, specials and runoffs. Winners come from the source; for Senate races
-          before 2006 they are the candidate with the most votes in the source&apos;s count.
-          Candidates under 1% of the vote are summed into &quot;other candidates&quot;.
+          General elections, specials and runoffs. Winners come from the source; for Senate and
+          House races before 2006 they are the candidate with the most votes in the source&apos;s
+          count, and House specials before 2006 aren&apos;t in the source. Candidates under 1% of
+          the vote are summed into &quot;other candidates&quot;.
         </p>
         <DatasetCredit sources={sourcesOf(results)} />
         <Link
@@ -108,6 +119,7 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
         <SeatSectionView
           key={section.id}
           section={section}
+          pollsFor={pollsFor}
           {...(seatRef.office === "house" && index > 0
             ? { breakLabel: "District lines changed" }
             : {})}

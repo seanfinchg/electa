@@ -38,6 +38,19 @@ describe("seatLine", () => {
     expect(seatLine(race({ outcome: "unopposed" })).lead).toBe("Unopposed");
   });
 
+  it("says when the winner was elected in an open primary the data doesn't carry", () => {
+    const primary = toPastResult({
+      year: 1990,
+      candidates: [{ name: "JANE DOE", party: "democratic", label: "Democratic", won: true }],
+      outcome: "primary-not-included",
+      source: "medsl-house",
+    });
+    expect(seatLine(primary)).toEqual({
+      winner: "Jane Doe (Democratic)",
+      lead: "Won in the primary",
+    });
+  });
+
   it("says when the source records no winner", () => {
     expect(seatLine(race({ outcome: "no-winner" })).winner).toBe("No winner recorded");
   });

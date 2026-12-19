@@ -26,6 +26,7 @@ export const seatLine = (result: PastResult): SeatLine => {
   if (outcome.kind === "no-winner") return { winner: "No winner recorded", lead: "–" };
   const winner = `${outcome.winner.name} (${outcome.winner.partyLabel})`;
   if (outcome.kind === "unopposed") return { winner, lead: "Unopposed" };
+  if (outcome.kind === "primary-not-included") return { winner, lead: "Won in the primary" };
   return {
     winner,
     lead:
