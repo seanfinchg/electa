@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ElectorMap } from "@/app/elections/[year]/electoral-college/ElectorMap.tsx";
 import {
   electorShapes,
+  MAP_YEAR,
   smallStates,
 } from "@/app/elections/[year]/electoral-college/electoral-map.ts";
 import { stateShapes } from "@/lib/geo/state-shapes.ts";
@@ -17,9 +18,6 @@ import {
 import { SCHEDULE_SOURCES } from "@/lib/schedule/sources.ts";
 
 type Params = { year: string };
-
-// Only 2028 has a presidential election among the years Electa covers ahead.
-const MAP_YEAR = "2028";
 
 export const generateStaticParams = (): Params[] => [{ year: MAP_YEAR }];
 
