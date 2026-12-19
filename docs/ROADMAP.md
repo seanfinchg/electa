@@ -38,11 +38,12 @@ without asking anyone.
 | E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
 | E-28 | idea        | P2       | State legislatures and ballot measures                                 | E-4       |
 | E-29 | idea        | P3       | Officials, campaign finance, news, calendar                            | E-2       |
-| E-30 | idea        | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8       |
+| E-30 | done        | P2       | Link to CivicDuty where relevant                                       | E-8       |
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | ready       | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | ready       | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -229,6 +230,8 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
 
+### E-50 Build version in the footer
+
 ### E-45 Prediction markets: terms
 
 - Kalshi, Polymarket and PredictIt each have a `docs/DATA-SOURCES.md` row: endpoints, auth, rate
@@ -263,6 +266,20 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-49 Markets on race pages and election night
 
+- CivicDuty (https://civicduty.app) covers Georgia legislation, local government and officials'
+  votes, so `/vote/ga` lists it under "Related tools", apart from the official links and
+  labelled as an independent site, not an official election source (D-37).
+- The footer carries one plain "Related" link to it with the same label. No endorsement wording.
+
+### E-30 CivicDuty link
+
+- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
+  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
+- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
+  runtime. `/version.json` serves the same values.
+- Version: the release tag on the commit; an untagged production build gets the number
+  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
+  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
 - 2027/2028 race pages show the contest's market section (same component as `/markets`) once
   those pages exist (election model work, E-22/E-27).
 - D-35 applied: no markets on `/live`, and a contest's markets are hidden from its Election Day
