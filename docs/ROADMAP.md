@@ -45,7 +45,7 @@ without asking anyone.
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
-| E-46 | ready       | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
+| E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | ready       | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
 | E-48 | ready       | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
 | E-49 | ready       | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
@@ -345,9 +345,8 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 
 ### E-47 /markets hub
 
-- `src/lib/sources/polymarket/`: Gamma `/events?id=` fetch through `fetchSource`, zod schemas
-  (including the JSON-string fields), mapping to source-agnostic `Market` domain types, a cache
-  of minutes written next to the fetch.
+- `src/lib/sources/polymarket/`: zod schemas for Gamma `/events` (including the JSON-string
+  fields) and mapping to source-agnostic `Market` domain types (`src/lib/markets/`).
 - A reviewed mapping table (event id and slug → Electa contest key) for 2027 governors and 2028
   president, nominees and chamber control. Nothing is matched by name; unmapped events are
   never shown. Tests check every mapped id against recorded fixtures.
@@ -360,6 +359,13 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - A market is integrated only where its terms allow public display (D-34). Markets left out get
   an ATTENTION item with the route to permission.
 - The election-night rule is recorded (D-35).
+- The Gamma fetch through `fetchSource`, with a cache of minutes written next to it.
+- A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
+  prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
+- Per contest, each market side by side, never averaged or ranked against each other: each
+  outcome's price as reported, the source's update time and Electa's fetch time, volume, a link
+  to the market and a credit. Outcome order and any cut-off are stated on the page.
+- Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
 
 ### E-45 Prediction markets: terms
 
