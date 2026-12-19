@@ -6,7 +6,7 @@ import { delegationText, seatLine } from "@/app/states/[state]/state-view.ts";
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { LinkCard } from "@/components/ui/LinkCard.tsx";
 import type { StateInfo } from "@/lib/geo/states.ts";
-import { officeHistory } from "@/lib/history/load.ts";
+import { stateHistory } from "@/lib/history/load.ts";
 import { resultHeading } from "@/lib/history/past-result.ts";
 import { seatSlug } from "@/lib/history/seat.ts";
 import { HISTORY_SOURCES, sourcesOf } from "@/lib/history/sources.ts";
@@ -37,9 +37,9 @@ const historyHref = (seat: LatestSeat) => `/races/history/${seatSlug(seat.office
 
 const StateOverview = async ({ state }: { state: StateInfo }) => {
   const [senate, governor, house] = await Promise.all([
-    officeHistory("senate"),
-    officeHistory("governor"),
-    officeHistory("house"),
+    stateHistory("senate", state.postal),
+    stateHistory("governor", state.postal),
+    stateHistory("house", state.postal),
   ]);
   const summary = stateSummary(
     {

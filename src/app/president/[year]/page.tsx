@@ -27,8 +27,8 @@ import {
   type PresidentYear,
   type StatePresidentResult,
 } from "@/lib/history/president.ts";
-import { pastPolls } from "@/lib/past-polls/load.ts";
-import { pastRaceHref, racesForElection, racesWithResultAt } from "@/lib/past-polls/view.ts";
+import { pastPollRacesAt } from "@/lib/past-polls/load.ts";
+import { pastRaceHref, racesForElection } from "@/lib/past-polls/view.ts";
 import { MEDSL_PRESIDENT } from "@/lib/sources/medsl/source.ts";
 
 type Params = { year: string };
@@ -61,14 +61,11 @@ const PresidentYearPage = async ({ params }: { params: Promise<Params> }) => {
   const data = history.years.find((each) => each.year === year);
   if (data === undefined) notFound();
   const title = `${data.year} presidential election: results by state`;
-  const polls = await pastPolls();
-  const nationalPolls = polls.ok
-    ? racesForElection(racesWithResultAt(polls.races, yearHref(data.year)), {
-        year: data.year,
-        special: false,
-        runoff: false,
-      })[0]
-    : undefined;
+  const [nationalPolls] = racesForElection(await pastPollRacesAt(yearHref(data.year)), {
+    year: data.year,
+    special: false,
+    runoff: false,
+  });
   return (
     <div className="flex flex-col gap-6">
       <header className="flex max-w-3xl flex-col gap-3">

@@ -6,7 +6,7 @@ import { SeatSectionView, type PollLink } from "@/app/races/history/[seat]/SeatS
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { stateByPostal } from "@/lib/geo/states.ts";
-import { officeHistory } from "@/lib/history/load.ts";
+import { officeHistory, seatHistory } from "@/lib/history/load.ts";
 import { resultHeading } from "@/lib/history/past-result.ts";
 import { HISTORY_OFFICES } from "@/lib/history/schema.ts";
 import {
@@ -18,8 +18,8 @@ import {
   type SeatRef,
 } from "@/lib/history/seat.ts";
 import { OLDEST_SOURCE, sourcesOf } from "@/lib/history/sources.ts";
-import { pastPolls } from "@/lib/past-polls/load.ts";
-import { pastRaceHref, racesForElection, racesWithResultAt } from "@/lib/past-polls/view.ts";
+import { pastPollRacesAt } from "@/lib/past-polls/load.ts";
+import { pastRaceHref, racesForElection } from "@/lib/past-polls/view.ts";
 
 type Params = { seat: string };
 
@@ -63,7 +63,7 @@ const SeatHistoryPage = async ({ params }: { params: Promise<Params> }) => {
 };
 
 const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
-  const history = await officeHistory(seatRef.office);
+  const history = await seatHistory(seatRef.office, seatRef.seat);
   const title = seatTitle(seatRef);
   if (!history.ok) {
     const source = OLDEST_SOURCE[seatRef.office];
@@ -77,13 +77,12 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
       </div>
     );
   }
-  const results = history.seats[seatRef.seat];
-  if (results === undefined || results.length === 0) notFound();
+  const { results } = history;
+  if (results.length === 0) notFound();
   const sections = seatSections(seatRef.office, results);
-  const polls = await pastPolls();
-  const seatRaces = polls.ok
-    ? racesWithResultAt(polls.races, `/races/history/${seatSlug(seatRef.office, seatRef.seat)}`)
-    : [];
+  const seatRaces = await pastPollRacesAt(
+    `/races/history/${seatSlug(seatRef.office, seatRef.seat)}`,
+  );
   const pollsFor = (result: PastResult): readonly PollLink[] =>
     racesForElection(seatRaces, result).map((race) => ({
       href: pastRaceHref(race),

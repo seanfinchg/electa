@@ -17,8 +17,8 @@ import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { STATES, stateByPostal } from "@/lib/geo/states.ts";
 import { presidentHistory } from "@/lib/history/load.ts";
 import { stateResults } from "@/lib/history/president.ts";
-import { pastPolls } from "@/lib/past-polls/load.ts";
-import { pastRaceHref, racesForElection, racesWithResultAt } from "@/lib/past-polls/view.ts";
+import { pastPollRacesAt } from "@/lib/past-polls/load.ts";
+import { pastRaceHref, racesForElection } from "@/lib/past-polls/view.ts";
 import { MEDSL_PRESIDENT } from "@/lib/sources/medsl/source.ts";
 
 type Params = { state: string };
@@ -50,8 +50,7 @@ const PresidentStatePage = async ({ params }: { params: Promise<Params> }) => {
   const history = await presidentHistory();
   if (!history.ok) return <PresidentUnavailable reason={history.reason} />;
   const rows = stateResults(history.years, state);
-  const polls = await pastPolls();
-  const stateRaces = polls.ok ? racesWithResultAt(polls.races, `/president/state/${slug}`) : [];
+  const stateRaces = await pastPollRacesAt(`/president/state/${slug}`);
   const pollsHref = (year: number): string | undefined => {
     const [race] = racesForElection(stateRaces, { year, special: false, runoff: false });
     return race === undefined ? undefined : pastRaceHref(race);
