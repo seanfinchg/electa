@@ -55,7 +55,7 @@ without asking anyone.
 | E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
 | E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
 | E-44 | idea        | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
-| E-40 | ready       | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
+| E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
 | E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
@@ -148,7 +148,8 @@ without asking anyone.
 ### E-40 Polls hub
 
 - `/polls` lists every race with polls across offices, sortable by most recent poll or most
-  polls, each with its latest poll and Electa's average when there is one.
+  polls, each with its latest poll and Electa's average when there is one. One election for now;
+  past cycles join as their poll data arrives (polls are already keyed by election).
 
 ### E-41 National polls
 
