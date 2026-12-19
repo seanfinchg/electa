@@ -12,7 +12,7 @@ import type { BuildLabel } from "@/components/shell/build-label.ts";
 import { SOURCE_URL } from "@/components/shell/build-label.ts";
 import { NavIcon } from "@/components/shell/NavIcon.tsx";
 import { CIVIC_DUTY } from "@/lib/vote/civicduty.ts";
-import { currentNavHref, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { currentNavHref, FOOTER_LINKS, NAV_ITEMS } from "@/components/shell/nav.ts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle.tsx";
 import { Wordmark } from "@/components/ui/Wordmark.tsx";
 
@@ -79,7 +79,7 @@ export const AppShell = ({ children, build }: { children: ReactNode; build: Buil
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-col gap-1 text-sm">
-              {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => (
+              {[...NAV_ITEMS.filter((item) => item.href !== "/"), ...FOOTER_LINKS].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

@@ -30,6 +30,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
 ];
 
+// Footer-only links: sections reached from the home page that don't fit the phone bar.
+export const FOOTER_LINKS: readonly Pick<NavItem, "href" | "label">[] = [
+  { href: "/elections", label: "Elections by year" },
+];
+
 // "/" is active only on the home page; other sections also cover their sub-pages.
 export const isActive = (pathname: string, section: string): boolean =>
   section === "/" ? pathname === "/" : pathname === section || pathname.startsWith(`${section}/`);
