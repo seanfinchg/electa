@@ -8,14 +8,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import type { BuildLabel } from "@/components/shell/build-label.ts";
+import { SOURCE_URL } from "@/components/shell/build-label.ts";
 import { NavIcon } from "@/components/shell/NavIcon.tsx";
-import { currentNavHref, NAV_ITEMS } from "@/components/shell/nav.ts";
+import { CIVIC_DUTY } from "@/lib/vote/civicduty.ts";
+import { currentNavHref, FOOTER_LINKS, NAV_ITEMS } from "@/components/shell/nav.ts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle.tsx";
 import { Wordmark } from "@/components/ui/Wordmark.tsx";
 
 // The masthead: a teal rule, the wordmark and primary nav on wide screens (the current page is
-// underlined), a bottom bar on phones, and a footer that says how Electa works.
-export const AppShell = ({ children }: { children: ReactNode }) => {
+// underlined), a bottom bar on phones, and a footer that says how Electa works and which build
+// is running.
+export const AppShell = ({ children, build }: { children: ReactNode; build: BuildLabel }) => {
   const pathname = usePathname();
   const current = currentNavHref(pathname) ?? false;
 
@@ -75,7 +79,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-col gap-1 text-sm">
-              {NAV_ITEMS.filter((item) => item.href !== "/").map((item) => (
+              {[...NAV_ITEMS.filter((item) => item.href !== "/"), ...FOOTER_LINKS].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -87,6 +91,46 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
               ))}
             </ul>
           </nav>
+        </div>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 border-t border-line px-4 py-2 text-xs text-muted md:px-6">
+          <p className="flex min-h-11 items-center gap-1 md:min-h-8">
+            <span>{build.version}</span>
+            {build.commit === undefined ? null : (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={build.commit.href}
+                  aria-label={`Commit ${build.commit.short} on GitHub`}
+                  className="text-muted underline-offset-4 hover:text-accent hover:underline"
+                >
+                  {build.commit.short}
+                </a>
+              </>
+            )}
+            {build.context === undefined ? null : (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{build.context}</span>
+              </>
+            )}
+          </p>
+          <p className="py-3 md:py-2">
+            Related:{" "}
+            <a
+              href={CIVIC_DUTY.url}
+              rel="noopener noreferrer"
+              className="text-muted underline underline-offset-4 hover:text-accent"
+            >
+              {CIVIC_DUTY.name}
+            </a>{" "}
+            (Georgia legislation and officials, independent site)
+          </p>
+          <a
+            href={SOURCE_URL}
+            className="flex min-h-11 items-center text-muted underline-offset-4 hover:text-accent hover:underline md:min-h-8"
+          >
+            Source on GitHub
+          </a>
         </div>
       </footer>
 

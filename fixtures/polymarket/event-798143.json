@@ -1,0 +1,82 @@
+[
+  {
+    "id": "798143",
+    "slug": "kentucky-governor-election-winner-2027-20260803161502425",
+    "title": "Kentucky Governor Election Winner (2027)",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2027-11-03T03:59:00Z",
+    "volume": 25180.844498,
+    "markets": [
+      {
+        "id": "3347435",
+        "question": "Will the Democrats win the Kentucky governor race in 2027?",
+        "slug": "will-the-democrats-win-the-kentucky-governor-race-in-2027-20260803163004067",
+        "groupItemTitle": "Democrat",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.435\", \"0.565\"]",
+        "lastTradePrice": 0.45,
+        "bestBid": 0.43,
+        "bestAsk": 0.44,
+        "volume": "12494.828362",
+        "clobTokenIds": "[\"21199411345755684028591267686053057743544270653314518622867024645473852081044\", \"88995742901631395953398409340941800929720370617286519505238640252321526381999\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "3347436",
+        "question": "Will the Republicans win the Kentucky governor race in 2027?",
+        "slug": "will-the-republicans-win-the-kentucky-governor-race-in-202-20260803163004068",
+        "groupItemTitle": "Republican",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.555\", \"0.445\"]",
+        "lastTradePrice": 0.56,
+        "bestBid": 0.54,
+        "bestAsk": 0.57,
+        "volume": "12686.016136",
+        "clobTokenIds": "[\"46131298847869469348483294260795289700386026740858221625861383508526413910170\", \"97948673848794452467191091936506847259000976860065138462782513838774770651969\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "3347437",
+        "question": "Will Option A win the Kentucky governor race in 2027?",
+        "slug": "will-option-a-win-the-kentucky-governor-race-in-2027-20260803163111797",
+        "groupItemTitle": "Option A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"62915116397498363453832287662580240320632072480920883338677608534898685095249\", \"84823026764469106152440596033546685766290724190433458580517821453665764285071\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-11-20T16:03:33.307446Z"
+      },
+      {
+        "id": "3347438",
+        "question": "Will Option B win the Kentucky governor race in 2027?",
+        "slug": "will-option-b-win-the-kentucky-governor-race-in-2027-20260803163111798",
+        "groupItemTitle": "Option B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"27659576006813577202098163962445553699301758592003820685333024630023778428474\", \"81123804551940215903299481890420875067795468362036820367945291427452975255738\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-11-20T16:03:33.238186Z"
+      }
+    ]
+  }
+]

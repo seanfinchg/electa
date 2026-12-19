@@ -1,7 +1,8 @@
-import type { Poll } from "@/lib/polls/types.ts";
+import type { PollAverage } from "@/lib/polls/average.ts";
+import type { AverageInput as Poll } from "@/lib/polls/types.ts";
 
-// Polls over time for one race (E-24's first step). No average and no trend line: each point is
-// one poll's published share, placed at the last day of fieldwork.
+// Polls over time for one race: each point is one poll's published share, placed at the last day
+// of fieldwork. Electa's average (src/lib/polls/average.ts) can be drawn over them as a line.
 //
 // Early in a cycle a race is polled with hypothetical matchups (other possible nominees), so
 // plotting every poll would mix different questions. The chart follows the matchup in the most
@@ -45,8 +46,12 @@ export type ChartFrame = { width: number; height: number; pad: number };
 
 type PlacedPoint = TrendPoint & { x: number; ys: readonly number[] };
 
+// One unbroken run of the average: per name, the points of its line.
+type PlacedRun = { lines: readonly (readonly { x: number; y: number }[])[] };
+
 export type ChartLayout = {
   points: readonly PlacedPoint[];
+  averageRuns: readonly PlacedRun[];
   // Gridlines on whole tens of percent.
   yTicks: readonly { value: number; y: number }[];
   // First and last fieldwork end dates, at the left and right edges.
@@ -58,7 +63,13 @@ const dayOf = (ymd: string) => Date.parse(`${ymd}T00:00:00Z`) / DAY_MS;
 
 // Positions in an SVG viewBox of `frame`. The share axis runs from the nearest ten below the
 // lowest share to the nearest ten above the highest, so small differences aren't exaggerated.
-export const layoutTrend = (series: TrendSeries, frame: ChartFrame): ChartLayout => {
+// The average sits inside that range: it is a weighted mean of the same polls' shares, on days
+// those polls ended.
+export const layoutTrend = (
+  series: TrendSeries,
+  frame: ChartFrame,
+  average?: PollAverage,
+): ChartLayout => {
   const shares = series.points.flatMap((point) => point.shares);
   const low = Math.max(0, Math.floor((Math.min(...shares) - 1) / 10) * 10);
   const high = Math.min(100, Math.ceil((Math.max(...shares) + 1) / 10) * 10);
@@ -79,6 +90,11 @@ export const layoutTrend = (series: TrendSeries, frame: ChartFrame): ChartLayout
       ...point,
       x: xOf(point.date),
       ys: point.shares.map(yOf),
+    })),
+    averageRuns: (average?.segments ?? []).map((run) => ({
+      lines: series.candidates.map((_name, index) =>
+        run.map((point) => ({ x: xOf(point.date), y: yOf(point.values[index] ?? 0) })),
+      ),
     })),
     yTicks,
     xRange: { from: first, to: last },

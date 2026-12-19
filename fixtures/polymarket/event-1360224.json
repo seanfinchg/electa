@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1360224",
+    "slug": "2027-louisiana-governor-election-winner",
+    "title": "2027 Louisiana Governor Election Winner",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2027-11-21T04:59:00Z",
+    "volume": 3727.316939,
+    "markets": [
+      {
+        "id": "6948066",
+        "question": "Will the Democrats win the Louisiana governor race in 2027?",
+        "slug": "will-the-democrats-win-the-louisiana-governor-race-in-2027",
+        "groupItemTitle": "Democratic Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.345\", \"0.655\"]",
+        "lastTradePrice": 0.34,
+        "bestBid": 0.34,
+        "bestAsk": 0.35,
+        "volume": "1502.452662",
+        "clobTokenIds": "[\"13280035852855708514917814156604634376707360498987297069464244325823198541492\", \"13224177337465081330226852798548188959145402873752149379640891808884010627136\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6948067",
+        "question": "Will the Republicans win the Louisiana governor race in 2027?",
+        "slug": "will-the-republicans-win-the-louisiana-governor-race-in-2027",
+        "groupItemTitle": "Republican Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.635\", \"0.365\"]",
+        "lastTradePrice": 0.64,
+        "bestBid": 0.63,
+        "bestAsk": 0.64,
+        "volume": "2224.864277",
+        "clobTokenIds": "[\"114262638379388684226853832930846804650571863431046013761162105585225132854238\", \"2072206257346617422654192786341840985160914846251142969297223541171717088466\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6948068",
+        "question": "Will Option A win the Louisiana governor race in 2027?",
+        "slug": "will-option-a-win-the-louisiana-governor-race-in-2027",
+        "groupItemTitle": "Option A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"50289029336413988305061626472205229575805142493616517522509361797133076756871\", \"112008854145545596279334085969028819218107298170889853260408072734062359113303\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:44.876083Z"
+      },
+      {
+        "id": "6948069",
+        "question": "Will Option B win the Louisiana governor race in 2027?",
+        "slug": "will-option-b-win-the-louisiana-governor-race-in-2027",
+        "groupItemTitle": "Option B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"47361361928260497347963013923165170326951353009449208527307605502483423487037\", \"76641122105026472075733857550070020284584134926497714407135194060968974540745\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:44.960557Z"
+      }
+    ]
+  }
+]

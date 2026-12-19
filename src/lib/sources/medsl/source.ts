@@ -14,3 +14,17 @@ export const MEDSL_SENATE: DatasetSource = {
   fileId: 13887039,
   format: "csv",
 };
+
+// Statewide presidential returns, one row per candidate per party line. No guestbook. MEDSL's
+// county file (2000–2024) needs a guestbook form, so county results aren't built (DECISIONS).
+export const MEDSL_PRESIDENT: DatasetSource = {
+  id: "medsl-president",
+  publisher: "MIT Election Data and Science Lab",
+  title: "U.S. President 1976–2024",
+  version: "10.1",
+  released: "2026-09-04",
+  licence: "CC0 1.0",
+  url: "https://doi.org/10.7910/DVN/42MVDX",
+  fileId: 13887042,
+  format: "csv",
+};

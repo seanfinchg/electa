@@ -24,6 +24,7 @@
     "handoff": "node scripts/handoff.ts",
     "check:vote-links": "node scripts/check-vote-links.ts",
     "history:build": "node scripts/build-history.ts",
+    "polls:past:build": "node scripts/build-past-polls.ts",
     "prepare": "lefthook install",
     "check:styles": "node scripts/check-styles.ts",
     "check:unused": "knip"

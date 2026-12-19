@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1278678",
+    "slug": "which-party-will-win-the-house-in-2028",
+    "title": "Which party will win the House in 2028?",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2028-11-08T04:59:00Z",
+    "volume": 24959.362164,
+    "markets": [
+      {
+        "id": "6392758",
+        "question": "Will the Democratic Party control the House after the 2028 elections?",
+        "slug": "will-the-democratic-party-control-the-house-after-the-2028-elections",
+        "groupItemTitle": "Democratic Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.775\", \"0.225\"]",
+        "lastTradePrice": 0.78,
+        "bestBid": 0.77,
+        "bestAsk": 0.78,
+        "volume": "14863.728243",
+        "clobTokenIds": "[\"55128028703524947831482438762569297424479174322217696204150791471886242145073\", \"19211599436141625024357654193157294787423132059527226689481532205431947269423\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6392759",
+        "question": "Will the Republican Party control the House after the 2028 elections?",
+        "slug": "will-the-republican-party-control-the-house-after-the-2028-elections",
+        "groupItemTitle": "Republican Party",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.195\", \"0.805\"]",
+        "lastTradePrice": 0.19,
+        "bestBid": 0.19,
+        "bestAsk": 0.2,
+        "volume": "10095.633921",
+        "clobTokenIds": "[\"77252654008302987945452187952410405355718779122486924872935776857075780420337\", \"97141915231849692820437109455819240350021279000409271591549042286483906683600\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "6392760",
+        "question": "Will Party A control the House after the 2028 elections?",
+        "slug": "will-party-a-control-the-house-after-the-2028-elections-162",
+        "groupItemTitle": "Party A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"77723514082945410247166790999790050973774448273169297586628318815648577274158\", \"42451095920297683796886967226211936929889512438952145212739175846174883530297\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:03.762324Z"
+      },
+      {
+        "id": "6392761",
+        "question": "Will Party B control the House after the 2028 elections?",
+        "slug": "will-party-b-control-the-house-after-the-2028-elections-574",
+        "groupItemTitle": "Party B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.5\", \"0.5\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"21901870905786629131571579551820680062259523614862902172793064673437253644574\", \"27727910576465739198004872151481101672563020415317212728516758714334386214055\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": false,
+        "updatedAt": "2026-11-20T16:11:03.749635Z"
+      }
+    ]
+  }
+]

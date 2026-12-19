@@ -26,7 +26,7 @@ const count = z.string().transform((value, context) => {
   return Math.round(parsed);
 });
 
-const RowSchema = z.object({
+export const RowSchema = z.object({
   year: count,
   state_po: z.string().regex(/^[A-Z]{2}$/),
   candidate: z.string(),
@@ -39,7 +39,7 @@ const RowSchema = z.object({
 
 const SenateRowSchema = RowSchema.extend({ stage: z.string(), special: flag });
 
-type MedslRow = z.infer<typeof RowSchema>;
+export type MedslRow = z.infer<typeof RowSchema>;
 type SenateRow = z.infer<typeof SenateRowSchema>;
 
 // The simplified column is the main signal; a few major-party rows are coded OTHER there but
@@ -52,7 +52,7 @@ const partyOf = (row: MedslRow): Party => {
   return detailed.includes("INDEPENDENT") ? "independent" : "other";
 };
 
-const toLine = (row: MedslRow): CandidateLine => ({
+export const toLine = (row: MedslRow): CandidateLine => ({
   name: row.candidate,
   party: partyOf(row),
   label: titleCase(row.party_detailed.trim() || row.party_simplified.trim() || "None given"),
@@ -109,7 +109,7 @@ const outcomeOf = (wentToRunoff: boolean, candidates: number): PastElection["out
   return candidates === 1 ? "unopposed" : "won";
 };
 
-const parseRows = <S extends z.ZodType>(rows: readonly Row[], schema: S): z.infer<S>[] =>
+export const parseRows = <S extends z.ZodType>(rows: readonly Row[], schema: S): z.infer<S>[] =>
   rows.map((row, index) => {
     const parsed = schema.safeParse(row);
     if (!parsed.success) throw new Error(`MEDSL row ${index + 2}: ${parsed.error.message}`);
