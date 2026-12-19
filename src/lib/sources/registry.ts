@@ -2,6 +2,7 @@ import { GOOGLE_CIVIC } from "@/lib/sources/google-civic/source.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { CKS_CANDIDATES } from "@/lib/sources/cks/source.ts";
 import { MEDSL_SENATE } from "@/lib/sources/medsl/source.ts";
+import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
 // Every external source Electa reads, as shown on /sources. Keep in step with
@@ -28,6 +29,13 @@ export const SOURCES: readonly SourceInfo[] = [
     attribution: "Polling data from VoteHub (votehub.com), licensed CC BY 4.0.",
   },
   {
+    ...POLYMARKET,
+    provides:
+      "Prediction-market prices on /markets for the 2028 presidential election, nominations and control of Congress, and the 2027 governor races. Traders' bets, not polls.",
+    attribution:
+      "Market data from Polymarket (polymarket.com), with a link to each market and its update time.",
+  },
+  {
     id: MEDSL_SENATE.id,
     name: MEDSL_SENATE.publisher,
     url: MEDSL_SENATE.url,
@@ -40,6 +48,15 @@ export const SOURCES: readonly SourceInfo[] = [
     url: CKS_CANDIDATES.url,
     provides: `Past House, Senate and governor results, 2006–2024, with each race's recorded winner (version ${CKS_CANDIDATES.version}).`,
     attribution: `Jeremiah Cha, Shiro Kuriwaki and James M. Snyder, Jr., ${CKS_CANDIDATES.title}, Harvard Dataverse (${CKS_CANDIDATES.licence}).`,
+  },
+  {
+    id: "election-calendars",
+    name: "Official election calendars",
+    url: "https://www.senate.gov/senators/Class_III.htm",
+    provides:
+      "The 2027 and 2028 contests and their dates on /elections: state election offices' calendars (Kentucky, Louisiana, Mississippi), the Senate's class III list, the Census apportionment and federal law for Election Day. Specials not yet published by a state are marked expected and link the news report.",
+    attribution:
+      "Each contest names its source with the date Electa last checked it; the official source is the authority.",
   },
   {
     id: "us-atlas",

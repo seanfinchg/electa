@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseEnv } from "@/env-schema.ts";
+import { parseBuildInfo, parseEnv } from "@/env-schema.ts";
 
 describe("parseEnv", () => {
   it("fills defaults and leaves missing keys undefined", () => {
@@ -18,5 +18,24 @@ describe("parseEnv", () => {
 
   it("rejects an unknown NODE_ENV", () => {
     expect(() => parseEnv({ NODE_ENV: "staging" })).toThrow(/NODE_ENV/);
+  });
+});
+
+describe("parseBuildInfo", () => {
+  it("keeps the values the build inlined", () => {
+    const commit = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
+    expect(parseBuildInfo({ version: "2026.12.3", commit, context: "production" })).toEqual({
+      version: "2026.12.3",
+      commit,
+      context: "production",
+    });
+  });
+
+  it("falls back when the build inlined nothing", () => {
+    expect(parseBuildInfo({ commit: "" })).toEqual({
+      version: "unknown",
+      commit: undefined,
+      context: "development",
+    });
   });
 });

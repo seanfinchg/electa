@@ -38,11 +38,23 @@ without asking anyone.
 | E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
 | E-28 | idea        | P2       | State legislatures and ballot measures                                 | E-4       |
 | E-29 | idea        | P3       | Officials, campaign finance, news, calendar                            | E-2       |
-| E-30 | idea        | P2       | Link to CivicDuty (Sean's friend's app) where relevant                 | E-8       |
+| E-30 | done        | P2       | Link to CivicDuty where relevant                                       | E-8       |
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
 | E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
+| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
+| E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
+| E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
+| E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
+| E-48 | done        | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
+| E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
+| E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
+| E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
+| E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
+| E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
+| E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
+| E-44 | idea        | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
 | E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
@@ -258,3 +270,118 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-50 Build version in the footer
+
+### E-35 2027 and 2028 elections
+
+- `/elections` and `/elections/<year>` (2026, 2027, 2028): every contest on the ballot, grouped
+  by office, with its dates and the source each date and seat list comes from (checked date as
+  the "as of"). 2026 links to its live pages.
+- 2027: Kentucky, Louisiana and Mississippi governors (official state calendars); Minnesota's
+  Senate special as "expected" (news report) until the state publishes it.
+- 2028: president; the 34 class III Senate seats plus Tennessee's special (expected); the 11
+  governors elected in 2024; all 435 House seats by the 2020 apportionment.
+- No candidates are listed: "No candidates yet" until an official list exists (E-38).
+- Seat lists are tested against the history files (class III = 2022's regular Senate races,
+  governors = 2024's), and the apportionment against 435 seats and 538 electors.
+
+### E-36 2028 electoral-college map
+
+- `/president/2028/map`: every state's electoral votes (2020 apportionment, National Archives),
+  270 to win, Maine and Nebraska's district electors shown separately, on a neutral fill (no
+  projection or past-result colouring by default). Text table alternative.
+
+### E-37 Primary calendar
+
+- The 2028 presidential primary and caucus calendar per party as each party and state sets it,
+  and the 2027–28 state primary dates, each linked to its official source with a checked date.
+  Dates not yet set say so; nothing is filled in from expectations.
+
+### E-39 Full results history (Sean, 2026-12-18)
+
+- Every previous US election for president, Senate, House and governor, back as far as a source
+  with a compatible licence goes, by state and by county or district where available; extends
+  E-15 (Senate from 1976, House and governor from 2006) and E-22 (president).
+- Sources to research (terms first, D-29 style): MEDSL president, House and county files (CC0;
+  the House file needs a guestbook form); Clerk of the House "Statistics of the Presidential and
+  Congressional Election" (public domain, 1920 on); FEC "Federal Elections" (public domain, 1982
+  on); ICPSR 0001 historical returns 1824–1968 (check redistribution terms); state canvass
+  reports for governors; Wikipedia only as a credited CC BY-SA fallback.
+
+### E-44 Past polls (Sean, 2026-12-18)
+
+- The footer shows the release version and short commit ("v2026.12.3 · a1b2c3d"), the commit
+  linked to GitHub, the deploy context when it isn't production, and a "Source on GitHub" link.
+- Worked out once at build time (`scripts/build-info.ts` via `next.config.ts`); no git at
+  runtime. `/version.json` serves the same values.
+- Version: the release tag on the commit; an untagged production build gets the number
+  `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
+  without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+- 2027/2028 race pages show the contest's market section (same component as `/markets`) once
+  those pages exist (election model work, E-22/E-27).
+- D-35 applied: no markets on `/live`, and a contest's markets are hidden from its Election Day
+  (Eastern) on.
+
+### E-30 CivicDuty link
+
+- CivicDuty (https://civicduty.app) covers Georgia legislation, local government and officials'
+  votes, so `/vote/ga` lists it under "Related tools", apart from the official links and
+  labelled as an independent site, not an official election source (D-37).
+- The footer carries one plain "Related" link to it with the same label. No endorsement wording.
+
+### E-49 Markets on race pages and election night
+
+- A small price-over-time chart per market from the source's history endpoint (Polymarket:
+  `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
+
+### E-48 Market price history
+
+- A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
+  prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
+- Per contest, each market side by side, never averaged or ranked against each other: each
+  outcome's price as reported, the source's update time and Electa's fetch time, volume, a link
+  to the market and a credit. Outcome order and any cut-off are stated on the page.
+- Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
+
+### E-47 /markets hub
+
+- `src/lib/sources/polymarket/`: zod schemas for Gamma `/events` (including the JSON-string
+  fields) and mapping to source-agnostic `Market` domain types (`src/lib/markets/`).
+- A reviewed mapping table (event id and slug → Electa contest key) for 2027 governors and 2028
+  president, nominees and chamber control. Nothing is matched by name; unmapped events are
+  never shown. Tests check every mapped id against recorded fixtures.
+- Placeholder and closed outcomes are dropped; prices are read as Polymarket reports them.
+
+### E-46 Polymarket adapter
+
+- Kalshi, Polymarket and PredictIt each have a `docs/DATA-SOURCES.md` row: endpoints, auth, rate
+  limit, terms quoted with the date read, attribution, and a verdict.
+- A market is integrated only where its terms allow public display (D-34). Markets left out get
+  an ATTENTION item with the route to permission.
+- The election-night rule is recorded (D-35).
+- The Gamma fetch through `fetchSource`, with a cache of minutes written next to it.
+- A "Prediction markets" page, labelled "markets, not polls", with a short neutral explanation:
+  prices reflect traders' bets, not surveys of voters, and are not forecasts by Electa.
+- Per contest, each market side by side, never averaged or ranked against each other: each
+  outcome's price as reported, the source's update time and Electa's fetch time, volume, a link
+  to the market and a credit. Outcome order and any cut-off are stated on the page.
+- Party colours from tokens with text labels; "source unavailable" per market; on `/sources`.
+
+### E-45 Prediction markets: terms
+
+- For each past election with data: the polls published before Election Day, credited per
+  pollster with dates, sample and population, set beside the result (poll error shown only with
+  a published method, D-20).
+- Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
+  after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
+  (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
+- A small price-over-time chart per market from the source's history endpoint (Polymarket:
+  `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
+
+### E-49 Markets on race pages and election night
+
+- Waits for 2027/2028 race pages (none exist yet; E-35 adds year hubs only). Then each race page
+  shows its contest's market section with the same `MarketCard` as `/markets`.
+- D-35 on race pages too (`/markets` applies it since E-47 via `marketsHidden`), and never on
+  `/live`.
