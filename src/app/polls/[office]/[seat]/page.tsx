@@ -9,12 +9,12 @@ import {
   type MapOffice,
 } from "@/app/map/[office]/map-view.ts";
 import { pollCount, pollsHref, racePageTitle } from "@/app/polls/polls-view.ts";
-import { PollAnswers } from "@/components/polls/PollAnswers.tsx";
 import { PollAttribution } from "@/components/polls/PollAttribution.tsx";
-import { PollDetails } from "@/components/polls/PollDetails.tsx";
-import { PollTrendChart } from "@/components/polls/PollTrendChart.tsx";
+import { PollAverageSummary } from "@/components/polls/PollAverageSummary.tsx";
+import { RacePollsExplorer } from "@/components/polls/RacePollsExplorer.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
+import { pollAverage } from "@/lib/polls/average.ts";
 import { groupByRace, type PollRace } from "@/lib/polls/group.ts";
 import { trendSeries } from "@/lib/polls/trend.ts";
 import { votehubPolls } from "@/lib/sources/votehub/polls.ts";
@@ -87,6 +87,7 @@ const RacePolls = ({
 }) => {
   if (race === undefined) notFound();
   const series = trendSeries(race.polls);
+  const average = series === undefined ? undefined : pollAverage(race.polls, series.candidates);
   const anyMarginOfError = race.polls.some((poll) => poll.marginOfError !== undefined);
   return (
     <>
@@ -104,45 +105,8 @@ const RacePolls = ({
         <PollAttribution asOf={asOf} />
       </header>
 
-      {series !== undefined && (
-        <section aria-labelledby="trend-heading" className="flex flex-col gap-3">
-          <h2 id="trend-heading" className="text-xl font-semibold text-ink">
-            Polls over time
-          </h2>
-          <div className="rounded-card border border-line bg-surface p-4">
-            <PollTrendChart series={series} />
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="polls-heading" className="flex flex-col gap-3">
-        <h2 id="polls-heading" className="text-xl font-semibold text-ink">
-          Every poll
-        </h2>
-        <ol className="flex flex-col gap-3">
-          {race.polls.map((poll) => (
-            <li
-              key={poll.id}
-              className="flex flex-col gap-2 rounded-card border border-line bg-surface p-4"
-            >
-              <h3 className="font-semibold text-ink">{poll.pollster}</h3>
-              <PollAnswers answers={poll.answers} />
-              <PollDetails poll={poll} />
-              {poll.sourceUrl === undefined ? (
-                <p className="text-sm text-muted">No link to the original release.</p>
-              ) : (
-                <a
-                  href={poll.sourceUrl}
-                  rel="noopener noreferrer nofollow"
-                  className="w-fit text-sm text-accent underline underline-offset-2"
-                >
-                  Original release from {poll.pollster}
-                </a>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
+      <PollAverageSummary average={average} candidates={series?.candidates ?? []} />
+      <RacePollsExplorer polls={race.polls} series={series} average={average} />
     </>
   );
 };

@@ -28,8 +28,6 @@ is in `docs/memory/topics/data-sources-research.md`.
 | Kalshi Trade API v2 (`api.elections.kalshi.com/trade-api/v2`)                                | Prediction-market prices, volume, price history (public reads need no key)                                                                                                                                   | None for reads               | Forbids public display without written consent      | Unpublished for keyless reads                       | n/a                                                   | n/a                                                                                                                 | blocked (terms; notes below, D-34)                    |
 | PredictIt market data API (`predictit.org/api/marketdata/all/`)                              | Prediction-market prices (last trade, best offers); no history                                                                                                                                               | None                         | Data use limited to trading on PredictIt            | 5/min all markets, 20/min one market                | n/a                                                   | n/a                                                                                                                 | blocked (terms; notes below, D-34)                    |
 
-## Prediction-market terms (read 2026-12-17/18)
-
 - **Polymarket** ([terms](https://polymarket.com/tos), effective 2026-08-11). The data clause
   bars use of the site's data "directly or through an API" only by "Capital Market Clients" and
   "market data distributors". People in restricted places (the US included) may use the "Content
@@ -50,3 +48,8 @@ is in `docs/memory/topics/data-sources-research.md`.
   participate in the Services offered", and no distributing its "software, materials or data"
   (the API is named as its material). The older "non-commercial use, attribute PredictIt" API
   grant survives only in a 2025 web archive of a help article that is no longer public.
+
+## Prediction-market terms (read 2026-12-17/18)
+
+| Election calendars: KY, LA, MS election offices; senate.gov; Census; U.S. Code | 2027–28 contests and dates on `/elections/<year>` (governors, Senate class III, House seats, Election Day), copied by hand into `src/lib/schedule/` with a checked date | None | Public records / US government works | n/a (read by hand) | Re-checked by hand; date per source | Source link and checked date beside each contest and in the page's source list | approved (E-35) |
+| News reports for expected specials (MPR News, Roll Call) | Specials a state hasn't published yet: Minnesota Senate 2027, Tennessee Senate 2028 | None | Facts only; article linked, no text copied | n/a (read by hand) | Until the state publishes the election | "Expected, as reported by <outlet>" with the article linked | approved (E-35) |

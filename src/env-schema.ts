@@ -24,3 +24,20 @@ export type Env = z.infer<typeof EnvSchema>;
 
 export const parseEnv = (source: Readonly<Record<string, string | undefined>>): Env =>
   EnvSchema.parse(source);
+
+// Build details inlined by next.config.ts (scripts/build-info.ts). Missing values (tests, a build
+// without git) fall back instead of failing.
+const BuildInfoSchema = z.object({
+  version: z.string().trim().min(1).catch("unknown"),
+  commit: z
+    .string()
+    .regex(/^[0-9a-f]{40}$/)
+    .optional()
+    .catch(undefined),
+  context: z.string().trim().min(1).catch("development"),
+});
+
+export type BuildInfo = z.infer<typeof BuildInfoSchema>;
+
+export const parseBuildInfo = (source: Readonly<Record<string, string | undefined>>): BuildInfo =>
+  BuildInfoSchema.parse(source);

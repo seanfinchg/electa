@@ -24,7 +24,8 @@ export const PollAttribution = ({ asOf }: { asOf: string }) => (
         {VOTEHUB_LICENCE.name}
       </a>
       . Electa selects general-election polls and reformats them; each poll links to its original
-      release. Electa doesn&apos;t conduct or weight polls.
+      release. Electa doesn&apos;t conduct polls or change their numbers; its average is its own
+      arithmetic on them, with the method shown.
     </p>
   </div>
 );
