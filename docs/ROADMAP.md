@@ -44,6 +44,7 @@ without asking anyone.
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
+| E-52 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page   | E-9       |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -278,6 +279,16 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-52 VoteHub's new API host
+
+- `api.votehub.com/polls` answers 410 Gone ("relocated to polling.votehub.com") since December
+  2026, so every 2026 poll page showed "source unavailable".
+- The adapter reads `polling.votehub.com/polls`, which pages as `{ items, total }` (default 50,
+  at most 500): it asks for 500 at a time and follows `offset` until it has `total`; a short read
+  is "source unavailable", never a partial list.
+- Licence assumed unchanged (CC BY 4.0, last read 2026-11-04); Sean to confirm on
+  votehub.com/polls/api in a browser.
 
 ### E-50 Build version in the footer
 
