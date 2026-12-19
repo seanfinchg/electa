@@ -46,9 +46,9 @@ without asking anyone.
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
-| E-47 | ready       | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
+| E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
 | E-48 | ready       | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
-| E-49 | ready       | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
+| E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
 | E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
 | E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
 | E-37 | ready       | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
@@ -375,3 +375,12 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
   after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
   (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
+- A small price-over-time chart per market from the source's history endpoint (Polymarket:
+  `data-api.polymarket.com/v2/prices-history`), with a text alternative, dates and source.
+
+### E-49 Markets on race pages and election night
+
+- Waits for 2027/2028 race pages (none exist yet; E-35 adds year hubs only). Then each race page
+  shows its contest's market section with the same `MarketCard` as `/markets`.
+- D-35 on race pages too (`/markets` applies it since E-47 via `marketsHidden`), and never on
+  `/live`.
