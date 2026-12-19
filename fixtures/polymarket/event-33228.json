@@ -1,0 +1,80 @@
+[
+  {
+    "id": "33228",
+    "slug": "which-party-wins-2028-us-presidential-election",
+    "title": "Which party wins 2028 US Presidential Election?",
+    "active": true,
+    "closed": false,
+    "updatedAt": "2026-12-18T15:58:28.365862Z",
+    "endDate": "2028-11-08T04:59:00Z",
+    "volume": 3080990.944692,
+    "markets": [
+      {
+        "id": "565064",
+        "question": "Will the Republicans win the 2028 US Presidential Election?",
+        "slug": "will-the-republicans-win-the-2028-us-presidential-election",
+        "groupItemTitle": "Republican",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.335\", \"0.665\"]",
+        "lastTradePrice": 0.34,
+        "bestBid": 0.33,
+        "bestAsk": 0.34,
+        "volume": "1370994.210143",
+        "clobTokenIds": "[\"67109747366255871599717338045111308888043498275177238365560740200996017915657\", \"103845791232328975452762372781150730610824357544180691092497335946993481308222\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "565065",
+        "question": "Will the Democrats win the 2028 US Presidential Election?",
+        "slug": "will-the-democrats-win-the-2028-us-presidential-election",
+        "groupItemTitle": "Democratic",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "outcomePrices": "[\"0.665\", \"0.335\"]",
+        "lastTradePrice": 0.67,
+        "bestBid": 0.66,
+        "bestAsk": 0.67,
+        "volume": "1709996.734549",
+        "clobTokenIds": "[\"49084048476353771153083262278964615095037480324537117350127265918750912547378\", \"1376044590327709616459174469529480611299625159235587466149878628404281805565\"]",
+        "active": true,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-12-18T15:58:13.941919Z"
+      },
+      {
+        "id": "565066",
+        "question": "Will Party A win the 2028 US Presidential Election?",
+        "slug": "will-party-a-win-the-2028-us-presidential-election",
+        "groupItemTitle": "Party A",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"5258033165474813216730817175590381703446919764919102981804574309284139732866\", \"114689750168155732175058748065170043626103309143074492470353228101488519475770\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-11-20T16:02:26.231838Z"
+      },
+      {
+        "id": "565067",
+        "question": "Will Party B win the 2028 US Presidential Election?",
+        "slug": "will-party-b-win-the-2028-us-presidential-election",
+        "groupItemTitle": "Party B",
+        "outcomes": "[\"Yes\", \"No\"]",
+        "lastTradePrice": 0,
+        "bestBid": 0,
+        "bestAsk": 1,
+        "volume": "0",
+        "clobTokenIds": "[\"32796710298612624072807922086483105493990030306099996402726748001089579614056\", \"10449449935961124457619674179149868743663560106165166297722432264405114790295\"]",
+        "active": false,
+        "closed": false,
+        "acceptingOrders": true,
+        "updatedAt": "2026-11-20T16:02:26.229497Z"
+      }
+    ]
+  }
+]

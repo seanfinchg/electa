@@ -79,6 +79,7 @@ export const DATE_LABEL: Readonly<Record<ContestDateKind, string>> = {
   primary: "Primary",
   "primary-runoff": "Primary runoff, if needed",
   general: "General election",
+  "general-if-no-majority": "General election, if no one wins a majority in the primary",
   "general-runoff": "General runoff, if needed",
 };
 
