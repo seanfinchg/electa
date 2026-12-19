@@ -4,8 +4,12 @@ import { describe, expect, it } from "vitest";
 
 import type { MarketOutcome } from "@/lib/markets/types.ts";
 import { POLYMARKET_EVENTS, type PolymarketMapping } from "@/lib/sources/polymarket/events.ts";
-import { byPrice, mapEvent } from "@/lib/sources/polymarket/map.ts";
-import { PolymarketEventsSchema, type PolymarketEvent } from "@/lib/sources/polymarket/schema.ts";
+import { byPrice, mapEvent, mapPriceHistory } from "@/lib/sources/polymarket/map.ts";
+import {
+  PolymarketEventsSchema,
+  PolymarketPriceHistorySchema,
+  type PolymarketEvent,
+} from "@/lib/sources/polymarket/schema.ts";
 
 // Trimmed real responses recorded on 2026-12-18 (see fixtures/polymarket/README.md).
 const fixture = (eventId: string): PolymarketEvent => {
@@ -102,5 +106,33 @@ describe("byPrice", () => {
       outcome("A", 0.2),
       outcome("B", 0.2),
     ]);
+  });
+});
+
+const history = (side: "dem" | "rep") =>
+  PolymarketPriceHistorySchema.parse(
+    JSON.parse(
+      readFileSync(
+        new URL(
+          `../../../../fixtures/polymarket/prices-history-senate-2028-${side}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ),
+  );
+
+describe("mapPriceHistory", () => {
+  it("reads daily prices oldest first, with times in UTC", () => {
+    const series = mapPriceHistory(history("dem"), {
+      label: "Democratic Party",
+      party: "democratic",
+    });
+    expect(series.label).toBe("Democratic Party");
+    expect(series.points).toHaveLength(47);
+    expect(series.points[0]).toEqual({ at: "2026-10-30T00:00:00.000Z", price: 0.505 });
+    const times = series.points.map((point) => point.at);
+    expect(times).toEqual(times.toSorted());
+    expect(series.points.at(-1)?.price).toBe(0.885);
   });
 });

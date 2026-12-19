@@ -47,7 +47,7 @@ without asking anyone.
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
-| E-48 | ready       | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
+| E-48 | done        | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
 | E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
 | E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
 | E-36 | ready       | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
