@@ -12,7 +12,10 @@ export type ScheduleSourceId =
   | "la-ethics-2027"
   | "ms-sos-2026-2027"
   | "mpr-mn-senate-2027"
-  | "rollcall-tn-senate-2028";
+  | "rollcall-tn-senate-2028"
+  | "dnc-2028-calendar"
+  | "kttc-rnc-2028"
+  | "nh-rsa-653-9";
 
 export type ScheduleSource = {
   id: ScheduleSourceId;
@@ -23,7 +26,8 @@ export type ScheduleSource = {
   checked: string;
   // Official sources set the dates; news reports describe dates an official body hasn't
   // published yet, and contests resting on one are labelled "expected".
-  kind: "official" | "dataset" | "news";
+  // "party": a national party's own announcement of its nominating calendar.
+  kind: "official" | "dataset" | "news" | "party";
 };
 
 export const SCHEDULE_SOURCES: Readonly<Record<ScheduleSourceId, ScheduleSource>> = {
@@ -96,5 +100,26 @@ export const SCHEDULE_SOURCES: Readonly<Record<ScheduleSourceId, ScheduleSource>
     url: "https://www.rollcall.com/2026/12/11/senators-governor-appointments-klobuchar-blackburn-tuberville",
     checked: "2026-12-17",
     kind: "news",
+  },
+  "dnc-2028-calendar": {
+    id: "dnc-2028-calendar",
+    name: "Democratic National Committee, “DNC Votes to Officially Select Early States for 2028” (August 15, 2026)",
+    url: "https://democrats.org/dnc-votes-to-officially-select-early-states-for-2028-democratic-presidential-nominating-calendar/",
+    checked: "2026-12-18",
+    kind: "party",
+  },
+  "kttc-rnc-2028": {
+    id: "kttc-rnc-2028",
+    name: "KTTC (Gray Media), “GOP to keep Iowa first in 2028 primary and caucus calendar” (September 10, 2026)",
+    url: "https://www.kttc.com/2026/09/10/gop-keep-iowa-first-2028-primary-caucus-calendar/",
+    checked: "2026-12-18",
+    kind: "news",
+  },
+  "nh-rsa-653-9": {
+    id: "nh-rsa-653-9",
+    name: "New Hampshire RSA 653:9, presidential primary date",
+    url: "https://gc.nh.gov/rsa/html/LXIII/653/653-9.htm",
+    checked: "2026-12-18",
+    kind: "official",
   },
 };
