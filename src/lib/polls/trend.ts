@@ -1,5 +1,5 @@
 import type { PollAverage } from "@/lib/polls/average.ts";
-import type { Poll } from "@/lib/polls/types.ts";
+import type { AverageInput as Poll } from "@/lib/polls/types.ts";
 
 // Polls over time for one race: each point is one poll's published share, placed at the last day
 // of fieldwork. Electa's average (src/lib/polls/average.ts) can be drawn over them as a line.

@@ -54,7 +54,7 @@ without asking anyone.
 | E-37 | in-progress | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
 | E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
 | E-39 | idea        | P2       | Full results history: every past US election, all four offices         | E-15      |
-| E-44 | idea        | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
+| E-44 | in-progress | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
 | E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
@@ -335,6 +335,13 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - Sources to research: the FiveThirtyEight polls archive on GitHub (check licence and coverage
   after its 2025 shutdown), VoteHub's history (CC BY 4.0, how far back), Wikipedia poll tables
   (CC BY-SA), Roper Center (subscription; likely blocked). Polls agent's area (E-24): coordinate.
+- First slice shipped (D-41 to D-43): `/polls/past`, `/polls/past/<cycle>` and
+  `/polls/past/<cycle>/<race>` for 2,167 general-election races, 1998–2022, from 538's raw polls
+  file (CC BY 4.0): every poll question with its median field day, Electa's average as of the
+  last poll, 538's result shares, and a link to the race's result page (E-15, E-22).
+- Still to do: 2024 polls (VoteHub history, if its terms and API allow); full fieldwork dates and
+  populations (538's archived per-cycle poll files, if licensed); primaries and the generic
+  ballot; a link from each seat history and presidential page to its past polls.
 
 ### E-30 CivicDuty link
 

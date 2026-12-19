@@ -1,4 +1,4 @@
-import type { Poll, PollPopulation } from "@/lib/polls/types.ts";
+import type { AverageInput as Poll, PollPopulation } from "@/lib/polls/types.ts";
 
 // Electa's own poll average (E-24, DECISIONS: poll average method). A plain, published method,
 // not a forecast: it says what recent polls found, weighted toward the newest, and nothing more.

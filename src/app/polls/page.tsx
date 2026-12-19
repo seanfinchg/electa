@@ -50,6 +50,12 @@ const PollsPage = async () => {
               {OFFICE_TITLE[office]} polls
             </Link>
           ))}
+          <Link
+            href="/polls/past"
+            className="flex min-h-11 items-center text-accent underline underline-offset-2"
+          >
+            Past polls
+          </Link>
         </nav>
         {asOf !== undefined && <PollAttribution asOf={asOf} />}
       </header>
