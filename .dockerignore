@@ -4,6 +4,8 @@
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
 !next.config.ts
+!scripts/build-info.ts
+!scripts/release-version.ts
 !postcss.config.mjs
 !tsconfig.json
 !src/
