@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import type { BuildLabel } from "@/components/shell/build-label.ts";
 import { SOURCE_URL } from "@/components/shell/build-label.ts";
 import { NavIcon } from "@/components/shell/NavIcon.tsx";
+import { CIVIC_DUTY } from "@/lib/vote/civicduty.ts";
 import { currentNavHref, NAV_ITEMS } from "@/components/shell/nav.ts";
 import { ThemeToggle } from "@/components/shell/ThemeToggle.tsx";
 import { Wordmark } from "@/components/ui/Wordmark.tsx";
@@ -112,6 +113,17 @@ export const AppShell = ({ children, build }: { children: ReactNode; build: Buil
                 <span>{build.context}</span>
               </>
             )}
+          </p>
+          <p className="py-3 md:py-2">
+            Related:{" "}
+            <a
+              href={CIVIC_DUTY.url}
+              rel="noopener noreferrer"
+              className="text-muted underline underline-offset-4 hover:text-accent"
+            >
+              {CIVIC_DUTY.name}
+            </a>{" "}
+            (Georgia legislation and officials, independent site)
           </p>
           <a
             href={SOURCE_URL}
