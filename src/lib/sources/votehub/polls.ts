@@ -12,6 +12,7 @@ import { lastGoodStore } from "@/lib/sources/last-good.ts";
 import { netlifyCopies } from "@/lib/sources/netlify-copies.ts";
 import { mapPolls, POLL_TYPE } from "@/lib/sources/votehub/map.ts";
 import { fetchAllPolls } from "@/lib/sources/votehub/pages.ts";
+import { savedPolls } from "@/lib/sources/votehub/saved.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
 // Last good copies of these reads (src/lib/sources/last-good.ts), in memory and in Netlify Blobs
@@ -37,7 +38,11 @@ export const votehubPolls = async (
       detail: result.detail,
     });
     // The last good copy, if there is one (last-good.ts; DATA-SOURCES says where each is kept).
-    return lastGood.serve(`${VOTEHUB.id}:${election}:${office}`, result);
+    return lastGood.serve(
+      `${VOTEHUB.id}:${election}:${office}`,
+      result,
+      savedPolls(election, office),
+    );
   }
   // VoteHub publishes no feed-wide update time, so "as of" is when Electa fetched the list.
   const polls = mapPolls(result.data, { election, office });
