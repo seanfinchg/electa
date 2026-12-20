@@ -45,6 +45,7 @@ without asking anyone.
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
 | E-51 | done        | P2       | robots.txt and sitemap.xml listing every public page (issue #21)       |           |
+| E-52 | done        | P3       | Canonical URL on every page; share images for home and races (#22)     | E-51      |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -298,6 +299,14 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   statewide 2026 races, seat histories, shifts, poll races and past polls.
 - No redirects, stand-in ids or machine endpoints; a source that is down drops its pages.
 - Every listed URL answers 200 on a local production build.
+
+### E-52 Canonical URLs and share images
+
+- `metadataBase` is the production host, so every page's canonical and og:image are absolute.
+- Every page with its own URL sets `alternates.canonical` to the path the sitemap lists;
+  redirects (/map, /president, /shifts) set none.
+- `/` has a site share card; `/races/<id>` has one naming the race from its id alone, so the
+  card states no fact and needs no source fetch.
 
 ### E-35 2027 and 2028 elections
 

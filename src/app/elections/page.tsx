@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { ELECTION_YEARS } from "@/app/elections/[year]/year-view.ts";
 import { LinkCard } from "@/components/ui/LinkCard.tsx";
 
-export const metadata: Metadata = { title: "Elections by year" };
+export const metadata: Metadata = {
+  title: "Elections by year",
+  alternates: { canonical: "/elections" },
+};
 
 const SUMMARY: Readonly<Record<(typeof ELECTION_YEARS)[number], string>> = {
   2026: "The midterms: live results, calls, polls and shifts.",
