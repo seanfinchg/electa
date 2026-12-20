@@ -75,20 +75,52 @@ export const pastPollsHref = (cycle?: number): string =>
 export const pastRaceHref = (race: PastPollRace): string =>
   `/polls/past/${race.cycle}/${race.slug}`;
 
+// Montana had a single seat after the 1990, 2000 and 2010 apportionments (elections 1992–2020)
+// and two from 2022 (Census Bureau). The other at-large states had one seat throughout 538's
+// cycles (1998–2022).
+const atLargeIn = (postal: string, cycle: number): boolean =>
+  hasAtLargeSeat(postal) || (postal === "MT" && cycle >= 1992 && cycle <= 2020);
+
 // The result page Electa already has for the race, or undefined where it has none: presidential
 // results by state (E-22) and each seat's history (E-15).
 export const resultHref = (race: PastPollRace): string | undefined => {
   const [postal = "", district] = race.location.split("-");
   if (race.office === "president") {
     if (race.location === "US") return `/president/${race.cycle}`;
-    return stateByPostal(postal) === undefined ? undefined : `/president/state/${postal}`;
+    return stateByPostal(postal) === undefined
+      ? undefined
+      : `/president/state/${postal.toLowerCase()}`;
   }
   if (stateByPostal(postal) === undefined) return undefined;
   if (race.office !== "house") return `/races/history/${race.office}-${postal}`;
   if (district === undefined) return undefined;
-  const seat = hasAtLargeSeat(postal) ? "AL" : district.padStart(2, "0");
+  const seat = atLargeIn(postal, race.cycle) ? "AL" : district.padStart(2, "0");
   return `/races/history/house-${postal}-${seat}`;
 };
+
+// The way back from a result page to its polls: the races whose result page is `href`.
+export const racesWithResultAt = (
+  races: readonly PastPollRace[],
+  href: string,
+): readonly PastPollRace[] => races.filter((race) => resultHref(race) === href);
+
+const isSpecialKind = (kind: PastRaceKind) => kind === "special" || kind === "special-runoff";
+const isRunoffKind = (kind: PastRaceKind) => kind === "runoff" || kind === "special-runoff";
+
+// The past-polls races for one stored election on a result page: the same year (538's cycle, or
+// the year of its election day, for runoffs and specials held after the cycle), and the same
+// kind of contest (special or regular, runoff or not), so a link never crosses to a different
+// race for the same seat.
+export const racesForElection = (
+  races: readonly PastPollRace[],
+  election: { year: number; special: boolean; runoff: boolean },
+): readonly PastPollRace[] =>
+  races.filter(
+    (race) =>
+      (race.cycle === election.year || Number(race.electionDate.slice(0, 4)) === election.year) &&
+      isSpecialKind(race.kind) === election.special &&
+      isRunoffKind(race.kind) === election.runoff,
+  );
 
 // A poll in the shape Electa's average and chart read. 538 gives no population and its partisan
 // flag is broader than "a campaign's own poll", so no poll is marked internal or by population.

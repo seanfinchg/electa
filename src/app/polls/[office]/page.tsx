@@ -29,7 +29,9 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const { office } = await params;
-  return isMapOffice(office) ? { title: officePollsTitle(office) } : {};
+  return isMapOffice(office)
+    ? { title: officePollsTitle(office), alternates: { canonical: `/polls/${office}` } }
+    : {};
 };
 
 const TABS = MAP_OFFICES.map((office) => ({
