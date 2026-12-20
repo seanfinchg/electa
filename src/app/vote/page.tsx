@@ -4,7 +4,7 @@ import { AuthorityNote } from "@/app/vote/AuthorityNote.tsx";
 import { StateLinkGrid } from "@/components/ui/StateLinkGrid.tsx";
 import { voteStates } from "@/lib/vote/vote-info.ts";
 
-export const metadata: Metadata = { title: "How to vote" };
+export const metadata: Metadata = { title: "How to vote", alternates: { canonical: "/vote" } };
 
 const VotePage = () => (
   <div className="flex max-w-4xl flex-col gap-6">

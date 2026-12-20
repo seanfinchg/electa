@@ -8,6 +8,7 @@ import {
   findRace,
   noComparisonText,
   parseRaceId,
+  raceCardTitle,
   raceTitle,
 } from "@/app/races/[id]/race-page.ts";
 import type { Candidate, Office, Race } from "@/lib/races/types.ts";
@@ -140,5 +141,28 @@ describe("noComparisonText", () => {
       "outside its usual cycle",
     );
     expect(noComparisonText({ kind: "none" })).toContain("no earlier election");
+  });
+});
+
+describe("raceCardTitle", () => {
+  it("names a statewide race by state and office", () => {
+    expect(raceCardTitle("2026-general-senate-GA")).toBe("Georgia Senate");
+  });
+
+  it("marks a special election", () => {
+    expect(raceCardTitle("2026-general-senate-OH-special")).toBe("Ohio Senate (special)");
+  });
+
+  it("gives a House seat its district without the leading zero", () => {
+    expect(raceCardTitle("2026-general-house-PA-07")).toBe("Pennsylvania House district 7");
+  });
+
+  it("names an at-large House seat", () => {
+    expect(raceCardTitle("2026-general-house-AK-AL")).toBe("Alaska House at-large");
+  });
+
+  it("returns undefined for an id that isn't a race", () => {
+    expect(raceCardTitle("not-a-race")).toBeUndefined();
+    expect(raceCardTitle("2026-general-senate-ZZ")).toBeUndefined();
   });
 });

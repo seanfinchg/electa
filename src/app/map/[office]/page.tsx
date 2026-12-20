@@ -36,7 +36,12 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const { office } = await params;
-  return isMapOffice(office) ? { title: `2026 ${OFFICE_TITLE[office]} results map` } : {};
+  return isMapOffice(office)
+    ? {
+        title: `2026 ${OFFICE_TITLE[office]} results map`,
+        alternates: { canonical: `/map/${office}` },
+      }
+    : {};
 };
 
 const STATE_SHAPES = stateShapes();

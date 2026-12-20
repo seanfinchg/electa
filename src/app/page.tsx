@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ElectionStatus } from "@/app/ElectionStatus.tsx";
 import { LinkCard } from "@/components/ui/LinkCard.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Home cards appear as their sections ship; each links to a page that exists.
 const SECTIONS = [

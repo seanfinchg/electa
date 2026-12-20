@@ -61,7 +61,10 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { office, year } = await params;
   return isShiftOffice(office) && parseYear(year) !== undefined
-    ? { title: `How ${SHIFT_OFFICE_TITLE[office]} races shifted in ${year}` }
+    ? {
+        title: `How ${SHIFT_OFFICE_TITLE[office]} races shifted in ${year}`,
+        alternates: { canonical: `/shifts/${office}/${year}` },
+      }
     : {};
 };
 

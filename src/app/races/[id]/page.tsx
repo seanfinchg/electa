@@ -23,7 +23,7 @@ import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { ELECTIONS } from "@/lib/elections.ts";
 import { formatTimestamp } from "@/lib/format/as-of.ts";
-import { officeHistory } from "@/lib/history/load.ts";
+import { seatHistory } from "@/lib/history/load.ts";
 import { outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { previousElection, type PreviousElection } from "@/lib/history/previous.ts";
 import { historyHref, seatKeyOf } from "@/lib/history/seat.ts";
@@ -70,6 +70,7 @@ export const generateMetadata = async ({
   const result = await civicRaces(parsed.election, parsed.office);
   const race = result.ok ? findRace(result.data.races, id) : undefined;
   return {
+    alternates: { canonical: `/races/${id}` },
     title:
       race === undefined
         ? `2026 ${OFFICE_TITLE[parsed.office]} race`
@@ -215,8 +216,8 @@ const CountMoves = async ({ race, source }: { race: Race; source: string }) => {
 };
 
 const PreviousElectionView = async ({ race }: { race: Race }) => {
-  const history = await officeHistory(race.key.office);
-  const seatResults = history.ok ? (history.seats[seatKeyOf(race.key)] ?? []) : [];
+  const history = await seatHistory(race.key.office, seatKeyOf(race.key));
+  const seatResults = history.ok ? history.results : [];
   const previous = previousElection(
     seatResults,
     race.key,
