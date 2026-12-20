@@ -11,6 +11,10 @@ import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 import { mapAggregateRace, mapSeats } from "@/lib/sources/civicapi/map.ts";
 import { CivicRaceSchema } from "@/lib/sources/civicapi/schema.ts";
 import { fetchSource, unavailable, type SourceResult } from "@/lib/sources/fetch-source.ts";
+import { lastGoodStore } from "@/lib/sources/last-good.ts";
+
+// Last good copies of these reads (src/lib/sources/last-good.ts).
+const lastGood = lastGoodStore<OfficeResults>(logger);
 
 // civicAPI's national aggregate race ids for each office, found with its race search
 // (`/api/v2/race/search?query=United States Senate&country=US`, "United States Governors", and
@@ -27,7 +31,15 @@ export const civicRaces = async (
   // The source refreshes every 5–10 s but is easily overloaded; a minute is fresh enough for a
   // map and keeps Electa a polite client.
   cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  // When civicAPI fails, the last good copy this server read (memory only: no committed copy,
+  // as civicAPI's terms say nothing about redistributing its data).
+  return lastGood.serve(`${CIVICAPI.id}:${election}:${office}`, await readRaces(election, office));
+};
 
+const readRaces = async (
+  election: ElectionId,
+  office: Office,
+): Promise<SourceResult<OfficeResults>> => {
   const id = AGGREGATE_RACE_IDS[election][office];
   if (id === undefined)
     return unavailable(CIVICAPI, "not-configured", `No civicAPI race id for ${office}`);
