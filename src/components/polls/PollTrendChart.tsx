@@ -1,3 +1,4 @@
+import type { PollAverage } from "@/lib/polls/average.ts";
 import { formatShare, formatShortDate } from "@/lib/polls/format.ts";
 import { layoutTrend, type TrendSeries } from "@/lib/polls/trend.ts";
 
@@ -24,12 +25,71 @@ const Mark = ({ marker, x, y }: { marker: Marker; x: number; y: number }) =>
 
 const markerFor = (index: number): Marker => MARKERS[index] ?? "circle";
 
+// The average's lines follow the marks: solid in the accent for circles, dashed ink for squares.
+const LINE_CLASS: Readonly<Record<Marker, string>> = {
+  circle: "stroke-accent",
+  square: "stroke-ink",
+};
+const LINE_DASH: Readonly<Record<Marker, string | undefined>> = {
+  circle: undefined,
+  square: "6 4",
+};
+
+const AverageLine = ({
+  marker,
+  points,
+}: {
+  marker: Marker;
+  points: readonly { x: number; y: number }[];
+}) =>
+  points.length === 1 ? (
+    <line
+      x1={(points[0]?.x ?? 0) - 6}
+      x2={(points[0]?.x ?? 0) + 6}
+      y1={points[0]?.y ?? 0}
+      y2={points[0]?.y ?? 0}
+      className={LINE_CLASS[marker]}
+      strokeWidth={3}
+    />
+  ) : (
+    <polyline
+      points={points.map((point) => `${point.x},${point.y}`).join(" ")}
+      fill="none"
+      className={LINE_CLASS[marker]}
+      strokeWidth={3}
+      strokeDasharray={LINE_DASH[marker]}
+      strokeLinejoin="round"
+    />
+  );
+
+const LegendLine = ({ marker }: { marker: Marker }) => (
+  <svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true">
+    <line
+      x1={0}
+      x2={24}
+      y1={6}
+      y2={6}
+      className={LINE_CLASS[marker]}
+      strokeWidth={3}
+      strokeDasharray={LINE_DASH[marker]}
+    />
+  </svg>
+);
+
+type ChartProps = {
+  series: TrendSeries;
+  average?: PollAverage | undefined;
+  // Poll ids to mark; every poll when left out. The axes and the average don't change.
+  visible?: ReadonlySet<string>;
+};
+
 // Polls over time for one matchup: one mark per poll per candidate, at the poll's last day of
-// fieldwork. No line or average joins them (see src/lib/polls/trend.ts).
-export const PollTrendChart = ({ series }: { series: TrendSeries }) => {
-  const layout = layoutTrend(series, FRAME);
+// fieldwork, and Electa's average as a line where it has one (src/lib/polls/average.ts).
+export const PollTrendChart = ({ series, average, visible }: ChartProps) => {
+  const layout = layoutTrend(series, FRAME, average);
+  const shown = layout.points.filter((point) => visible?.has(point.pollId) ?? true);
   const names = series.candidates.join(" and ");
-  const summary = `Share for ${names} in ${layout.points.length} polls from ${formatShortDate(layout.xRange.from)} to ${formatShortDate(layout.xRange.to)}. Every poll is listed below.`;
+  const summary = `Share for ${names} in ${shown.length} polls from ${formatShortDate(layout.xRange.from)} to ${formatShortDate(layout.xRange.to)}. Every poll is listed below.`;
   return (
     <figure className="flex max-w-xl flex-col gap-2">
       <ul aria-label="Legend" className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink">
@@ -39,6 +99,12 @@ export const PollTrendChart = ({ series }: { series: TrendSeries }) => {
               <Mark marker={markerFor(index)} x={6} y={6} />
             </svg>
             {name}
+            {layout.averageRuns.length > 0 && (
+              <>
+                <LegendLine marker={markerFor(index)} />
+                <span className="text-muted">average</span>
+              </>
+            )}
           </li>
         ))}
       </ul>
@@ -80,7 +146,16 @@ export const PollTrendChart = ({ series }: { series: TrendSeries }) => {
         >
           {formatShortDate(layout.xRange.to)}
         </text>
-        {layout.points.map((point) => (
+        {layout.averageRuns.map((run) =>
+          run.lines.map((points, index) => (
+            <AverageLine
+              key={`${series.candidates[index] ?? ""}-${points[0]?.x ?? 0}`}
+              marker={markerFor(index)}
+              points={points}
+            />
+          )),
+        )}
+        {shown.map((point) => (
           <g key={point.pollId}>
             <title>
               {`${point.pollster}, ended ${formatShortDate(point.date)}: ${point.shares
@@ -96,8 +171,10 @@ export const PollTrendChart = ({ series }: { series: TrendSeries }) => {
       <p className="sr-only">{summary}</p>
       <figcaption className="text-sm text-muted">
         Each mark is one poll&apos;s published share, placed at its last day of fieldwork. Only
-        polls that asked about both {names} (the two leading names in the latest poll) are shown. No
-        average or trend line is drawn.
+        polls that asked about both {names} (the two leading names in the latest poll) are shown.
+        {layout.averageRuns.length > 0
+          ? " The lines are Electa's average (method below); a gap means too few recent polls."
+          : " Electa's average needs more recent polls before it is drawn."}
       </figcaption>
     </figure>
   );
