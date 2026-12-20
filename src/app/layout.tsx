@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import "@/app/globals.css";
+import { SITE_URL } from "@/app/sitemap-entries.ts";
 import { AppShell } from "@/components/shell/AppShell.tsx";
 import { buildLabel } from "@/components/shell/build-label.ts";
 import { buildInfo } from "@/env.ts";
@@ -11,6 +12,8 @@ import { ThemeRegistry } from "@/theme/ThemeRegistry.tsx";
 import { THEME_COLOR } from "@/theme/theme-color.ts";
 
 export const metadata: Metadata = {
+  // Resolves each page's relative canonical and og:image to the production host.
+  metadataBase: new URL(SITE_URL),
   title: { default: "Electa", template: "%s · Electa" },
   description:
     "US elections in one place: results, called races, maps, polls and how to vote, from public sources.",

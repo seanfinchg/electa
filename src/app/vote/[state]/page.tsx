@@ -26,7 +26,12 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { state } = await params;
   const info = stateFromSlug(state);
-  return info === undefined ? {} : { title: `How to vote in ${info.name}` };
+  return info === undefined
+    ? {}
+    : {
+        title: `How to vote in ${info.name}`,
+        alternates: { canonical: `/vote/${info.postal.toLowerCase()}` },
+      };
 };
 
 const dayFormat = new Intl.DateTimeFormat("en-US", {

@@ -52,7 +52,12 @@ export const generateMetadata = async ({
   const { office, seat } = await params;
   if (!isMapOffice(office)) return {};
   const { race } = await findRace(office, seat);
-  return race === undefined ? {} : { title: `2026 ${racePageTitle(office, race)}` };
+  return race === undefined
+    ? {}
+    : {
+        title: `2026 ${racePageTitle(office, race)}`,
+        alternates: { canonical: `/polls/${office}/${seat}` },
+      };
 };
 
 const RacePollsPage = async ({ params }: { params: Promise<Params> }) => {

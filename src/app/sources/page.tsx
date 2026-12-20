@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { SOURCES } from "@/lib/sources/registry.ts";
 
-export const metadata: Metadata = { title: "Sources" };
+export const metadata: Metadata = { title: "Sources", alternates: { canonical: "/sources" } };
 
 // Mirrors docs/DATA-SOURCES.md for visitors: every source Electa reads, and how it's credited.
 const SourcesPage = () => (

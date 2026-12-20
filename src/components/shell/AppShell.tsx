@@ -18,7 +18,7 @@ import { Wordmark } from "@/components/ui/Wordmark.tsx";
 
 // The masthead: a teal rule, the wordmark and primary nav on wide screens (the current page is
 // underlined), a bottom bar on phones, and a footer that says how Electa works and which build
-// is running.
+// is running. On phones the masthead nav and the bottom bar both show, so each has its own name.
 export const AppShell = ({ children, build }: { children: ReactNode; build: BuildLabel }) => {
   const pathname = usePathname();
   const current = currentNavHref(pathname) ?? false;
@@ -136,7 +136,7 @@ export const AppShell = ({ children, build }: { children: ReactNode; build: Buil
 
       <BottomNavigation
         component="nav"
-        aria-label="Primary"
+        aria-label="Sections"
         showLabels
         value={current}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface md:hidden"

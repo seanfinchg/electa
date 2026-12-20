@@ -44,8 +44,10 @@ without asking anyone.
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
-| E-52 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page   | E-9       |
-| E-53 | done        | P1       | Last good copy of each live source, shown with its date when it fails  | E-52      |
+| E-51 | done        | P2       | robots.txt and sitemap.xml listing every public page (issue #21)       |           |
+| E-52 | done        | P3       | Canonical URL on every page; share images for home and races (#22)     | E-51      |
+| E-56 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page   | E-9       |
+| E-53 | done        | P1       | Last good copy of each live source, shown with its date when it fails  | E-56      |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -61,6 +63,7 @@ without asking anyone.
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
 | E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
+| E-55 | done        | P3       | Phone nav landmarks named apart: "Primary" and "Sections" (issue #30)  | E-1       |
 
 ## Acceptance criteria
 
@@ -289,7 +292,7 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   release links are personal social accounts, which the personal-data gate blocks.
 - Google Civic lookups are never copied.
 
-### E-52 VoteHub's new API host
+### E-56 VoteHub's new API host
 
 - `api.votehub.com/polls` answers 410 Gone ("relocated to polling.votehub.com") since December
   2026, so every 2026 poll page showed "source unavailable".
@@ -308,6 +311,23 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - Version: the release tag on the commit; an untagged production build gets the number
   `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
   without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+
+### E-51 robots.txt and sitemap
+
+- `/robots.txt` allows all crawlers and names `https://electa.seanfinch.com/sitemap.xml`.
+- `/sitemap.xml` lists every public page from the same lists the pages' `generateStaticParams`
+  read: hubs, election years, maps, states, voting guides, presidential years and states,
+  statewide 2026 races, seat histories, shifts, poll races and past polls.
+- No redirects, stand-in ids or machine endpoints; a source that is down drops its pages.
+- Every listed URL answers 200 on a local production build.
+
+### E-52 Canonical URLs and share images
+
+- `metadataBase` is the production host, so every page's canonical and og:image are absolute.
+- Every page with its own URL sets `alternates.canonical` to the path the sitemap lists;
+  redirects (/map, /president, /shifts) set none.
+- `/` has a site share card; `/races/<id>` has one naming the race from its id alone, so the
+  card states no fact and needs no source fetch.
 
 ### E-35 2027 and 2028 elections
 
@@ -418,3 +438,10 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   shows its contest's market section with the same `MarketCard` as `/markets`.
 - D-35 on race pages too (`/markets` applies it since E-47 via `marketsHidden`), and never on
   `/live`.
+
+### E-55 Unique nav landmark names on phones
+
+- At 390px the masthead nav and the bottom bar were both named "Primary", so axe
+  `landmark-unique` failed. The bottom bar is now "Sections"; the masthead keeps "Primary".
+- axe (wcag2a/aa, best-practice) shows no `landmark-unique` on `/`, a race page and a state page
+  at 390px.

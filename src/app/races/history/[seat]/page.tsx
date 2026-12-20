@@ -38,8 +38,14 @@ export const generateMetadata = async ({
 }: {
   params: Promise<Params>;
 }): Promise<Metadata> => {
-  const ref = parseSeatSlug((await params).seat);
-  return ref === undefined ? {} : { title: `${seatTitle(ref)}: past results` };
+  const { seat } = await params;
+  const ref = parseSeatSlug(seat);
+  return ref === undefined
+    ? {}
+    : {
+        title: `${seatTitle(ref)}: past results`,
+        alternates: { canonical: `/races/history/${seat}` },
+      };
 };
 
 const INTRO: Readonly<Record<SeatRef["office"], string>> = {

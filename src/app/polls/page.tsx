@@ -14,7 +14,7 @@ import { votehubPolls } from "@/lib/sources/votehub/polls.ts";
 const ELECTION = ELECTIONS["2026-general"];
 const TITLE = `${ELECTION.date.slice(0, 4)} polls`;
 
-export const metadata: Metadata = { title: TITLE };
+export const metadata: Metadata = { title: TITLE, alternates: { canonical: "/polls" } };
 
 // Every race with polls in one list, across offices. Each office's polls are fetched on their
 // own, so one failing only removes that office's races.
