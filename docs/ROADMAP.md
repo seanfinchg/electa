@@ -7,63 +7,64 @@ more definition), `ready` (autopilot may take it), `in-progress`, `blocked` (see
 Each `ready` item needs acceptance criteria below the table, so it can be built and checked
 without asking anyone.
 
-| ID   | Status      | Priority | Title                                                                  | Deps      |
-| ---- | ----------- | -------- | ---------------------------------------------------------------------- | --------- |
-| E-0  | done        | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs               |           |
-| E-1  | done        | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell       | E-0       |
-| E-2  | done        | P1       | Source adapter framework: typed fetch, zod, cache, fixtures            | E-1       |
-| E-3  | done        | P1       | US map component: states and districts, accessible SVG                 | E-1       |
-| E-4  | done        | P1       | 2026 race model and race list (Senate, governor, House)                | E-2       |
-| E-5  | done        | P1       | Called-races map: Senate and governor, with who called each race       | E-3, E-4  |
-| E-6  | done        | P1       | Called-races map: House by district, with balance-of-power bar         | E-5       |
-| E-7  | done        | P2       | Race pages: candidates, results, call status, sources                  | E-4       |
-| E-8  | done        | P2       | Vote info: per-state official links, deadlines, polling-place lookup   | E-2       |
-| E-9  | done        | P2       | Polls: latest polls by race with pollster details                      | E-4       |
-| E-10 | idea        | P3       | News aggregation from outlet feeds                                     | E-2       |
-| E-11 | idea        | P3       | Officials: who represents me                                           | E-2       |
-| E-12 | idea        | P3       | Build-your-own map scenarios (saved in the browser)                    | E-5       |
-| E-13 | done        | P1       | Code quality: stricter lint gates, dead-code and style-rule checks     | E-0       |
-| E-14 | idea        | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race      | E-4       |
-| E-15 | done        | P2       | Race history: past results for every seat (MEDSL, CC0)                 | E-4       |
-| E-17 | ready       | P1       | Product scope in the harness: vision, epics, long-run autopilot        | E-0       |
-| E-18 | done        | P1       | Election-night dashboard: chamber bars, calls feed, closest races      | E-6       |
-| E-19 | done        | P1       | Race results depth: counted, remaining, expected %, lead size, changes | E-6       |
-| E-20 | in-progress | P1       | Results history store: snapshot every refresh to chart the count       | E-4       |
-| E-21 | ready       | P1       | County-level results and maps (live where sources allow, history)      | E-6       |
-| E-22 | done        | P1       | Presidential results by state and county, every election with data     | E-15      |
-| E-23 | done        | P1       | Shift views: swing maps, trends per state/county/district, turnout     | E-15      |
-| E-24 | done        | P2       | Polls over time per race; averages (source or published method)        | E-9       |
-| E-25 | idea        | P2       | Forecasts and ratings over time (sources whose terms allow it)         | E-9       |
-| E-26 | ready       | P2       | Poll-closing schedule and races-to-watch on election night             | E-18      |
-| E-27 | ready       | P2       | Primaries, specials and runoffs                                        | E-4       |
-| E-28 | idea        | P2       | State legislatures and ballot measures                                 | E-4       |
-| E-29 | idea        | P3       | Officials, campaign finance, news, calendar                            | E-2       |
-| E-30 | done        | P2       | Link to CivicDuty where relevant                                       | E-8       |
-| E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons     | E-18      |
-| E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links        | E-31      |
-| E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
-| E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
-| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
-| E-51 | done        | P2       | robots.txt and sitemap.xml listing every public page (issue #21)       |           |
-| E-52 | done        | P3       | Canonical URL on every page; share images for home and races (#22)     | E-51      |
-| E-56 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page   | E-9       |
-| E-53 | done        | P1       | Last good copy of each live source, shown with its date when it fails  | E-56      |
-| E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
-| E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
-| E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
-| E-48 | done        | P2       | Market price-over-time chart (where the API gives history)             | E-47      |
-| E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule           | E-47      |
-| E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub       | E-4       |
-| E-36 | done        | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts   | E-35      |
-| E-37 | in-progress | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries  | E-35      |
-| E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them    | E-35      |
-| E-39 | in-progress | P2       | Full results history: every past US election, all four offices         | E-15      |
-| E-44 | in-progress | P2       | Past polls: every earlier election's polls up to its Election Day      | E-24      |
-| E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                      | E-24      |
-| E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
-| E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
-| E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
-| E-55 | done        | P3       | Phone nav landmarks named apart: "Primary" and "Sections" (issue #30)  | E-1       |
+| ID   | Status      | Priority | Title                                                                    | Deps      |
+| ---- | ----------- | -------- | ------------------------------------------------------------------------ | --------- |
+| E-0  | done        | P1       | Workflow harness: hooks, CI, skills, harness tasks, docs                 |           |
+| E-1  | done        | P1       | App scaffold: Next.js 16, MUI + Tailwind v4 tokens, layout shell         | E-0       |
+| E-2  | done        | P1       | Source adapter framework: typed fetch, zod, cache, fixtures              | E-1       |
+| E-3  | done        | P1       | US map component: states and districts, accessible SVG                   | E-1       |
+| E-4  | done        | P1       | 2026 race model and race list (Senate, governor, House)                  | E-2       |
+| E-5  | done        | P1       | Called-races map: Senate and governor, with who called each race         | E-3, E-4  |
+| E-6  | done        | P1       | Called-races map: House by district, with balance-of-power bar           | E-5       |
+| E-7  | done        | P2       | Race pages: candidates, results, call status, sources                    | E-4       |
+| E-8  | done        | P2       | Vote info: per-state official links, deadlines, polling-place lookup     | E-2       |
+| E-9  | done        | P2       | Polls: latest polls by race with pollster details                        | E-4       |
+| E-10 | idea        | P3       | News aggregation from outlet feeds                                       | E-2       |
+| E-11 | idea        | P3       | Officials: who represents me                                             | E-2       |
+| E-12 | idea        | P3       | Build-your-own map scenarios (saved in the browser)                      | E-5       |
+| E-13 | done        | P1       | Code quality: stricter lint gates, dead-code and style-rule checks       | E-0       |
+| E-14 | idea        | P1       | Outlet calls: which outlets (AP, networks, DDHQ) called each race        | E-4       |
+| E-15 | done        | P2       | Race history: past results for every seat (MEDSL, CC0)                   | E-4       |
+| E-17 | ready       | P1       | Product scope in the harness: vision, epics, long-run autopilot          | E-0       |
+| E-18 | done        | P1       | Election-night dashboard: chamber bars, calls feed, closest races        | E-6       |
+| E-19 | done        | P1       | Race results depth: counted, remaining, expected %, lead size, changes   | E-6       |
+| E-20 | in-progress | P1       | Results history store: snapshot every refresh to chart the count         | E-4       |
+| E-21 | ready       | P1       | County-level results and maps (live where sources allow, history)        | E-6       |
+| E-22 | done        | P1       | Presidential results by state and county, every election with data       | E-15      |
+| E-23 | done        | P1       | Shift views: swing maps, trends per state/county/district, turnout       | E-15      |
+| E-24 | done        | P2       | Polls over time per race; averages (source or published method)          | E-9       |
+| E-25 | idea        | P2       | Forecasts and ratings over time (sources whose terms allow it)           | E-9       |
+| E-26 | ready       | P2       | Poll-closing schedule and races-to-watch on election night               | E-18      |
+| E-27 | ready       | P2       | Primaries, specials and runoffs                                          | E-4       |
+| E-28 | idea        | P2       | State legislatures and ballot measures                                   | E-4       |
+| E-29 | idea        | P3       | Officials, campaign finance, news, calendar                              | E-2       |
+| E-30 | done        | P2       | Link to CivicDuty where relevant                                         | E-8       |
+| E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons       | E-18      |
+| E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links          | E-31      |
+| E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state        | E-15, E-8 |
+| E-34 | done        | P2       | Seats that changed party, per election                                   | E-23      |
+| E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json     | E-1       |
+| E-51 | done        | P2       | robots.txt and sitemap.xml listing every public page (issue #21)         |           |
+| E-52 | done        | P3       | Canonical URL on every page; share images for home and races (#22)       | E-51      |
+| E-56 | done        | P1       | VoteHub moved to polling.votehub.com: repoint polls, read every page     | E-9       |
+| E-53 | done        | P1       | Last good copy of each live source, shown with its date when it fails    | E-56      |
+| E-54 | review      | P1       | Saved copies that outlive a server: Netlify Blobs and a VoteHub snapshot | E-53      |
+| E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded           | E-2       |
+| E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping                | E-45      |
+| E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited               | E-46      |
+| E-48 | done        | P2       | Market price-over-time chart (where the API gives history)               | E-47      |
+| E-49 | idea        | P2       | Market sections on 2027/2028 race pages; election-night rule             | E-47      |
+| E-35 | done        | P1       | 2027 and 2028 elections: every contest, dates, sources, year hub         | E-4       |
+| E-36 | done        | P1       | 2028 electoral-college map: 270 to win, Maine and Nebraska districts     | E-35      |
+| E-37 | in-progress | P1       | Primary calendar: 2028 presidential contests, 2027–28 state primaries    | E-35      |
+| E-38 | idea        | P2       | Official candidate lists for 2027–28 races once states publish them      | E-35      |
+| E-39 | in-progress | P2       | Full results history: every past US election, all four offices           | E-15      |
+| E-44 | in-progress | P2       | Past polls: every earlier election's polls up to its Election Day        | E-24      |
+| E-40 | done        | P2       | Polls hub: every race with recent polls, sortable                        | E-24      |
+| E-41 | ready       | P2       | National polls: generic ballot and presidential approval                 | E-24      |
+| E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)     | E-35      |
+| E-43 | idea        | P3       | Published averages from other sources (where terms allow)                | E-24      |
+| E-55 | done        | P3       | Phone nav landmarks named apart: "Primary" and "Sections" (issue #30)    | E-1       |
 
 ## Acceptance criteria
 
@@ -283,6 +284,15 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   previous regular election, compared the same way as the shifts (D-33): counts by direction,
   most first, and each seat linked to its history. House districts on new census lines don't
   count as changing hands.
+
+### E-54 Saved copies that outlive a server
+
+- Two options for Sean to review, one commit each, so either can be dropped: Netlify Blobs as a
+  durable second layer behind memory (D-47), and a committed VoteHub snapshot with personal
+  social-media links removed (D-48).
+- Read order when a source fails: memory, then Blobs, then the committed snapshot. If Blobs is
+  missing or down, pages behave as with memory only.
+- Polymarket stays in memory only (D-34 personal licence); Google Civic lookups are never copied.
 
 ### E-53 Last good copies
 

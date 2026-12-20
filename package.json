@@ -25,6 +25,7 @@
     "check:vote-links": "node scripts/check-vote-links.ts",
     "history:build": "node scripts/build-history.ts",
     "polls:past:build": "node scripts/build-past-polls.ts",
+    "polls:votehub:snapshot": "node scripts/build-votehub-snapshot.ts",
     "prepare": "lefthook install",
     "check:styles": "node scripts/check-styles.ts",
     "check:unused": "knip"
@@ -35,6 +36,7 @@
     "@emotion/styled": "11.14.1",
     "@mui/material": "9.5.0",
     "@mui/material-nextjs": "9.5.0",
+    "@netlify/blobs": "11.1.13",
     "d3-geo": "3.1.1",
     "next": "16.4.5",
     "react": "19.3.1",

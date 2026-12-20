@@ -1,0 +1,487 @@
+{
+  "credit": "Polling data from VoteHub (https://votehub.com), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed by Electa: only the fields Electa uses are kept, and release links to social-media profiles are removed.",
+  "source": "https://polling.votehub.com/polls",
+  "fetchedAt": "2026-12-20T00:09:07.799Z",
+  "total": 19,
+  "items": [
+    {
+      "id": "us-2022044cd0fc41",
+      "poll_type": "us-representative",
+      "subject": "2026 AR-02",
+      "seat_name": "AR-02",
+      "pollster": "2040 Strategy Group",
+      "sponsors": ["Chris Jones"],
+      "start_date": "2026-04-28",
+      "end_date": "2026-05-08",
+      "sample_size": 660,
+      "population": "lv",
+      "url": "https://arktimes.com/arkansas-blog/2026/08/05/dems-say-2nd-district-is-in-play",
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "French Hill",
+          "pct": 43
+        },
+        {
+          "choice": "Chris Jones",
+          "pct": 46
+        }
+      ]
+    },
+    {
+      "id": "us-202blu783a60cd",
+      "poll_type": "us-representative",
+      "subject": "2026 SC-07",
+      "seat_name": "SC-07",
+      "pollster": "Blueprint Polling",
+      "sponsors": ["John Vincent"],
+      "start_date": "2026-07-27",
+      "end_date": "2026-07-28",
+      "sample_size": 557,
+      "population": "lv",
+      "url": "https://holycitysinner.com/politics/new-poll-vincent-and-fry-in-statistical-dead-heat-in-south-c/",
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Russell Fry",
+          "pct": 41
+        },
+        {
+          "choice": "John Vincent",
+          "pct": 37
+        }
+      ]
+    },
+    {
+      "id": "us-202co/80d6fc29",
+      "poll_type": "us-representative",
+      "subject": "2026 ME-02",
+      "seat_name": "ME-02",
+      "pollster": "co/efficient",
+      "sponsors": ["NRCC"],
+      "start_date": "2026-04-25",
+      "end_date": "2026-04-29",
+      "sample_size": 918,
+      "population": "lv",
+      "url": "https://www.politico.com/news/2026/05/08/gop-polls-show-they-have-a-shot-at-flipping-house-dem-districts-trump-won-00910791",
+      "internal": false,
+      "partisan": "REP",
+      "answers": [
+        {
+          "choice": "Matt Dunlap",
+          "pct": 40
+        },
+        {
+          "choice": "Paul LePage",
+          "pct": 50
+        }
+      ]
+    },
+    {
+      "id": "us-202gqrffccbb42",
+      "poll_type": "us-representative",
+      "subject": "2026 SC-01",
+      "seat_name": "SC-01",
+      "pollster": "GQR",
+      "sponsors": ["House Majority PAC"],
+      "start_date": "2026-07-15",
+      "end_date": "2026-07-22",
+      "sample_size": 400,
+      "population": "lv",
+      "url": "https://www.thehousemajoritypac.com/news/hmp-poll-nancy-lacore-has-a-clear-path-to-victory-in-sc-01",
+      "internal": false,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Jenny Honeycutt",
+          "pct": 50
+        },
+        {
+          "choice": "Nancy Lacore",
+          "pct": 48
+        }
+      ]
+    },
+    {
+      "id": "us-202impba683414",
+      "poll_type": "us-representative",
+      "subject": "2026 IN-05",
+      "seat_name": "IN-05",
+      "pollster": "Impact Research",
+      "sponsors": ["J.D. Ford"],
+      "start_date": "2026-07-16",
+      "end_date": "2026-07-20",
+      "sample_size": 400,
+      "population": "lv",
+      "url": null,
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Victoria Spartz",
+          "pct": 48
+        },
+        {
+          "choice": "J. D. Ford",
+          "pct": 46
+        }
+      ]
+    },
+    {
+      "id": "us-202kea1dc1f93d",
+      "poll_type": "us-representative",
+      "subject": "2026 CO-03",
+      "seat_name": "CO-03",
+      "pollster": "Keating Research",
+      "sponsors": ["Dwayne Romero"],
+      "start_date": "2026-07-21",
+      "end_date": "2026-07-23",
+      "sample_size": 500,
+      "population": "lv",
+      "url": null,
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Jeff Hurd",
+          "pct": 46
+        },
+        {
+          "choice": "Dwayne Romero",
+          "pct": 45
+        }
+      ]
+    },
+    {
+      "id": "us-202pub8f0230b7",
+      "poll_type": "us-representative",
+      "subject": "2026 NY-01",
+      "seat_name": "NY-01",
+      "pollster": "Public Policy Polling",
+      "sponsors": ["House Majority PAC"],
+      "start_date": "2025-12-10",
+      "end_date": "2025-12-11",
+      "sample_size": 579,
+      "population": "a",
+      "url": "https://www.thehousemajoritypac.com/news/new-hmp-polling-shows-nick-lalota-vulnerable-in-november",
+      "internal": false,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Nick LaLota",
+          "pct": 41
+        },
+        {
+          "choice": "Chris Gallant",
+          "pct": 38
+        }
+      ]
+    },
+    {
+      "id": "us-202pubb624408d",
+      "poll_type": "us-representative",
+      "subject": "2026 NY-21",
+      "seat_name": "NY-21",
+      "pollster": "Public Policy Polling",
+      "sponsors": ["The Bench"],
+      "start_date": "2026-09-09",
+      "end_date": "2026-09-10",
+      "sample_size": 536,
+      "population": "rv",
+      "url": null,
+      "internal": null,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Blake Gendebien",
+          "pct": 43
+        },
+        {
+          "choice": "Anthony Constantino",
+          "pct": 48
+        }
+      ]
+    },
+    {
+      "id": "us-202red22113531",
+      "poll_type": "us-representative",
+      "subject": "2026 FL-25",
+      "seat_name": "FL-25",
+      "pollster": "RedBox Research",
+      "sponsors": ["A Fight Worth Having"],
+      "start_date": "2026-10-20",
+      "end_date": "2026-10-23",
+      "sample_size": 643,
+      "population": "lv",
+      "url": "https://afightworthhaving.com/polling/2026/fl-25",
+      "internal": null,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Jared Moskowitz",
+          "pct": 46
+        },
+        {
+          "choice": "Scott Singer",
+          "pct": 40
+        }
+      ]
+    },
+    {
+      "id": "us-202the42e37c1a",
+      "poll_type": "us-representative",
+      "subject": "2026 CA-06",
+      "seat_name": null,
+      "pollster": "The Bullfinch Group",
+      "sponsors": ["Independent Leadership Council"],
+      "start_date": "2026-09-01",
+      "end_date": "2026-09-06",
+      "sample_size": 927,
+      "population": "lv",
+      "url": "https://www.sacbee.com/news/politics-government/capitol-alert/article317427222.html",
+      "internal": null,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Richard Pan",
+          "pct": 37
+        },
+        {
+          "choice": "Kevin Kiley",
+          "pct": 37
+        }
+      ]
+    },
+    {
+      "id": "us-202the6b44e1d6",
+      "poll_type": "us-representative",
+      "subject": "2026 ME-02",
+      "seat_name": "ME-02",
+      "pollster": "The Mellman Group",
+      "sponsors": ["Jared Golden"],
+      "start_date": "2025-06-04",
+      "end_date": "2025-06-10",
+      "sample_size": 400,
+      "population": "lv",
+      "url": "https://www.notus.org/house/maine-jared-golden-maine-2nd-congressional-district-poll",
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Matt Dunlap",
+          "pct": 37
+        },
+        {
+          "choice": "Paul LePage",
+          "pct": 47
+        }
+      ]
+    },
+    {
+      "id": "us-202thed03f59fe",
+      "poll_type": "us-representative",
+      "subject": "2026 CA-06",
+      "seat_name": "CA-06",
+      "pollster": "The Bullfinch Group",
+      "sponsors": ["The Independent Center"],
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-16",
+      "sample_size": 741,
+      "population": "lv",
+      "url": "https://www.semafor.com/article/07/28/2026/independent-group-eyes-delbenes-seat",
+      "internal": false,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Richard Pan",
+          "pct": 39
+        },
+        {
+          "choice": "Kevin Kiley",
+          "pct": 35
+        }
+      ]
+    },
+    {
+      "id": "us-202tul236656a8",
+      "poll_type": "us-representative",
+      "subject": "2026 FL-27",
+      "seat_name": "FL-27",
+      "pollster": "Tulchin Research",
+      "sponsors": ["House Majority PAC"],
+      "start_date": "2026-09-08",
+      "end_date": "2026-09-13",
+      "sample_size": 600,
+      "population": "lv",
+      "url": null,
+      "internal": null,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Eliott Rodriguez",
+          "pct": 46
+        },
+        {
+          "choice": "Maria Elvira Salazar",
+          "pct": 47
+        }
+      ]
+    },
+    {
+      "id": "us-202tuldeff2186",
+      "poll_type": "us-representative",
+      "subject": "2026 ME-02",
+      "seat_name": "ME-02",
+      "pollster": "Tulchin Research",
+      "sponsors": ["Matt Dunlap"],
+      "start_date": "2026-07-11",
+      "end_date": "2026-07-16",
+      "sample_size": 600,
+      "population": "lv",
+      "url": null,
+      "internal": true,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Paul LePage",
+          "pct": 48
+        },
+        {
+          "choice": "Matt Dunlap",
+          "pct": 49
+        }
+      ]
+    },
+    {
+      "id": "us-202uni5cb95e03",
+      "poll_type": "us-representative",
+      "subject": "2026 ME-02",
+      "seat_name": "ME-02",
+      "pollster": "University of New Hampshire",
+      "sponsors": [],
+      "start_date": "2026-02-12",
+      "end_date": "2026-02-16",
+      "sample_size": 522,
+      "population": "lv",
+      "url": "https://scholars.unh.edu/survey_center_polls/930/",
+      "internal": false,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Matt Dunlap",
+          "pct": 46
+        },
+        {
+          "choice": "Paul LePage",
+          "pct": 47
+        }
+      ]
+    },
+    {
+      "id": "us-202unia4e0a246",
+      "poll_type": "us-representative",
+      "subject": "2026 ME-02",
+      "seat_name": "ME-02",
+      "pollster": "University of New Hampshire",
+      "sponsors": [],
+      "start_date": "2026-02-12",
+      "end_date": "2026-02-16",
+      "sample_size": 521,
+      "population": "lv",
+      "url": "https://scholars.unh.edu/cgi/viewcontent.cgi?article=1929&context=survey_center_polls",
+      "internal": false,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Matt Dunlap",
+          "pct": 46
+        },
+        {
+          "choice": "Paul LePage",
+          "pct": 47
+        }
+      ]
+    },
+    {
+      "id": "us-202unibd16a6bb",
+      "poll_type": "us-representative",
+      "subject": "2026 VT-01",
+      "seat_name": "VT-01",
+      "pollster": "University of New Hampshire",
+      "sponsors": [],
+      "start_date": "2026-07-15",
+      "end_date": "2026-07-20",
+      "sample_size": 954,
+      "population": "lv",
+      "url": "https://scholars.unh.edu/survey_center_polls/982/",
+      "internal": false,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Becca Balint",
+          "pct": 63
+        },
+        {
+          "choice": "Gerald Malloy",
+          "pct": 25
+        },
+        {
+          "choice": "Adam Ortiz",
+          "pct": 2
+        }
+      ]
+    },
+    {
+      "id": "us-202votd2387bf2",
+      "poll_type": "us-representative",
+      "subject": "2026 Idaho",
+      "seat_name": null,
+      "pollster": "VoteNexus",
+      "sponsors": [],
+      "start_date": "2026-10-21",
+      "end_date": "2026-10-22",
+      "sample_size": 370,
+      "population": "lv",
+      "url": "https://drive.google.com/file/d/1ZWt7_rFQzMxjeueMCX4GoFyqIe9jRk8X/view",
+      "internal": null,
+      "partisan": "DEM",
+      "answers": [
+        {
+          "choice": "Michael Simpson",
+          "pct": 46
+        },
+        {
+          "choice": "Elinor Glibreath",
+          "pct": 31
+        }
+      ]
+    },
+    {
+      "id": "us-ca-uni0e552a49",
+      "poll_type": "us-representative",
+      "subject": "2026 CA-01",
+      "seat_name": "CA-01",
+      "pollster": "University of Southern California Democracy and Fair Elections Lab/University of Southern California Dornsife Center for Economic and Social Research",
+      "sponsors": ["University of Southern California Center for the Political Future"],
+      "start_date": "2026-10-22",
+      "end_date": "2026-10-28",
+      "sample_size": 439,
+      "population": "lv",
+      "url": "https://www.thedemocracylab.com/ca-polling-2026",
+      "internal": false,
+      "partisan": null,
+      "answers": [
+        {
+          "choice": "Mike McGuire",
+          "pct": 54
+        },
+        {
+          "choice": "James Gallagher",
+          "pct": 40
+        }
+      ]
+    }
+  ]
+}
