@@ -34,7 +34,7 @@ export const votehubPolls = async (
       reason: result.reason,
       detail: result.detail,
     });
-    // The last good copy this server read, if it has one (memory only for now: DATA-SOURCES).
+    // The last good copy, if there is one (last-good.ts; DATA-SOURCES says where each is kept).
     return lastGood.serve(`${VOTEHUB.id}:${election}:${office}`, result);
   }
   // VoteHub publishes no feed-wide update time, so "as of" is when Electa fetched the list.
