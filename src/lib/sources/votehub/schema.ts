@@ -1,9 +1,10 @@
 import { z } from "zod";
 
-// VoteHub poll responses (GET https://api.votehub.com/polls?poll_type=...), as observed on
-// 2026-11-04 (fixtures/votehub/). The live API returns a bare array; its documentation shows
-// the array wrapped in `{ polls }` and sample sizes as strings, so both are accepted. Only the
-// fields Electa uses are checked; the rest pass through.
+// VoteHub poll responses. The API moved from api.votehub.com (410 Gone since December 2026) to
+// polling.votehub.com, which pages its list as `{ items, total }` (observed 2026-12-19,
+// fixtures/votehub/). The old host returned a bare array (recorded 2026-11-04) and its
+// documentation showed `{ polls }` with string sample sizes; all three shapes are accepted. Only
+// the fields Electa uses are checked; the rest pass through.
 
 const YMD = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -35,8 +36,17 @@ const VoteHubPollSchema = z.looseObject({
   answers: z.array(AnswerSchema),
 });
 
-export const VoteHubPollsSchema = z
-  .union([z.array(VoteHubPollSchema), z.looseObject({ polls: z.array(VoteHubPollSchema) })])
-  .transform((body) => (Array.isArray(body) ? body : body.polls));
+// One page of GET https://polling.votehub.com/polls: up to `limit` (at most 500) polls, and how
+// many match in all.
+export const VoteHubPageSchema = z.looseObject({
+  items: z.array(VoteHubPollSchema),
+  total: z.number().int().nonnegative(),
+});
+
+export const VoteHubPollsSchema = z.union([
+  z.array(VoteHubPollSchema),
+  VoteHubPageSchema.transform((page) => page.items),
+  z.looseObject({ polls: z.array(VoteHubPollSchema) }).transform((body) => body.polls),
+]);
 
 export type VoteHubPoll = z.infer<typeof VoteHubPollSchema>;

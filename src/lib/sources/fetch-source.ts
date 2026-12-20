@@ -8,6 +8,9 @@ export type SourceMeta = {
   id: string;
   name: string;
   url: string;
+  // Set when the live read failed and this is the last good copy (src/lib/sources/last-good.ts);
+  // the badge then says so beside the copy's own "as of".
+  savedCopy?: { reason: UnavailableReason };
 };
 
 export type UnavailableReason =

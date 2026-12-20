@@ -69,7 +69,7 @@ export const MarketCard = ({
         >
           See this market on {market.source.name}
         </a>
-        <SourceBadge source={market.source} asOf={result.asOf} />
+        <SourceBadge source={result.source} asOf={result.asOf} />
       </div>
     </article>
   );

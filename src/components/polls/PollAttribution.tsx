@@ -1,11 +1,19 @@
 import { SourceBadge } from "@/components/ui/SourceBadge.tsx";
+import type { SourceMeta } from "@/lib/sources/fetch-source.ts";
 import { VOTEHUB, VOTEHUB_LICENCE } from "@/lib/sources/votehub/source.ts";
 
 // The credit VoteHub's CC BY 4.0 licence asks for: the source, the licence with a link, and a
 // note that Electa has changed the presentation. Shown on every page that shows polls.
-export const PollAttribution = ({ asOf }: { asOf: string }) => (
+// `source` is the result's own, so a saved copy (the live read failed) is labelled as one.
+export const PollAttribution = ({
+  asOf,
+  source = VOTEHUB,
+}: {
+  asOf: string;
+  source?: SourceMeta;
+}) => (
   <div className="flex flex-col gap-1">
-    <SourceBadge source={VOTEHUB} asOf={asOf} />
+    <SourceBadge source={source} asOf={asOf} />
     <p className="text-sm text-muted">
       Polling data from{" "}
       <a

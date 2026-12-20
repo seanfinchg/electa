@@ -1,13 +1,5 @@
 import type { SourceMeta, UnavailableReason } from "@/lib/sources/fetch-source.ts";
-
-const WHY: Record<UnavailableReason, string> = {
-  network: "couldn't be reached",
-  timeout: "took too long to respond",
-  http: "returned an error",
-  "rate-limited": "is limiting requests right now",
-  schema: "sent data in a format we didn't expect",
-  "not-configured": "isn't connected yet",
-};
+import { UNAVAILABLE_WHY } from "@/lib/sources/unavailable-reasons.ts";
 
 // What a section shows when its source fails. Never a blank space or a guess.
 export const SourceUnavailable = ({
@@ -27,7 +19,7 @@ export const SourceUnavailable = ({
       >
         {source.name}
       </a>{" "}
-      {WHY[reason]}. We&apos;ll show it again as soon as it&apos;s back.
+      {UNAVAILABLE_WHY[reason]}. We&apos;ll show it again as soon as it&apos;s back.
     </p>
   </div>
 );
