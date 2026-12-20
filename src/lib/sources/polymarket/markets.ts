@@ -11,6 +11,10 @@ import { POLYMARKET_EVENTS } from "@/lib/sources/polymarket/events.ts";
 import { mapEvent, type MappedEvent } from "@/lib/sources/polymarket/map.ts";
 import { PolymarketEventsSchema } from "@/lib/sources/polymarket/schema.ts";
 import { POLYMARKET } from "@/lib/sources/polymarket/source.ts";
+import { lastGoodStore } from "@/lib/sources/last-good.ts";
+
+// Last good copies of these reads (src/lib/sources/last-good.ts).
+const lastGood = lastGoodStore<Market>(logger);
 
 // The Polymarket market for one Electa contest, or undefined when the reviewed table has none.
 export const polymarketMarket = async (
@@ -23,7 +27,15 @@ export const polymarketMarket = async (
 
   const mapping = POLYMARKET_EVENTS.find((row) => row.contest === contest);
   if (mapping === undefined) return undefined;
+  // When Polymarket fails, the last good copy this server read (memory only: its terms grant a
+  // personal licence, so nothing is committed or stored beyond what the page shows).
+  return lastGood.serve(`${POLYMARKET.id}:${contest}`, await readMarket(contest, mapping));
+};
 
+const readMarket = async (
+  contest: MarketContestId,
+  mapping: (typeof POLYMARKET_EVENTS)[number],
+): Promise<SourceResult<Market>> => {
   const result = await fetchSource({
     source: POLYMARKET,
     url: `https://gamma-api.polymarket.com/events?id=${encodeURIComponent(mapping.eventId)}`,
