@@ -61,6 +61,7 @@ without asking anyone.
 | E-41 | ready       | P2       | National polls: generic ballot and presidential approval               | E-24      |
 | E-42 | ready       | P2       | 2028 presidential polls (general and primary, national and by state)   | E-35      |
 | E-43 | idea        | P3       | Published averages from other sources (where terms allow)              | E-24      |
+| E-55 | done        | P3       | Phone nav landmarks named apart: "Primary" and "Sections" (issue #30)  | E-1       |
 
 ## Acceptance criteria
 
@@ -417,3 +418,10 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   shows its contest's market section with the same `MarketCard` as `/markets`.
 - D-35 on race pages too (`/markets` applies it since E-47 via `marketsHidden`), and never on
   `/live`.
+
+### E-55 Unique nav landmark names on phones
+
+- At 390px the masthead nav and the bottom bar were both named "Primary", so axe
+  `landmark-unique` failed. The bottom bar is now "Sections"; the masthead keeps "Primary".
+- axe (wcag2a/aa, best-practice) shows no `landmark-unique` on `/`, a race page and a state page
+  at 390px.
