@@ -70,6 +70,7 @@ export const generateMetadata = async ({
   const result = await civicRaces(parsed.election, parsed.office);
   const race = result.ok ? findRace(result.data.races, id) : undefined;
   return {
+    alternates: { canonical: `/races/${id}` },
     title:
       race === undefined
         ? `2026 ${OFFICE_TITLE[parsed.office]} race`

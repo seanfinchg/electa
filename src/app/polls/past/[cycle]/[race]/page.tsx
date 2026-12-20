@@ -49,7 +49,12 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { cycle, race: slug } = await params;
   const { race } = await findRace(cycle, slug);
-  return race === undefined ? {} : { title: `${raceTitle(race)} polls` };
+  return race === undefined
+    ? {}
+    : {
+        title: `${raceTitle(race)} polls`,
+        alternates: { canonical: `/polls/past/${cycle}/${slug}` },
+      };
 };
 
 const PastRacePage = async ({ params }: { params: Promise<Params> }) => {

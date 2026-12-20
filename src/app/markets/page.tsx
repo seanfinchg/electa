@@ -5,7 +5,10 @@ import { MarketCard } from "@/components/markets/MarketCard.tsx";
 import { MarketsNotPolls } from "@/components/markets/MarketsNotPolls.tsx";
 import { contestMarkets, type ContestMarkets } from "@/lib/markets/load.ts";
 
-export const metadata: Metadata = { title: "Prediction markets" };
+export const metadata: Metadata = {
+  title: "Prediction markets",
+  alternates: { canonical: "/markets" },
+};
 
 const MarketsPage = async () => {
   const groups = groupContests(await contestMarkets());

@@ -10,6 +10,7 @@ import {
   formatShare,
   formatVotes,
   METHOD_NOTE,
+  stateHref,
   stateName,
   yearHref,
 } from "@/app/president/president-view.ts";
@@ -32,7 +33,12 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const info = stateByPostal((await params).state.toUpperCase());
-  return info === undefined ? {} : { title: `Presidential results in ${info.name}` };
+  return info === undefined
+    ? {}
+    : {
+        title: `Presidential results in ${info.name}`,
+        alternates: { canonical: stateHref(info.postal) },
+      };
 };
 
 const PollsLink = ({ href, children }: { href: string | undefined; children: ReactNode }) =>

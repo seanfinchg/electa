@@ -26,7 +26,10 @@ export const generateMetadata = async ({
   params,
 }: {
   params: Promise<Params>;
-}): Promise<Metadata> => ({ title: `${(await params).cycle} past polls` });
+}): Promise<Metadata> => {
+  const { cycle } = await params;
+  return { title: `${cycle} past polls`, alternates: { canonical: `/polls/past/${cycle}` } };
+};
 
 const CyclePage = async ({ params }: { params: Promise<Params> }) => {
   const { cycle } = await params;
