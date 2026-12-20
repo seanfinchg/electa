@@ -44,6 +44,7 @@ without asking anyone.
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state      | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                 | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json   | E-1       |
+| E-51 | done        | P2       | robots.txt and sitemap.xml listing every public page (issue #21)       |           |
 | E-45 | done        | P1       | Prediction markets: terms check per market, decisions recorded         | E-2       |
 | E-46 | done        | P1       | Polymarket adapter and reviewed market-to-contest mapping              | E-45      |
 | E-47 | done        | P1       | /markets hub: "markets, not polls", side by side, credited             | E-46      |
@@ -288,6 +289,15 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
 - Version: the release tag on the commit; an untagged production build gets the number
   `release.yml` is assigning (D-36); other builds show the nearest release plus commits since;
   without tags, the `package.json` version. Commit: Netlify `COMMIT_REF`, else `git rev-parse`.
+
+### E-51 robots.txt and sitemap
+
+- `/robots.txt` allows all crawlers and names `https://electa.seanfinch.com/sitemap.xml`.
+- `/sitemap.xml` lists every public page from the same lists the pages' `generateStaticParams`
+  read: hubs, election years, maps, states, voting guides, presidential years and states,
+  statewide 2026 races, seat histories, shifts, poll races and past polls.
+- No redirects, stand-in ids or machine endpoints; a source that is down drops its pages.
+- Every listed URL answers 200 on a local production build.
 
 ### E-35 2027 and 2028 elections
 
