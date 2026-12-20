@@ -35,7 +35,12 @@ export const generateMetadata = async ({
   params: Promise<Params>;
 }): Promise<Metadata> => {
   const year = parsePrimaryYear((await params).year);
-  return year === undefined ? {} : { title: `${year} primary calendar` };
+  return year === undefined
+    ? {}
+    : {
+        title: `${year} primary calendar`,
+        alternates: { canonical: `/elections/${year}/primaries` },
+      };
 };
 
 const checked = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });

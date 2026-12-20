@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StateLinkGrid } from "@/components/ui/StateLinkGrid.tsx";
 import { voteStates } from "@/lib/vote/vote-info.ts";
 
-export const metadata: Metadata = { title: "States" };
+export const metadata: Metadata = { title: "States", alternates: { canonical: "/states" } };
 
 const StatesPage = () => (
   <div className="flex max-w-4xl flex-col gap-6">

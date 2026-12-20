@@ -5,7 +5,10 @@ import { PastPollsCredit, PastPollsUnavailable } from "@/components/polls/PastPo
 import { pastPolls } from "@/lib/past-polls/load.ts";
 import { cycles, pastPollsHref } from "@/lib/past-polls/view.ts";
 
-export const metadata: Metadata = { title: "Past polls" };
+export const metadata: Metadata = {
+  title: "Past polls",
+  alternates: { canonical: "/polls/past" },
+};
 
 // Every past election cycle with polls in the weeks before Election Day (E-44).
 const PastPollsPage = async () => {

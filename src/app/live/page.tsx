@@ -13,7 +13,10 @@ import { ELECTIONS } from "@/lib/elections.ts";
 import { civicRaces } from "@/lib/sources/civicapi/races.ts";
 import { CIVICAPI } from "@/lib/sources/civicapi/source.ts";
 
-export const metadata: Metadata = { title: "2026 election night: live results" };
+export const metadata: Metadata = {
+  title: "2026 election night: live results",
+  alternates: { canonical: "/live" },
+};
 
 const CLOSEST_SHOWN = 8;
 
