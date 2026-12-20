@@ -57,6 +57,36 @@ allows sharing the data; none is committed yet.
 
 Kalshi, PredictIt, OpenFEC and Wikipedia are not fetched, so they have nothing to copy.
 
+### Durable copies in Netlify Blobs (2026-12-19, E-54, D-47)
+
+VoteHub and civicAPI copies are also kept in Netlify Blobs, so a cold start still has the last
+good copy. Polymarket's are not (below). Read order when a source fails: memory, then Blobs,
+then a committed copy where there is one.
+
+- **Free plan.** Netlify's plan table lists "Netlify Blobs (Beta)" on Free, Personal and Pro, and
+  its credit meters (deploys, compute, bandwidth, web requests) have no Blobs line
+  ([plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/),
+  [credits](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/),
+  read 2026-12-19). It is a beta, so this can change.
+- **How it works.** A site-wide store (`getStore`) is "persisted on new deploys, available on all
+  deploy contexts"; reads are eventually consistent (updates reach every edge within 60 s); in
+  Functions the site ID and token are set automatically
+  ([Blobs docs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/)). Electa's
+  Next.js runtime (the OpenNext Netlify adapter, `@netlify/plugin-nextjs` 5.16.13) runs pages in
+  a Netlify Function and reads the same Blobs environment there
+  (`dist/run/storage/regional-blob-store.cjs`), so server code can call `@netlify/blobs`.
+  Unverified until a deploy; if it fails, pages behave as with memory only.
+- **Electa's use.** `src/lib/sources/netlify-copies.ts`: one store for production, another for
+  every other deploy context; keys versioned (`v1/`); written at most every 10 minutes per key;
+  every call limited to 2 s; after a failure (no Blobs environment locally, in CI, during the
+  build or in Docker) the store rests for 5 minutes.
+- **Polymarket stays in memory.** D-34 records a personal licence. The terms (2026-08-11) grant a
+  licence "solely intended to allow you to access, use or otherwise interact with the Site" (5.1)
+  and bar anyone to "harvest or otherwise collect information" from it (4.2); a copy that outlives
+  the server would be collecting, so none is kept.
+- **civicAPI** asks for credit and is free for any use; the copy is shown only as the live data
+  would be, with its source and date, and never published as a file.
+
 ## Results history before 2006: what was checked (2026-12-19, E-39)
 
 - **MEDSL U.S. House** (DOI 10.7910/DVN/IG0UN2, CC0): Dataverse still answers "You may not

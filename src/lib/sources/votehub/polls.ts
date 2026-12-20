@@ -9,12 +9,14 @@ import type { Poll } from "@/lib/polls/types.ts";
 import type { Office } from "@/lib/races/types.ts";
 import type { SourceResult } from "@/lib/sources/fetch-source.ts";
 import { lastGoodStore } from "@/lib/sources/last-good.ts";
+import { netlifyCopies } from "@/lib/sources/netlify-copies.ts";
 import { mapPolls, POLL_TYPE } from "@/lib/sources/votehub/map.ts";
 import { fetchAllPolls } from "@/lib/sources/votehub/pages.ts";
 import { VOTEHUB } from "@/lib/sources/votehub/source.ts";
 
-// Last good copies of these reads (src/lib/sources/last-good.ts).
-const lastGood = lastGoodStore<readonly Poll[]>(logger);
+// Last good copies of these reads (src/lib/sources/last-good.ts), in memory and in Netlify Blobs
+// (CC BY 4.0 allows keeping a copy: D-47).
+const lastGood = lastGoodStore<readonly Poll[]>(logger, { durable: netlifyCopies });
 
 // Every general-election poll VoteHub lists for one office.
 export const votehubPolls = async (
