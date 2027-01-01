@@ -24,6 +24,16 @@ export const formatAsOf = (asOf: string, now: Date): string => {
   return `Updated ${eastern.format(at)}`;
 };
 
+// How long ago, for a line that already shows the update time ("Updated Nov 4, 2:39 AM EST"), so
+// the word "Updated" appears once: "just now" or "12 min ago"; nothing after an hour, when the
+// time beside it says enough.
+export const formatAge = (asOf: string, now: Date): string | undefined => {
+  const age = now.getTime() - new Date(asOf).getTime();
+  if (Number.isNaN(age) || age >= HOUR) return undefined;
+  if (age < MINUTE) return "just now";
+  return `${Math.floor(age / MINUTE)} min ago`;
+};
+
 // A date and time in Eastern time ("Nov 24, 12:49 PM EST") for every "as of" stamp. The date is
 // always shown: a page can be cached or left open for days, so "today" isn't safe to assume.
 export const formatTimestamp = (at: string): string => {

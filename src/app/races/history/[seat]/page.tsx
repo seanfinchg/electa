@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SeatSectionView, type PollLink } from "@/app/races/history/[seat]/SeatSectionView.tsx";
+import { RaceLinks } from "@/components/races/RaceLinks.tsx";
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
 import { SourceUnavailable } from "@/components/ui/SourceUnavailable.tsx";
 import { stateByPostal } from "@/lib/geo/states.ts";
@@ -97,7 +98,13 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex max-w-3xl flex-col gap-2">
-        <p className="text-sm font-medium text-muted">Past results</p>
+        <Link
+          href={`/map/${seatRef.office}`}
+          className="flex min-h-11 w-fit items-center text-sm text-accent underline underline-offset-2"
+        >
+          All 2026 {SHIFTS_NOUN[seatRef.office]} races
+        </Link>
+        <p className="kicker text-muted">Past results</p>
         <h1 className="text-3xl font-bold tracking-tight text-ink">{title}</h1>
         <p className="text-muted">{INTRO[seatRef.office]}</p>
         <p className="text-sm text-muted">
@@ -109,18 +116,19 @@ const SeatHistory = async ({ seatRef }: { seatRef: SeatRef }) => {
           candidates&quot;.
         </p>
         <DatasetCredit sources={sourcesOf(results)} />
-        <Link
-          href={`/states/${seatRef.state.toLowerCase()}`}
-          className="w-fit text-sm text-accent underline underline-offset-2"
-        >
-          Every seat in {stateByPostal(seatRef.state)?.name ?? seatRef.state}
-        </Link>
-        <Link
-          href={`/shifts/${seatRef.office}`}
-          className="w-fit text-sm text-accent underline underline-offset-2"
-        >
-          How every {SHIFTS_NOUN[seatRef.office]} seat shifted, election by election
-        </Link>
+        <RaceLinks
+          label="More on this seat"
+          links={[
+            {
+              href: `/states/${seatRef.state.toLowerCase()}`,
+              label: `Every seat in ${stateByPostal(seatRef.state)?.name ?? seatRef.state}`,
+            },
+            {
+              href: `/shifts/${seatRef.office}`,
+              label: `How every ${SHIFTS_NOUN[seatRef.office]} seat shifted, election by election`,
+            },
+          ]}
+        />
       </header>
       {sections.map((section, index) => (
         <SeatSectionView

@@ -27,7 +27,30 @@ export const theme = createTheme({
     button: { textTransform: "none", fontWeight: 600 },
   },
   components: {
-    MuiButtonBase: { defaultProps: { disableRipple: false } },
+    // MUI resets `outline` on its buttons, which hides the focus ring every plain link gets from
+    // globals.css. Keyboard focus (`.Mui-focusVisible`) gets the same token outline back.
+    MuiButtonBase: {
+      defaultProps: { disableRipple: false },
+      styleOverrides: {
+        root: {
+          "&.Mui-focusVisible": { outline: `3px solid ${token("focus")}`, outlineOffset: "2px" },
+        },
+      },
+    },
+    // Toggle groups in both themes: unselected options in the muted text colour, the selected one
+    // in ink on the soft accent, so the choice never rests on MUI's default greys.
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          color: token("muted"),
+          borderColor: token("line"),
+          "&.Mui-selected, &.Mui-selected:hover": {
+            color: token("ink"),
+            backgroundColor: token("accent-soft"),
+          },
+        },
+      },
+    },
     MuiPaper: { defaultProps: { elevation: 0 } },
     MuiAppBar: { defaultProps: { elevation: 0, color: "inherit" } },
   },
