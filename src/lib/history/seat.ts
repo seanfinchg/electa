@@ -5,6 +5,7 @@ import type {
   PastElection as StoredElection,
 } from "@/lib/history/schema.ts";
 import { displayName } from "@/lib/history/names.ts";
+import { displayPartyLabel } from "@/lib/history/party-label.ts";
 import { stateByPostal } from "@/lib/geo/states.ts";
 import type { Party, RaceKey } from "@/lib/races/types.ts";
 
@@ -104,7 +105,7 @@ export const seatTitle = (ref: SeatRef): string => {
 const toCandidate = (stored: StoredCandidate, totalVotes: number | undefined): PastCandidate => ({
   name: displayName(stored.name),
   party: stored.party,
-  partyLabel: stored.label,
+  partyLabel: displayPartyLabel(stored.label),
   winner: stored.won === true,
   ...(stored.votes === undefined ? {} : { votes: stored.votes }),
   ...(stored.votes === undefined || totalVotes === undefined || totalVotes === 0

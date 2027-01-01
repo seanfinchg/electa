@@ -15,6 +15,7 @@ import {
 import { CANDIDATE_ORDER, orderedCandidates } from "@/lib/races/candidate-order.ts";
 import { CandidateBars } from "@/components/races/CandidateBars.tsx";
 import { CountHistory } from "@/components/races/CountHistory.tsx";
+import { RaceLinks } from "@/components/races/RaceLinks.tsx";
 import { ResultsDepthPanel } from "@/components/races/ResultsDepthPanel.tsx";
 import { RaceStatusChip } from "@/components/races/RaceStatusChip.tsx";
 import { DatasetCredit } from "@/components/ui/DatasetCredit.tsx";
@@ -28,12 +29,14 @@ import { outcomeText, resultHeading } from "@/lib/history/past-result.ts";
 import { previousElection, type PreviousElection } from "@/lib/history/previous.ts";
 import { historyHref, seatKeyOf } from "@/lib/history/seat.ts";
 import { HISTORY_SOURCES } from "@/lib/history/sources.ts";
+import { racePollsLink } from "@/lib/races/related-links.ts";
 import { resultsDepth } from "@/lib/races/results-depth.ts";
 import { toDetail } from "@/lib/races/race-detail.ts";
 import { raceId, type Race } from "@/lib/races/types.ts";
 import { raceHistory } from "@/lib/results-history/history.ts";
 import { countSeries, leaderChanges } from "@/lib/results-history/series.ts";
 import { civicRaces } from "@/lib/sources/civicapi/races.ts";
+import { votehubPolls } from "@/lib/sources/votehub/polls.ts";
 import type { SourceMeta } from "@/lib/sources/fetch-source.ts";
 import { SOURCES } from "@/lib/sources/registry.ts";
 
@@ -127,6 +130,7 @@ const RaceContent = async ({ params }: { params: Promise<Params> }) => {
         <p className="text-muted">
           {ELECTIONS[race.election].name} · {OFFICE_TITLE[office]}
         </p>
+        <SeatLinks race={race} />
         <LiveRefresh
           everySeconds={60}
           feeds={[{ label: OFFICE_TITLE[office], ok: true, asOf: result.asOf }]}
@@ -215,6 +219,22 @@ const CountMoves = async ({ race, source }: { race: Race; source: string }) => {
   );
 };
 
+// The seat's other views. Polls come from the same hourly VoteHub cache the poll pages read; if
+// it can't be read the link goes to the office's polls instead of hiding.
+const SeatLinks = async ({ race }: { race: Race }) => {
+  const polls = await votehubPolls(race.election, race.key.office);
+  const polled = polls.ok ? polls.data.map((poll) => poll.race) : undefined;
+  return (
+    <RaceLinks
+      label="More on this seat"
+      links={[
+        { href: historyHref(race.key), label: "Past results for this seat" },
+        racePollsLink(race.key, polled),
+      ]}
+    />
+  );
+};
+
 const PreviousElectionView = async ({ race }: { race: Race }) => {
   const history = await seatHistory(race.key.office, seatKeyOf(race.key));
   const seatResults = history.ok ? history.results : [];
@@ -223,18 +243,12 @@ const PreviousElectionView = async ({ race }: { race: Race }) => {
     race.key,
     electionYear(ELECTIONS[race.election].date),
   );
-  const pastLink = (
-    <Link href={historyHref(race.key)} className="text-sm text-accent underline underline-offset-2">
-      Past results for this seat
-    </Link>
-  );
   return (
     <section aria-labelledby="previous-heading" className="flex flex-col gap-3">
       <h2 id="previous-heading" className="text-xl font-semibold text-ink">
         Last time
       </h2>
       <LastTime readable={history.ok} previous={previous} />
-      {pastLink}
     </section>
   );
 };
