@@ -40,7 +40,7 @@ without asking anyone.
 | E-29 | idea        | P3       | Officials, campaign finance, news, calendar                              | E-2       |
 | E-30 | done        | P2       | Link to CivicDuty where relevant                                         | E-8       |
 | E-31 | done        | P1       | Distinct visual identity: wordmark, type, palette, data-viz, icons       | E-18      |
-| E-32 | ready       | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links          | E-31      |
+| E-32 | done        | P2       | UI polish after stacking: MUI focus, toggle tokens, cross-links          | E-31      |
 | E-33 | done        | P2       | State pages: seats, delegation, past results and voting per state        | E-15, E-8 |
 | E-34 | done        | P2       | Seats that changed party, per election                                   | E-23      |
 | E-50 | done        | P2       | Release version, commit and source link in the footer; /version.json     | E-1       |
@@ -269,6 +269,10 @@ From the ui-reviewer pass over the stacked E-7/E-8/E-9/E-15/E-31 branches (2026-
   only where it adds meaning; district poll cards show each candidate's party, or say it isn't
   given.
 - Race page live bar says "Updated" once; unconfirmed vote links carry a visible tag.
+- Shipped: the focus outline and toggle colours live in `src/theme/theme.ts`; `TabLinks` is a
+  list of plain links; `RaceLinks` carries the seat links on race and past-results pages (the
+  polls link falls back to the office's polls when VoteHub has none for the race). VoteHub gives
+  no candidate parties, so poll cards say the party isn't given rather than guess.
 
 ### E-33 State pages
 

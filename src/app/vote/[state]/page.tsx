@@ -86,9 +86,15 @@ const VoteStatePage = async ({ params }: { params: Promise<Params> }) => {
                     {link.label}
                     <span className="text-sm text-muted no-underline">
                       Official source: {link.official}
-                      {linkCheck.unconfirmed.has(link.url) &&
-                        ` · Not confirmed by the check on ${formatDay(linkCheck.checkedOn)}`}
                     </span>
+                    {linkCheck.unconfirmed.has(link.url) && (
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted no-underline">
+                        <span className="kicker rounded-control border border-warn px-1.5 text-warn">
+                          Unconfirmed
+                        </span>
+                        Not confirmed by the check on {formatDay(linkCheck.checkedOn)}
+                      </span>
+                    )}
                   </a>
                   {link.note !== undefined && <p className="text-sm text-muted">{link.note}</p>}
                 </li>

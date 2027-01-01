@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 
 import { liveStatus, type LiveFeed, type LiveStatus } from "@/components/ui/live-status.ts";
-import { formatAsOf, formatTimestamp } from "@/lib/format/as-of.ts";
+import { formatAge, formatTimestamp } from "@/lib/format/as-of.ts";
 
 // The page's live light: re-reads the server components on an interval while the tab is visible,
 // pulses while a refresh is in flight, and says plainly when the data is stale or a source is
@@ -37,6 +37,13 @@ const headline = (status: LiveStatus): string => {
     down: "Results source unavailable",
   };
   return words[status.kind];
+};
+
+// "12 min ago · " beside the update time; nothing on the server, which can't know the
+// visitor's clock, or once the time alone says enough.
+const ageText = (updatedAt: string, now: number | undefined): string => {
+  const age = now === undefined ? undefined : formatAge(updatedAt, new Date(now));
+  return age === undefined ? "" : `${age} · `;
 };
 
 export const LiveRefresh = ({
@@ -93,7 +100,7 @@ export const LiveRefresh = ({
             Updated <time dateTime={status.updatedAt}>{formatTimestamp(status.updatedAt)}</time>
           </span>
           <span className="text-sm text-muted">
-            {now === undefined ? "" : `${formatAsOf(status.updatedAt, new Date(now))} · `}
+            {ageText(status.updatedAt, now)}
             {refreshing ? "Checking for new results…" : `Checks every ${everySeconds} seconds`}
           </span>
         </p>
