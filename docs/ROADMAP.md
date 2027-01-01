@@ -228,6 +228,8 @@ without asking anyone.
 - Landed with E-19: the per-race snapshot store (`src/lib/results-history/`, `ELECTA_DATA_DIR`)
   and the race page's count chart. Still to do: "new since you looked" and first-seen call
   times on `/live` (the call index is recorded but not shown yet).
+- The count charts fit a 390px phone: they sit in one column that can shrink below the chart's
+  width, so the race page no longer scrolls sideways; two columns from `lg` as before.
 
 ### E-21 to E-23 History and shifts
 
