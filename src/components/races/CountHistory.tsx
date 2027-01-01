@@ -167,7 +167,9 @@ export const CountHistory = ({
         holds its value until the next update; earlier counts weren&apos;t recorded.
       </p>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      {/* One column on phones that may shrink below the charts' 600-unit viewBox (an implicit
+          grid track would grow to it and scroll sideways); two columns from lg, as before. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section aria-labelledby="counted-chart" className="flex flex-col gap-2">
           <h3 id="counted-chart" className="font-semibold text-ink">
             Votes counted
